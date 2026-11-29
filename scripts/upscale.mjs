@@ -83,7 +83,7 @@ export function queue(entries, done) {
 }
 
 // Is the gate lock held? Read-only: the lock's inode in /proc/locks.
-function gateRunning() {
+export function gateRunning() {
   if (!existsSync(GATE_LOCK)) return false;
   const ino = statSync(GATE_LOCK).ino;
   return readFileSync("/proc/locks", "utf8").split("\n").some((l) => l.split(/\s+/)[5]?.endsWith(`:${ino}`));

@@ -1,0 +1,202 @@
+// Cuts the object out of a picture with a local model (BiRefNet lite, MIT), one picture at a time on the CPU.
+//
+// Only manifest entries marked `cutout: true` are cut. A cut-out is written to images/cutouts/<kind>/<id>.webp
+// with its alpha, and one line per picture goes to images/cutouts/results.jsonl as it goes; a rerun skips a source
+// (by its id and sha256) that has a line there. A picture whose object runs off the frame is refused, as the cut-out would
+// have a flat side there, and so is one where nothing is found.
+//
+// Nothing is downloaded: the model's weights are a file on the machine, CUTOUT_WEIGHTS or the path below, checked
+// by their sha256. While a gate runs the run stops, giving back the model's memory; run it again later.
+//
+// Usage: node scripts/cutout.mjs [--limit N] [--only id,id] [--dry-run]
+import { createHash } from "node:crypto";
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, setPriority } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import sharp from "sharp";
+import { parse } from "yaml";
+import { encodedPicture } from "./image-provenance.mjs";
+import { gateRunning } from "./upscale.mjs";
+
+const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
+const OUT = join(ROOT, "images", "cutouts");
+const RESULTS = join(OUT, "results.jsonl");
+export const SHA256 = "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333";
+const SIZE = 1024;
+const MEAN = [0.485, 0.456, 0.406];
+const STD = [0.229, 0.224, 0.225];
+const THREADS = 3;
+// A side of the picture counts as touched when more than this share of its pixels is more than half opaque.
+const FRAME_SHARE = 0.02;
+// Less than this share of the picture opaque is no object.
+const EMPTY_SHARE = 0.005;
+
+export const weightsPath = (env = process.env) => env.CUTOUT_WEIGHTS || join(homedir(), ".local/share/smithable/models/birefnet-lite.onnx");
+
+export async function checkWeights(path, sha256 = SHA256) {
+  if (!existsSync(path)) throw new Error(`No model weights at ${path}. Put the BiRefNet lite ONNX file there, or name it in CUTOUT_WEIGHTS; nothing is downloaded.`);
+  const hash = createHash("sha256");
+  for await (const part of createReadStream(path)) hash.update(part);
+  const found = hash.digest("hex");
+  if (found !== sha256) throw new Error(`${path} is not the expected model: sha256 ${found}, expected ${sha256}.`);
+  return path;
+}
+
+// The model's input: RGB at SIZE x SIZE, normalised, one plane per channel.
+export async function inputOf(file) {
+  const rgb = await sharp(file).removeAlpha().toColourspace("srgb").resize(SIZE, SIZE, { fit: "fill" }).raw().toBuffer();
+  const n = SIZE * SIZE;
+  const data = new Float32Array(3 * n);
+  for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) data[c * n + i] = (rgb[i * 3 + c] / 255 - MEAN[c]) / STD[c];
+  return data;
+}
+
+// The model's first n values as an alpha byte each. Values outside 0..1 are logits and go through a sigmoid.
+export function maskOf(raw, n = SIZE * SIZE) {
+  if (raw.length < n) throw new Error(`The model gave ${raw.length} values, expected ${n}.`);
+  let logits = false;
+  for (let i = 0; i < n && !logits; i++) logits = raw[i] < -0.01 || raw[i] > 1.01;
+  const mask = Buffer.alloc(n);
+  for (let i = 0; i < n; i++) mask[i] = Math.max(0, Math.min(255, Math.round((logits ? 1 / (1 + Math.exp(-raw[i])) : raw[i]) * 255)));
+  return mask;
+}
+
+// Why a mask makes no usable cut-out, or null.
+export function refusal(alpha, width, height) {
+  const opaque = (x, y) => alpha[y * width + x] > 127;
+  const share = (count, at) => {
+    let hit = 0;
+    for (let i = 0; i < count; i++) if (at(i)) hit++;
+    return hit / count;
+  };
+  const sides = {
+    top: share(width, (x) => opaque(x, 0)), bottom: share(width, (x) => opaque(x, height - 1)),
+    left: share(height, (y) => opaque(0, y)), right: share(height, (y) => opaque(width - 1, y)),
+  };
+  const touched = Object.keys(sides).filter((side) => sides[side] > FRAME_SHARE);
+  if (touched.length) return `the object runs off the frame (${touched.join(", ")})`;
+  return share(width * height, (i) => alpha[i] > 127) < EMPTY_SHARE ? "no object found" : null;
+}
+
+// Takes one pixel off the object's edge (the lowest of each 3x3), where the old background's colour shows.
+export function shrink(alpha, width, height) {
+  const out = Buffer.alloc(alpha.length);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      let low = 255;
+      for (let j = Math.max(0, y - 1); j <= Math.min(height - 1, y + 1); j++)
+        for (let i = Math.max(0, x - 1); i <= Math.min(width - 1, x + 1); i++) low = Math.min(low, alpha[j * width + i]);
+      out[y * width + x] = low;
+    }
+  return out;
+}
+
+// The cut-out of one picture as WebP bytes, or why there is none. `infer` takes the model's input and gives its output.
+export async function cutOut(file, infer, generated = false) {
+  const { data: rgb, info } = await sharp(file).removeAlpha().toColourspace("srgb").raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const mask = maskOf(await infer(await inputOf(file)));
+  const alpha = await sharp(mask, { raw: { width: SIZE, height: SIZE, channels: 1 } }).resize(width, height, { fit: "fill" }).extractChannel(0).raw().toBuffer();
+  const why = refusal(alpha, width, height);
+  if (why) return { why };
+  // From raw RGB: an alpha joined to a decoded picture would be stripped again by its removeAlpha.
+  const output = sharp(rgb, { raw: { width, height, channels: 3 } })
+    .joinChannel(shrink(alpha, width, height), { raw: { width, height, channels: 1 } })
+    .webp({ quality: 92, alphaQuality: 100, effort: 6 });
+  return { bytes: await encodedPicture(output, generated, file) };
+}
+
+// The entries marked for a cut-out whose source has no result yet.
+export function queue(entries, rows) {
+  const done = new Set(rows.map((r) => `${r.id} ${r.sha256}`));
+  return entries.filter((e) => e.cutout === true && !done.has(`${e.id} ${e.sha256}`)).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+// The result lines; one cut short by a stopped run is no result, and its picture is cut again.
+export function rowsOf(text) {
+  return text.split("\n").flatMap((l) => {
+    try {
+      return [JSON.parse(l)];
+    } catch {
+      return [];
+    }
+  });
+}
+
+export function limitOf(argv) {
+  const i = argv.indexOf("--limit");
+  if (i < 0) return Infinity;
+  const n = Number(argv[i + 1]);
+  if (!Number.isInteger(n) || n < 1) throw new Error("--limit takes a whole number, 1 or more.");
+  return n;
+}
+
+function libraryEntries() {
+  const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
+  const marked = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.map((m) => [m.id, m.cutout]));
+  return index.map((x) => ({ ...x, cutout: marked.get(x.id), file: join(ROOT, "images", x.kind, `${x.id}.webp`) })).filter((x) => existsSync(x.file));
+}
+
+// The real model. The runtime is loaded here only, so the rest of the file works without it.
+async function localModel(path) {
+  const ort = await import("onnxruntime-node").catch((err) => {
+    throw new Error(`The package onnxruntime-node is not installed (${err.code ?? err.message}).`);
+  });
+  const { InferenceSession, Tensor } = ort.default ?? ort;
+  const session = await InferenceSession.create(path, {
+    intraOpNumThreads: THREADS,
+    interOpNumThreads: 1,
+    // With the arena and the memory pattern on, three pictures took the process to 13 GB; without them, 7 GB.
+    enableCpuMemArena: false,
+    enableMemPattern: false,
+  });
+  return async (data) => {
+    const out = await session.run({ [session.inputNames[0]]: new Tensor("float32", data, [1, 3, SIZE, SIZE]) });
+    return out[session.outputNames[0]].data;
+  };
+}
+
+async function main() {
+  const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
+  const text = existsSync(RESULTS) ? readFileSync(RESULTS, "utf8") : "";
+  const rows = rowsOf(text);
+  const only = arg("--only")?.split(",");
+  const todo = queue(libraryEntries(), rows).filter((e) => !only || only.includes(e.id)).slice(0, limitOf(process.argv));
+  console.log(`${todo.length} to cut out`);
+  if (process.argv.includes("--dry-run")) return todo.forEach((e) => console.log(e.kind, e.id));
+  if (!todo.length) return;
+  const busy = () => {
+    const gate = gateRunning();
+    if (gate) console.log("A gate runs: stopping. Run again when it has ended.");
+    return gate;
+  };
+  if (busy()) return;
+  setPriority(19);
+  const infer = await localModel(await checkWeights(weightsPath()));
+  mkdirSync(OUT, { recursive: true });
+  // A cut-short last line is closed, so the next one stands alone.
+  if (text && !text.endsWith("\n")) appendFileSync(RESULTS, "\n");
+  for (const e of todo) {
+    if (busy()) return;
+    try {
+      const t0 = Date.now();
+      const { bytes, why } = await cutOut(e.file, infer, e.generated);
+      const file = join(OUT, e.kind, `${e.id}.webp`);
+      // A changed source that is refused leaves no cut of the old one.
+      if (!bytes) rmSync(file, { force: true });
+      else {
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(`${file}.tmp`, bytes);
+        renameSync(`${file}.tmp`, file);
+      }
+      const row = { id: e.id, kind: e.kind, sha256: e.sha256, status: why ? "refused" : "done", why, seconds: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
+      appendFileSync(RESULTS, `${JSON.stringify(row)}\n`);
+      console.log(`${row.status} ${e.id}${why ? `: ${why}` : ""}`);
+    } catch (err) {
+      console.log(`error ${e.id}: ${err.message ?? err}`);
+      process.exitCode = 1;
+    }
+  }
+}
+
+if (process.argv[1] === new URL(import.meta.url).pathname) await main();

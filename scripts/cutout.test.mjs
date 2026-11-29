@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import sharp from "sharp";
+import { checkWeights, cutOut, limitOf, maskOf, queue, rowsOf, refusal, shrink, weightsPath } from "./cutout.mjs";
+
+const SIZE = 1024;
+// A model that marks a box (in shares of the frame) as the object, as logits.
+const box = (x0, y0, x1, y1) => async () => {
+  const out = new Float32Array(SIZE * SIZE).fill(-20);
+  for (let y = y0 * SIZE; y < y1 * SIZE; y++) out.fill(20, y * SIZE + x0 * SIZE, y * SIZE + x1 * SIZE);
+  return out;
+};
+
+function folder(t) {
+  const dir = mkdtempSync(join(tmpdir(), "cutout-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+async function picture(t) {
+  const file = join(folder(t), "red.webp");
+  await sharp({ create: { width: 64, height: 48, channels: 3, background: "#c00" } }).webp({ lossless: true }).toFile(file);
+  return file;
+}
+
+test("a cut-out keeps the object, clears the rest and is the same bytes each time", async (t) => {
+  const file = await picture(t);
+  const { bytes, why } = await cutOut(file, box(0.25, 0.25, 0.75, 0.75));
+  assert.equal(why, undefined);
+  const { data, info } = await sharp(bytes).raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height, info.channels], [64, 48, 4]);
+  const alpha = (x, y) => data[(y * 64 + x) * 4 + 3];
+  assert.deepEqual([alpha(32, 24), alpha(2, 2)], [255, 0]);
+  assert.deepEqual((await cutOut(file, box(0.25, 0.25, 0.75, 0.75))).bytes, bytes);
+});
+
+test("an object that runs off the frame, or none at all, makes no cut-out", async (t) => {
+  const file = await picture(t);
+  assert.deepEqual(await cutOut(file, box(0, 0.25, 0.5, 0.75)), { why: "the object runs off the frame (left)" });
+  assert.deepEqual(await cutOut(file, box(0, 0, 0, 0)), { why: "no object found" });
+});
+
+test("a few edge pixels are not a touched side", () => {
+  const alpha = Buffer.alloc(100 * 100);
+  for (let y = 40; y < 60; y++) alpha.fill(255, y * 100 + 40, y * 100 + 60);
+  alpha.fill(255, 0, 2);
+  assert.equal(refusal(alpha, 100, 100), null);
+  alpha.fill(255, 0, 3);
+  assert.equal(refusal(alpha, 100, 100), "the object runs off the frame (top)");
+});
+
+test("the edge pass takes one pixel off", () => {
+  const alpha = Buffer.alloc(25);
+  for (let y = 1; y < 4; y++) alpha.fill(255, y * 5 + 1, y * 5 + 4);
+  assert.deepEqual([...shrink(alpha, 5, 5)].flatMap((v, i) => (v ? [i] : [])), [12]);
+});
+
+test("values between 0 and 1 are taken as they are, others as logits", () => {
+  assert.deepEqual([...maskOf([0, 0.5, 1], 3)], [0, 128, 255]);
+  assert.deepEqual([...maskOf([-20, 0, 20], 3)], [0, 128, 255]);
+  assert.throws(() => maskOf([1], 3), /gave 1 values/);
+});
+
+test("the weights are a named file with the expected sha256, never fetched", async (t) => {
+  assert.equal(weightsPath({ CUTOUT_WEIGHTS: "/somewhere/model.onnx" }), "/somewhere/model.onnx");
+  assert.match(weightsPath({}), /\.local\/share\/smithable\/models\/birefnet-lite\.onnx$/);
+  const file = join(folder(t), "model.onnx");
+  await assert.rejects(checkWeights(file), /No model weights at .*nothing is downloaded/);
+  writeFileSync(file, "weights");
+  await assert.rejects(checkWeights(file), /is not the expected model/);
+  assert.equal(await checkWeights(file, createHash("sha256").update("weights").digest("hex")), file);
+});
+
+test("only marked entries without a result are cut", () => {
+  const entries = [{ id: "b", sha256: "2", cutout: true }, { id: "a", sha256: "1", cutout: true }, { id: "plain", sha256: "3" }, { id: "done", sha256: "4", cutout: true }];
+  assert.deepEqual(queue(entries, [{ id: "done", sha256: "4", status: "refused" }, { id: "other", sha256: "1" }]).map((e) => e.id), ["a", "b"]);
+});
+
+test("a cut-short result line is left out, and a bad limit refused", () => {
+  assert.deepEqual(rowsOf('{"id":"a"}\n{"id":'), [{ id: "a" }]);
+  assert.equal(limitOf([]), Infinity);
+  assert.equal(limitOf(["--limit", "2"]), 2);
+  for (const bad of [["--limit"], ["--limit", "0"], ["--limit", "x"]]) assert.throws(() => limitOf(bad), /whole number/);
+});

@@ -62,6 +62,15 @@ Every result is judged before it is served, in two steps:
 
 The first full run (2026-11-20, 439 sources): 353 enlarged, 16 outliers, 70 kept by eye.
 
+## Cut-outs
+
+`scripts/cutout.mjs` cuts the object out of each picture whose manifest entry says `cutout: true`, with a local model (BiRefNet lite, MIT), into `images/cutouts/`. A picture whose object runs off the frame is refused. The model's weights are a file you put on the machine (`~/.local/share/smithable/models/birefnet-lite.onnx`, or `CUTOUT_WEIGHTS`); nothing is downloaded. It runs on the optional `onnxruntime-node` package, takes up to half a minute a picture and about 7 GB of memory, so it is not run beside another heavy job. Cut-outs are not uploaded.
+
+```sh
+node scripts/cutout.mjs --dry-run    # what is still to cut
+node scripts/cutout.mjs --limit 12   # the next 12, one at a time; a rerun skips what is done
+```
+
 ## Real photographs
 
 Only CC0 or public domain, from Wikimedia Commons (whose volunteers review licences), Pixabay's pictures from before its licence changed, or the WordPress Photo Directory (whose every photo is CC0 1.0), never under a stock site's own licence (a CC0 mark on Flickr or another stock site is the uploader's own word, and copies of Pixabay's, Unsplash's or Pexels' pictures elsewhere are not taken). That holds on Commons too: a Commons file whose credit points to Unsplash, Flickr, Pixel.la, Pexels, Pixabay or another stock site is a copy, and `make-images.mjs` refuses it (`STOCK` in `commons.mjs`).
