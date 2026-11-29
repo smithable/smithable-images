@@ -2,15 +2,15 @@
 //
 // Only manifest entries marked `cutout: true` are cut. A cut-out is written to images/cutouts/<kind>/<id>.webp
 // with its alpha, and one line per picture goes to images/cutouts/results.jsonl as it goes; a rerun skips a source
-// (by its sha256) that has a line there. A picture whose object runs off the frame is refused, as the cut-out would
+// (by its id and sha256) that has a line there. A picture whose object runs off the frame is refused, as the cut-out would
 // have a flat side there, and so is one where nothing is found.
 //
 // Nothing is downloaded: the model's weights are a file on the machine, CUTOUT_WEIGHTS or the path below, checked
-// by their sha256. No picture starts while a gate runs.
+// by their sha256. While a gate runs the run stops, giving back the model's memory; run it again later.
 //
 // Usage: node scripts/cutout.mjs [--limit N] [--only id,id] [--dry-run]
 import { createHash } from "node:crypto";
-import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, setPriority } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import sharp from "sharp";
@@ -108,8 +108,27 @@ export async function cutOut(file, infer, generated = false) {
 
 // The entries marked for a cut-out whose source has no result yet.
 export function queue(entries, rows) {
-  const done = new Set(rows.map((r) => r.sha256));
-  return entries.filter((e) => e.cutout === true && !done.has(e.sha256)).sort((a, b) => a.id.localeCompare(b.id));
+  const done = new Set(rows.map((r) => `${r.id} ${r.sha256}`));
+  return entries.filter((e) => e.cutout === true && !done.has(`${e.id} ${e.sha256}`)).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+// The result lines; one cut short by a stopped run is no result, and its picture is cut again.
+export function rowsOf(text) {
+  return text.split("\n").flatMap((l) => {
+    try {
+      return [JSON.parse(l)];
+    } catch {
+      return [];
+    }
+  });
+}
+
+export function limitOf(argv) {
+  const i = argv.indexOf("--limit");
+  if (i < 0) return Infinity;
+  const n = Number(argv[i + 1]);
+  if (!Number.isInteger(n) || n < 1) throw new Error("--limit takes a whole number, 1 or more.");
+  return n;
 }
 
 function libraryEntries() {
@@ -139,22 +158,33 @@ async function localModel(path) {
 
 async function main() {
   const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-  const rows = existsSync(RESULTS) ? readFileSync(RESULTS, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const text = existsSync(RESULTS) ? readFileSync(RESULTS, "utf8") : "";
+  const rows = rowsOf(text);
   const only = arg("--only")?.split(",");
-  const todo = queue(libraryEntries(), rows).filter((e) => !only || only.includes(e.id)).slice(0, Number(arg("--limit")) || Infinity);
+  const todo = queue(libraryEntries(), rows).filter((e) => !only || only.includes(e.id)).slice(0, limitOf(process.argv));
   console.log(`${todo.length} to cut out`);
   if (process.argv.includes("--dry-run")) return todo.forEach((e) => console.log(e.kind, e.id));
   if (!todo.length) return;
+  const busy = () => {
+    const gate = gateRunning();
+    if (gate) console.log("A gate runs: stopping. Run again when it has ended.");
+    return gate;
+  };
+  if (busy()) return;
   setPriority(19);
   const infer = await localModel(await checkWeights(weightsPath()));
   mkdirSync(OUT, { recursive: true });
+  // A cut-short last line is closed, so the next one stands alone.
+  if (text && !text.endsWith("\n")) appendFileSync(RESULTS, "\n");
   for (const e of todo) {
-    while (gateRunning()) await new Promise((r) => setTimeout(r, 30000));
+    if (busy()) return;
     try {
       const t0 = Date.now();
       const { bytes, why } = await cutOut(e.file, infer, e.generated);
-      if (bytes) {
-        const file = join(OUT, e.kind, `${e.id}.webp`);
+      const file = join(OUT, e.kind, `${e.id}.webp`);
+      // A changed source that is refused leaves no cut of the old one.
+      if (!bytes) rmSync(file, { force: true });
+      else {
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(`${file}.tmp`, bytes);
         renameSync(`${file}.tmp`, file);

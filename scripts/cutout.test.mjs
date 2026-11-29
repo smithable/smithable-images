@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import sharp from "sharp";
-import { checkWeights, cutOut, maskOf, queue, refusal, shrink, weightsPath } from "./cutout.mjs";
+import { checkWeights, cutOut, limitOf, maskOf, queue, rowsOf, refusal, shrink, weightsPath } from "./cutout.mjs";
 
 const SIZE = 1024;
 // A model that marks a box (in shares of the frame) as the object, as logits.
@@ -77,5 +77,12 @@ test("the weights are a named file with the expected sha256, never fetched", asy
 
 test("only marked entries without a result are cut", () => {
   const entries = [{ id: "b", sha256: "2", cutout: true }, { id: "a", sha256: "1", cutout: true }, { id: "plain", sha256: "3" }, { id: "done", sha256: "4", cutout: true }];
-  assert.deepEqual(queue(entries, [{ sha256: "4", status: "refused" }]).map((e) => e.id), ["a", "b"]);
+  assert.deepEqual(queue(entries, [{ id: "done", sha256: "4", status: "refused" }, { id: "other", sha256: "1" }]).map((e) => e.id), ["a", "b"]);
+});
+
+test("a cut-short result line is left out, and a bad limit refused", () => {
+  assert.deepEqual(rowsOf('{"id":"a"}\n{"id":'), [{ id: "a" }]);
+  assert.equal(limitOf([]), Infinity);
+  assert.equal(limitOf(["--limit", "2"]), 2);
+  for (const bad of [["--limit"], ["--limit", "0"], ["--limit", "x"]]) assert.throws(() => limitOf(bad), /whole number/);
 });
