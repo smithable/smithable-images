@@ -1,2 +1,4 @@
 allowBuilds:
   sharp: false
+  # CPU binaries come in the package; its script only fetches GPU files from outside the registry.
+  onnxruntime-node: false
