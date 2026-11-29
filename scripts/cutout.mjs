@@ -124,7 +124,13 @@ async function localModel(path) {
     throw new Error(`The package onnxruntime-node is not installed (${err.code ?? err.message}).`);
   });
   const { InferenceSession, Tensor } = ort.default ?? ort;
-  const session = await InferenceSession.create(path, { intraOpNumThreads: THREADS, interOpNumThreads: 1 });
+  const session = await InferenceSession.create(path, {
+    intraOpNumThreads: THREADS,
+    interOpNumThreads: 1,
+    // With the arena and the memory pattern on, three pictures took the process to 13 GB; without them, 7 GB.
+    enableCpuMemArena: false,
+    enableMemPattern: false,
+  });
   return async (data) => {
     const out = await session.run({ [session.inputNames[0]]: new Tensor("float32", data, [1, 3, SIZE, SIZE]) });
     return out[session.outputNames[0]].data;

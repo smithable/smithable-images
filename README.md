@@ -64,7 +64,7 @@ The first full run (2026-11-20, 439 sources): 353 enlarged, 16 outliers, 70 kept
 
 ## Cut-outs
 
-`scripts/cutout.mjs` cuts the object out of each picture whose manifest entry says `cutout: true`, with a local model (BiRefNet lite, MIT), into `images/cutouts/`. A picture whose object runs off the frame is refused. The model's weights are a file you put on the machine (`~/.local/share/smithable/models/birefnet-lite.onnx`, or `CUTOUT_WEIGHTS`); nothing is downloaded. Running it also needs the `onnxruntime-node` package, which is not a dependency yet. Cut-outs are not uploaded.
+`scripts/cutout.mjs` cuts the object out of each picture whose manifest entry says `cutout: true`, with a local model (BiRefNet lite, MIT), into `images/cutouts/`. A picture whose object runs off the frame is refused. The model's weights are a file you put on the machine (`~/.local/share/smithable/models/birefnet-lite.onnx`, or `CUTOUT_WEIGHTS`); nothing is downloaded. It runs on the optional `onnxruntime-node` package, takes up to half a minute a picture and about 7 GB of memory, so it is not run beside another heavy job. Cut-outs are not uploaded.
 
 ```sh
 node scripts/cutout.mjs --dry-run    # what is still to cut
