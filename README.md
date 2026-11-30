@@ -12,7 +12,7 @@ Photographs and marks for Smithable's starters, sample data and picture picker. 
 - `versions/<version>.json` and `latest.json`: the library in versions. A version (`2026-11-18.1`: the day, then a count) holds the styles and every entry, each with its `sha256` and a url naming the file by it (`images/files/<sha256>.webp`), so a version once published never changes; `--version` writes a new one when the library changed, and `--upload` does it too and puts up the files before the version and `latest.json` (`{ version, index }`, the one file that changes) last. `index.json` stays as it was for the CLI that reads it, with `style`, `subject` and `sha256` added.
 - `credits.json`: the real photographs' sources, kept when they are fetched, so the index can be rebuilt without asking again.
 
-`smithable new --describe` picks samples by matching a model's name and fields to tags, and heroes by the app's trade; the Look tab's picker searches the same index. A tag that matches nothing falls back to the group tag (`pets`, `furniture`, `food` …), then to a neutral set. Tags starting with `starter-` mark pictures a starter also ships a copy of.
+`smithable new --describe` picks samples by matching a model's name and fields to tags, and heroes by the app's trade; Studio's picture picker searches the same index. A tag that matches nothing falls back to the group tag (`pets`, `furniture`, `food` …), then to a neutral set. Tags starting with `starter-` mark pictures a starter also ships a copy of.
 
 ## Making pictures
 
