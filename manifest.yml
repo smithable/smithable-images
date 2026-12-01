@@ -54,6 +54,13 @@ defaults:
       letters. Centered, on a transparent background. The colors are of mid lightness and clearly saturated (teal, coral, amber, a clear blue, a fresh
       green, magenta), so the mark reads on white and on a dark navy ground alike; never navy, black,
       dark green, brown, dark grey or pale grey. Not a photograph.
+    # The Ink wash style's drawn look, for an entry made here (an entry's `prompt-style: ink-wash`).
+    ink-wash: >-
+      Loose confident pen-and-ink contours with sparse translucent coloured watercolor washes, visible
+      fine paper grain, generous unpainted off-white paper. Muted indigo and slate blue contours, lavender
+      accents and recognizable natural object colours, soft daylight from the upper left. Clearly
+      hand-drawn, not photographic, not a flat vector. No text, letters, numbers, logos, watermarks,
+      brands or identifiable real people or places.
 # The styles a picture can be in. Each hero and sample names one, with its subject (what it shows, an
 # id of its own); a style dresses an app when it has a picture for every subject the app holds.
 # generated: whether an image model makes it (an app placing it shows the AI badge).
@@ -4415,3 +4422,12 @@ images:
     wordpress: "494657ee66"
     alt: "Tennis balls scattered on a red and blue hard court"
     tags: [hero, photo-real, tennis, court, ball, sport, club, outdoor]
+  # Torget's second picture in Ink wash: a still life of mixed second-hand goods (T2053).
+  - id: marketplace-hero-ink-goods
+    kind: hero
+    style: ink-wash
+    subject: marketplace-hero-7
+    prompt: "An ink wash illustration of mixed second-hand goods gathered together as a still life: a wooden chair, a standing lamp, a bicycle, a stack of books with plain unlabelled spines, a record player with a plain record, a teapot with cups and a woven basket. A single wide composition with the goods toward the right and an open, calm left third for a heading, readable when cropped to 1536 by 1024."
+    prompt-style: ink-wash
+    alt: "A drawn still life of second-hand things: a chair, a lamp, a bicycle, books, a record player, a teapot with cups and a basket"
+    tags: [hero, marketplace, ink-wash, illustration, second-hand, still-life]
