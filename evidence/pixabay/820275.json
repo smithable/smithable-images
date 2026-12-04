@@ -1,0 +1,24 @@
+{
+  "pixabayId": 820275,
+  "page": "https://pixabay.com/photos/code-programming-hacking-html-web-820275/",
+  "uploaded": "2015-06-24",
+  "uploadedFrom": "/photo/2015/06/24/15/45/code-820275_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/code-programming-hacking-html-web-820275/",
+      "https://pixabay.com/en/code-programming-hacking-html-web-820275/"
+    ],
+    "snapshot": null
+  },
+  "author": "fancycrave1",
+  "tags": "code, programming, hacking, html, web, data, design, development, program, website, information, business, software, digital, process, computer, application, binary, optimization, script, internet, coding, technology",
+  "size": {
+    "original": [
+      3000,
+      2000
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2896379,
+  "page": "https://pixabay.com/photos/lake-louise-canada-banff-landscape-2896379/",
+  "uploaded": "2017-10-28",
+  "uploadedFrom": "/photo/2017/10/28/07/43/lake-2896379_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/lake-louise-canada-banff-landscape-2896379/",
+      "https://pixabay.com/en/lake-louise-canada-banff-landscape-2896379/"
+    ],
+    "snapshot": null
+  },
+  "author": "Olichel",
+  "tags": "lake, louise, canada, banff, landscape, alberta, rocky, park, national, mountain, travel, trees, canadian, glaciers, hike, trail, trip, water, blue, snow, winter, blue travel, blue mountain, blue park, blue snow, blue lake",
+  "size": {
+    "original": [
+      3727,
+      5590
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

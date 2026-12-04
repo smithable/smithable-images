@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2400367,
+  "page": "https://pixabay.com/photos/kitchen-dining-interior-home-room-2400367/",
+  "uploaded": "2017-06-13",
+  "uploadedFrom": "/photo/2017/06/13/22/42/kitchen-2400367_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/kitchen-dining-interior-home-room-2400367/",
+      "https://pixabay.com/en/kitchen-dining-interior-home-room-2400367/"
+    ],
+    "snapshot": null
+  },
+  "author": "jessebridgewater",
+  "tags": "kitchen, dining, interior, home, room, interior design, modern, furniture, architecture, wood, floor, luxury, decor, decoration, real estate, bright, counter, style, contemporary, brown home, brown kitchen, brown wood, brown room, brown design, brown interior",
+  "size": {
+    "original": [
+      2048,
+      1365
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

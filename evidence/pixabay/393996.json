@@ -1,0 +1,24 @@
+{
+  "pixabayId": 393996,
+  "page": "https://pixabay.com/photos/stockholm-archipelago-archipelago-393996/",
+  "uploaded": "2014-07-15",
+  "uploadedFrom": "/photo/2014/07/15/15/00/the-stockholm-archipelago-393996_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/stockholm-archipelago-archipelago-393996/",
+      "https://pixabay.com/en/stockholm-archipelago-archipelago-393996/"
+    ],
+    "snapshot": null
+  },
+  "author": "Ylvers",
+  "tags": "stockholm archipelago, archipelago, ostholmen, möja, summer, water, sunset, calm, kavlugnt, sea, lull, sweden",
+  "size": {
+    "original": [
+      5000,
+      3750
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

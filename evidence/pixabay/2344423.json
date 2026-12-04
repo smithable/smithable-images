@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2344423,
+  "page": "https://pixabay.com/photos/dublin-trinity-college-library-2344423/",
+  "uploaded": "2017-05-25",
+  "uploadedFrom": "/photo/2017/05/25/21/29/dublin-2344423_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/dublin-trinity-college-library-2344423/",
+      "https://pixabay.com/en/dublin-trinity-college-library-2344423/"
+    ],
+    "snapshot": null
+  },
+  "author": "ClickerHappy",
+  "tags": "dublin, trinity college, library, building, ireland, architecture, city, travel, irish, books, medieval, ancient, antique, perspective, hdr, interior, famous",
+  "size": {
+    "original": [
+      5834,
+      3886
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

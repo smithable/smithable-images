@@ -1,0 +1,27 @@
+{
+  "pixabayId": 1080584,
+  "page": "https://pixabay.com/photos/electric-electricity-building-1080584/",
+  "uploaded": "2015-12-07",
+  "uploadedFrom": "/photo/2015/12/07/10/55/electric-1080584_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/electric-electricity-building-1080584/",
+      "https://pixabay.com/en/electric-electricity-building-1080584/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20170606160523/https://pixabay.com/en/electric-electricity-building-1080584/",
+      "timestamp": "20170606160523"
+    }
+  },
+  "author": "jarmoluk",
+  "tags": "electric, electricity, building, builder, repair, security, wires, electric board, switch, professional, tools, work, the production of, the industry, industrial",
+  "size": {
+    "original": [
+      3433,
+      2285
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

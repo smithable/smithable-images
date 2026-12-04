@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2993370,
+  "page": "https://pixabay.com/photos/wintry-snow-firs-conifers-2993370/",
+  "uploaded": "2017-12-02",
+  "uploadedFrom": "/photo/2017/12/02/17/47/wintry-2993370_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/wintry-snow-firs-conifers-2993370/",
+      "https://pixabay.com/en/wintry-snow-firs-conifers-2993370/"
+    ],
+    "snapshot": null
+  },
+  "author": "Couleur",
+  "tags": "wintry, snow, firs, conifers, coniferous, conifer forest, snow covered, cold, winter, white, hoarfrost, snowy, season, snow landscape, idyllic, landscape, black forest",
+  "size": {
+    "original": [
+      4896,
+      3264
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

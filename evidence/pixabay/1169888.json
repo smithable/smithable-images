@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1169888,
+  "page": "https://pixabay.com/photos/coffee-making-aeropress-coffee-tea-1169888/",
+  "uploaded": "2016-01-30",
+  "uploadedFrom": "/photo/2016/01/30/15/52/aero-press-1169888_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/coffee-making-aeropress-coffee-tea-1169888/",
+      "https://pixabay.com/en/coffee-making-aeropress-coffee-tea-1169888/"
+    ],
+    "snapshot": null
+  },
+  "author": "kavekostolo",
+  "tags": "coffee making, aeropress, coffee, tea, hot water",
+  "size": {
+    "original": [
+      3282,
+      5066
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

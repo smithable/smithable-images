@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1204029,
+  "page": "https://pixabay.com/photos/christmas-background-books-bookstore-1204029/",
+  "uploaded": "2016-02-16",
+  "uploadedFrom": "/photo/2016/02/16/21/07/christmas-background-1204029_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/christmas-background-books-bookstore-1204029/",
+      "https://pixabay.com/en/christmas-background-books-bookstore-1204029/"
+    ],
+    "snapshot": null
+  },
+  "author": "LubosHouska",
+  "tags": "christmas background, books, bookstore, reading, writer, read, reader, colors, shelf, education, library, knowledge, novels",
+  "size": {
+    "original": [
+      5715,
+      3800
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

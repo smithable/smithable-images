@@ -1,0 +1,27 @@
+{
+  "pixabayId": 1857236,
+  "page": "https://pixabay.com/photos/programming-computer-environment-1857236/",
+  "uploaded": "2016-11-24",
+  "uploadedFrom": "/photo/2016/11/24/20/48/programming-1857236_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/programming-computer-environment-1857236/",
+      "https://pixabay.com/en/programming-computer-environment-1857236/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20181230233330/https://pixabay.com/en/programming-computer-environment-1857236/",
+      "timestamp": "20181230233330"
+    }
+  },
+  "author": "3844328",
+  "tags": "programming, computer, environment, syntax highlight, program, computing, display, hacker, html, web design, development, developer, language, css, code, software, coding, website, programmer",
+  "size": {
+    "original": [
+      3769,
+      2513
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1072823,
+  "page": "https://pixabay.com/photos/road-forest-fall-autumn-season-1072823/",
+  "uploaded": "2015-12-01",
+  "uploadedFrom": "/photo/2015/12/01/20/28/road-1072823_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/road-forest-fall-autumn-season-1072823/",
+      "https://pixabay.com/en/road-forest-fall-autumn-season-1072823/"
+    ],
+    "snapshot": null
+  },
+  "author": "Valiphotos",
+  "tags": "road, forest, fall, autumn, season, foliage, trees, woods, path, trail, landscape, nature, fog, mist",
+  "size": {
+    "original": [
+      3160,
+      1846
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

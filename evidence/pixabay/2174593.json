@@ -1,0 +1,27 @@
+{
+  "pixabayId": 2174593,
+  "page": "https://pixabay.com/photos/kitchen-counter-room-chairs-home-2174593/",
+  "uploaded": "2017-03-25",
+  "uploadedFrom": "/photo/2017/03/25/23/32/kitchen-2174593_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/kitchen-counter-room-chairs-home-2174593/",
+      "https://pixabay.com/en/kitchen-counter-room-chairs-home-2174593/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20180908153838/https://pixabay.com/en/kitchen-counter-room-chairs-home-2174593/",
+      "timestamp": "20180908153838"
+    }
+  },
+  "author": "ErikaWittlieb",
+  "tags": "kitchen, counter, room, chairs, home, interior, design, modern, furniture, interior decoration, interior design, home furniture, kitchen counter",
+  "size": {
+    "original": [
+      5654,
+      3701
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

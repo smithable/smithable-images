@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3108037,
+  "page": "https://pixabay.com/photos/dining-room-living-room-modern-3108037/",
+  "uploaded": "2018-01-26",
+  "uploadedFrom": "/photo/2018/01/26/08/15/dining-room-3108037_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/dining-room-living-room-modern-3108037/",
+      "https://pixabay.com/en/dining-room-living-room-modern-3108037/"
+    ],
+    "snapshot": null
+  },
+  "author": "jeanvdmeulen",
+  "tags": "dining room, living room, modern, white, bright, windows, interior design, window, apartment, room, furniture, table, chairs, contemporary, indoors, inside, interior, clean, architecture, zoom background, blue background, blue window, blue room, blue zoom, blue table, blue design, blue interior, blue clean",
+  "size": {
+    "original": [
+      1920,
+      1143
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

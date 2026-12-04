@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3860952,
+  "page": "https://pixabay.com/photos/market-vegetables-market-stall-3860952/",
+  "uploaded": "2018-12-07",
+  "uploadedFrom": "/photo/2018/12/07/01/16/market-3860952_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/market-vegetables-market-stall-3860952/",
+      "https://pixabay.com/en/market-vegetables-market-stall-3860952/"
+    ],
+    "snapshot": null
+  },
+  "author": "ulleo",
+  "tags": "market, vegetables, market stall, carrots, radish, cabbage, cauliflower, cucumbers, multicoloured, selection, crisp, vitamins, food, healthy, fresh, meal, nourishment, bio, yummy",
+  "size": {
+    "original": [
+      6016,
+      4016
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

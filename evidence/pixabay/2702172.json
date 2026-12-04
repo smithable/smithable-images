@@ -1,0 +1,27 @@
+{
+  "pixabayId": 2702172,
+  "page": "https://pixabay.com/photos/blue-lake-lake-constance-nature-2702172/",
+  "uploaded": "2017-08-31",
+  "uploadedFrom": "/photo/2017/08/31/20/14/blue-2702172_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/blue-lake-lake-constance-nature-2702172/",
+      "https://pixabay.com/en/blue-lake-lake-constance-nature-2702172/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20171108205925/https://pixabay.com/en/blue-lake-lake-constance-nature-2702172/",
+      "timestamp": "20171108205925"
+    }
+  },
+  "author": "Nordseher",
+  "tags": "blue, lake, lake constance, nature, water, landscape, atmospheric, clouds, calm waters, reflection, water reflection, mirroring, boats",
+  "size": {
+    "original": [
+      5993,
+      3995
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

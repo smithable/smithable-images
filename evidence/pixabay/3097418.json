@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3097418,
+  "page": "https://pixabay.com/photos/winter-forest-mountain-snow-nature-3097418/",
+  "uploaded": "2018-01-21",
+  "uploadedFrom": "/photo/2018/01/21/19/55/winter-3097418_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/winter-forest-mountain-snow-nature-3097418/",
+      "https://pixabay.com/en/winter-forest-mountain-snow-nature-3097418/"
+    ],
+    "snapshot": null
+  },
+  "author": "jplenio",
+  "tags": "winter, forest, mountain, snow, nature, alpine, trees, conifers, blue, landscape",
+  "size": {
+    "original": [
+      2612,
+      1742
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

@@ -4431,3 +4431,474 @@ images:
     prompt-style: ink-wash
     alt: "A drawn still life of second-hand things: a chair, a lamp, a bicycle, books, a record player, a teapot with cups and a basket"
     tags: [hero, marketplace, ink-wash, illustration, second-hand, still-life]
+  # Johan's picks from the daily batches of 11-30 to 12-04 (T933): Pixabay from before its licence change
+  # and Commons; each described from the picture itself.
+  - id: library-hall-p
+    kind: hero
+    style: photographs
+    subject: library-hall
+    pixabay: 2344423
+    alt: "A long library hall with a dark barrel-vaulted wooden ceiling and two floors of tall bookcases"
+    tags: [hero, photo-real, library, books, bookshelves, hall, architecture, reading, study, culture, interior]
+  - id: snow-field-p
+    kind: hero
+    style: photographs
+    subject: snow-field
+    photo: "https://commons.wikimedia.org/wiki/File:Snowy_landscape_from_ICE_train_20170120_150652.jpg"
+    alt: "A snow-covered field with bare trees along the horizon under a blue sky with thin clouds"
+    tags: [hero, photo-real, winter, snow, field, countryside, landscape, trees, sky, nature]
+  - id: snow-cabin-night-p
+    kind: hero
+    style: photographs
+    subject: snow-cabin-night
+    pixabay: 3373432
+    alt: "A lit wooden cabin among snow-laden spruces in blue evening light"
+    tags: [hero, photo-real, winter, snow, cabin, night, forest, mountain, lodge, holiday, cosy]
+  - id: snow-mountains-p
+    kind: hero
+    style: photographs
+    subject: snow-mountains
+    pixabay: 3097418
+    alt: "Snow-covered spruce forest below a range of snowy peaks under a streaked blue sky"
+    tags: [hero, photo-real, winter, snow, mountains, forest, landscape, alpine, nature]
+  - id: snow-spruces-p
+    kind: hero
+    style: photographs
+    subject: snow-spruces
+    pixabay: 2993370
+    alt: "Tall spruces heavy with snow in bright sunlight under a blue sky"
+    tags: [hero, photo-real, winter, snow, forest, spruce, sunny, nature, season]
+  - id: island-town-p
+    kind: hero
+    style: photographs
+    subject: island-town
+    pixabay: 3389078
+    alt: "A rocky island town with orange and yellow houses and a round stone tower above deep blue sea"
+    tags: [hero, photo-real, island, sea, coast, town, village, harbour, travel, summer]
+  - id: archipelago-evening-p
+    kind: hero
+    style: photographs
+    subject: archipelago-evening
+    pixabay: 393996
+    alt: "Pink clouds mirrored in still water before a dark wooded shore with smooth rocks"
+    tags: [hero, photo-real, archipelago, sea, water, reflection, evening, sunset, forest, shore, summer, calm]
+  - id: archipelago-boats-p
+    kind: hero
+    style: photographs
+    subject: archipelago-boats
+    pixabay: 434809
+    alt: "Three sailing boats at anchor on rippled water at sunset, a wooded shore behind"
+    tags: [hero, photo-real, archipelago, sea, sailing, boats, sunset, anchorage, harbour, marina, summer]
+  - id: sea-clouds-p
+    kind: hero
+    style: photographs
+    subject: sea-clouds
+    pixabay: 2609171
+    alt: "White clouds over a pale sea with small islands far below"
+    tags: [hero, photo-real, sea, sky, clouds, islands, aerial, horizon, weather, cloud-service, calm]
+  - id: fishing-village-p
+    kind: hero
+    style: photographs
+    subject: fishing-village
+    pixabay: 2979898
+    alt: "Red wooden houses along a bay beneath steep rocky mountains in low golden light"
+    tags: [hero, photo-real, village, coast, mountains, bay, houses, harbour, travel, north]
+  - id: code-screen-p
+    kind: hero
+    style: photographs
+    subject: code-screen
+    pixabay: 1839406
+    alt: "A close view of coloured web page source code on a dark screen"
+    tags: [hero, photo-real, code, programming, developer, software, api, web, screen, technology]
+  - id: laptop-code-cup-p
+    kind: hero
+    style: photographs
+    subject: laptop-code-cup
+    pixabay: 924920
+    alt: "An open laptop showing program code, a dark mug blurred behind it"
+    tags: [hero, photo-real, laptop, code, programming, developer, software, api, desk, coffee, technology]
+  - id: code-screen-2-p
+    kind: hero
+    style: photographs
+    subject: code-screen-2
+    pixabay: 820275
+    alt: "Lines of coloured program code with line numbers on a dark screen"
+    tags: [hero, photo-real, code, programming, developer, javascript, software, api, screen, technology]
+  - id: code-screen-3-p
+    kind: hero
+    style: photographs
+    subject: code-screen-3
+    pixabay: 1283624
+    alt: "Large coloured lines of script code on a black screen, seen at an angle"
+    tags: [hero, photo-real, code, programming, developer, script, software, api, screen, technology, dark]
+  - id: switchgear-room-p
+    kind: hero
+    style: photographs
+    subject: switchgear-room
+    pixabay: 2476782
+    alt: "A corridor between tall dark equipment cabinets with indicator lamps under strip lights"
+    tags: [hero, photo-real, server-room, datacenter, equipment, cabinets, electrical, infrastructure, api, hosting, technology, industrial]
+  - id: boat-rowing-p
+    kind: hero
+    style: photographs
+    subject: boat-rowing
+    pixabay: 564922
+    alt: "Three wooden rowing boats moored on a misty, mirror-still lake with a duck swimming by"
+    tags: [hero, photo-real, boat, rowing, lake, mist, calm, water, fishing, nature]
+  - id: misty-lake-marina-p
+    kind: hero
+    style: photographs
+    subject: misty-lake-marina
+    pixabay: 2702172
+    alt: "A misty blue lake reflecting clouds, sailing boats moored at the right"
+    tags: [hero, photo-real, lake, marina, boats, sailing, mist, morning, reflection, calm, water]
+  - id: tools-hand-p
+    kind: hero
+    style: photographs
+    subject: tools-hand
+    pixabay: 864983
+    alt: "A hammer, pliers, hex keys, screwdrivers, a utility knife and a drill laid out on a wooden bench"
+    tags: [hero, photo-real, tools, hand-tools, workshop, repair, diy, hardware, flat-lay, craft]
+  - id: tools-chisels-p
+    kind: hero
+    style: photographs
+    subject: tools-chisels
+    pixabay: 996004
+    alt: "Worn wood chisels and gouges lying among shavings on a workbench"
+    tags: [hero, photo-real, tools, chisel, woodwork, carpentry, workshop, craft, wood]
+  - id: tools-electrician-p
+    kind: hero
+    style: photographs
+    subject: tools-electrician
+    pixabay: 3087536
+    alt: "Wire strippers, a crimping tool, screwdrivers, tape rolls, light bulbs and a caliper on a light table"
+    tags: [hero, photo-real, tools, electrician, electrical, wiring, repair, installation, bulbs]
+  - id: tools-chisels-2-p
+    kind: hero
+    style: photographs
+    subject: tools-chisels-2
+    pixabay: 3809177
+    alt: "Carving chisels with wooden handles on a rough plank with wood chips, lit warmly"
+    tags: [hero, photo-real, tools, chisel, carving, woodwork, carpentry, workshop, craft]
+  - id: code-screen-4-p
+    kind: hero
+    style: photographs
+    subject: code-screen-4
+    pixabay: 1857236
+    alt: "A screen filled with dense coloured script code on black"
+    tags: [hero, photo-real, code, programming, developer, javascript, software, api, screen, technology, dark]
+  - id: accounting-calculator-p
+    kind: hero
+    style: photographs
+    subject: accounting-calculator
+    pixabay: 1044172
+    alt: "A black calculator, paper clips and a pen on printed tables of figures with coloured sticky flags"
+    tags: [hero, photo-real, calculator, accounting, invoice, invoicing, finance, bookkeeping, documents, office, tax]
+  - id: electrician-panel-p
+    kind: hero
+    style: photographs
+    subject: electrician-panel
+    pixabay: 1080584
+    alt: "A hand working with a tool in an electrical cabinet full of coloured wires and circuit breakers"
+    tags: [hero, photo-real, electrician, electrical, wiring, panel, installation, maintenance, repair, trade]
+  - id: tools-electrician-2-p
+    kind: hero
+    style: photographs
+    subject: tools-electrician-2
+    pixabay: 3273340
+    alt: "Screwdrivers, a plug, a voltage tester, crimping pliers, tape rolls, bulbs and a caliper seen from above"
+    tags: [hero, photo-real, tools, electrician, electrical, installation, repair, flat-lay, bulbs]
+  - id: field-track-p
+    kind: hero
+    style: photographs
+    subject: field-track
+    photo: "https://commons.wikimedia.org/wiki/File:Field_with_mixed_intercropping_of_oat_and_rye.jpg"
+    alt: "Two wheel tracks curving through green grain fields toward a forest under a clear sky"
+    tags: [hero, photo-real, farm, field, countryside, track, agriculture, summer, landscape, grain]
+  - id: hairdresser-cutting-p
+    kind: hero
+    style: photographs
+    subject: hairdresser-cutting
+    pixabay: 1516352
+    alt: "Two hands cutting a length of dark wet hair with scissors and a comb"
+    tags: [hero, photo-real, hairdresser, salon, scissors, haircut, beauty, barber, service]
+  - id: service-painting-p
+    kind: hero
+    style: photographs
+    subject: service-painting
+    pixabay: 1984238
+    alt: "A wide paint brush beside an open colour chart book on sheets of paint samples"
+    tags: [hero, photo-real, painting, painter, colour, paint, brush, samples, design, decoration, service]
+  - id: bakery-counter-p
+    kind: hero
+    style: photographs
+    subject: bakery-counter
+    pixabay: 1868925
+    alt: "A bakery counter piled with loaves and pastries under black pendant lamps, two staff behind it"
+    tags: [hero, photo-real, bakery, bread, pastry, cafe, shop, counter, food]
+  - id: city-chateau-p
+    kind: hero
+    style: photographs
+    subject: city-chateau
+    photo: "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_in_Quebec_city,_Canada_colorfull.jpg"
+    alt: "A large brick hotel with steep green roofs and towers above a long stone retaining wall, snow below"
+    tags: [hero, photo-real, city, castle, hotel, architecture, landmark, winter, travel]
+  - id: city-traffic-2-p
+    kind: hero
+    style: photographs
+    subject: city-traffic-2
+    pixabay: 3612474
+    alt: "A wide city street with cars driving beneath an arch of large plane trees"
+    tags: [hero, photo-real, city, street, traffic, cars, trees, road, transport, urban]
+  - id: city-shopping-street-p
+    kind: hero
+    style: photographs
+    subject: city-shopping-street
+    pixabay: 3577655
+    alt: "A busy pedestrian shopping street with old facades, cafe parasols and people walking"
+    tags: [hero, photo-real, city, street, shopping, pedestrians, cafe, old-town, travel, urban, people]
+  - id: tram-snow-p
+    kind: hero
+    style: photographs
+    subject: tram-snow
+    pixabay: 3036620
+    alt: "A red and cream vintage tram with its headlamp lit in a narrow street in falling snow"
+    tags: [hero, photo-real, tram, city, street, winter, snow, transport, vintage]
+  - id: hero-home-p
+    kind: hero
+    style: photographs
+    subject: hero-home
+    pixabay: 2181947
+    alt: "A bright white room with a grey sofa, a coffee table, a patterned rug and a dining table by three tall windows"
+    tags: [hero, photo-real, home, living-room, apartment, interior, bright, furniture, rental]
+  - id: kitchen-open-plan-p
+    kind: hero
+    style: photographs
+    subject: kitchen-open-plan
+    pixabay: 2486092
+    alt: "An open-plan home with a stone-topped kitchen island, wooden floors and a living room beyond"
+    tags: [hero, photo-real, home, kitchen, living-room, interior, house, real-estate, wood]
+  - id: living-room-modern-p
+    kind: hero
+    style: photographs
+    subject: living-room-modern
+    pixabay: 998265
+    alt: "A rendered modern living room with a wall television, lit shelves, a low white table and a rug"
+    tags: [hero, photo-real, home, living-room, interior, modern, render, furniture, design]
+  - id: apartment-interior-p
+    kind: hero
+    style: photographs
+    subject: apartment-interior
+    pixabay: 3108037
+    alt: "A light apartment with a white dining table and patterned chairs, large windows facing the sea"
+    tags: [hero, photo-real, apartment, home, dining, living-room, interior, sea-view, real-estate, rental]
+  - id: autumn-path-p
+    kind: hero
+    style: photographs
+    subject: autumn-path
+    photo: "https://commons.wikimedia.org/wiki/File:Forest_path_during_autumn.jpg"
+    alt: "A paved path covered in yellow leaves between autumn trees, a lamp post at the side"
+    tags: [hero, photo-real, path, autumn, leaves, trees, walk, park, nature, season]
+  - id: forest-path-2-p
+    kind: hero
+    style: photographs
+    subject: forest-path-2
+    pixabay: 1868028
+    alt: "A narrow earth path winding between tall trunks in a green forest"
+    tags: [hero, photo-real, forest, path, trail, trees, hiking, nature, summer, green]
+  - id: forest-path-3-p
+    kind: hero
+    style: photographs
+    subject: forest-path-3
+    pixabay: 682003
+    alt: "A leaf-strewn path among twisted mossy trees in low sunlight"
+    tags: [hero, photo-real, forest, path, trail, trees, moss, hiking, nature, spring]
+  - id: forest-road-logs-p
+    kind: hero
+    style: photographs
+    subject: forest-road-logs
+    pixabay: 3410836
+    alt: "A gravel forest road with stacks of cut logs on both sides"
+    tags: [hero, photo-real, forest, road, logs, timber, forestry, path, nature, wood]
+  - id: autumn-forest-road-2-p
+    kind: hero
+    style: photographs
+    subject: autumn-forest-road-2
+    pixabay: 1072823
+    alt: "A dirt road through a forest in red and orange autumn colours with light mist"
+    tags: [hero, photo-real, forest, road, autumn, leaves, mist, path, nature, season]
+  - id: bookshelf-4-p
+    kind: hero
+    style: photographs
+    subject: bookshelf-4
+    pixabay: 2596809
+    alt: "A long wall of old books beside a row of hanging bare light bulbs"
+    tags: [hero, photo-real, books, bookshelf, library, bookshop, reading, lamps, interior]
+  - id: bookshelf-5-p
+    kind: hero
+    style: photographs
+    subject: bookshelf-5
+    pixabay: 1204029
+    alt: "Black shelves packed with colourful book spines"
+    tags: [hero, photo-real, books, bookshelf, library, bookshop, reading, colourful]
+  - id: bookshelf-6-p
+    kind: hero
+    style: photographs
+    subject: bookshelf-6
+    pixabay: 2463779
+    alt: "A large wooden bookcase seen straight on, its compartments filled with books"
+    tags: [hero, photo-real, books, bookshelf, library, archive, reading, study]
+  - id: car-vintage-p
+    kind: hero
+    style: photographs
+    subject: car-vintage
+    pixabay: 775668
+    alt: "A mustard-yellow vintage two-door car with a roll cage and race number 517, seen from the side"
+    tags: [hero, photo-real, car, vintage, classic, racing, motorsport, garage, transport]
+  - id: carpenter-marking-p
+    kind: hero
+    style: photographs
+    subject: carpenter-marking
+    pixabay: 2209756
+    alt: "Hands marking a wooden block with a pencil and square at a workbench with a clamp and a chisel"
+    tags: [hero, photo-real, carpenter, woodwork, workshop, tools, hands, measuring, craft, course]
+  - id: cafe-latte-art-p
+    kind: hero
+    style: photographs
+    subject: cafe-latte-art
+    pixabay: 2431160
+    alt: "Milk being poured into a white cup of coffee held in a hand, leaf latte art forming"
+    tags: [hero, photo-real, coffee, cafe, latte-art, barista, cup, drink]
+  - id: cafe-barista-p
+    kind: hero
+    style: photographs
+    subject: cafe-barista
+    pixabay: 3759011
+    alt: "Hands pouring milk from a steel jug into a glass cup of coffee with a cork sleeve"
+    tags: [hero, photo-real, coffee, cafe, barista, latte-art, drink, hands]
+  - id: coffee-brewing-p
+    kind: hero
+    style: photographs
+    subject: coffee-brewing
+    pixabay: 1169888
+    alt: "Hot water poured from a steel kettle into a coffee press, steam rising, steel jugs beside it"
+    tags: [hero, photo-real, coffee, brewing, kettle, barista, cafe, filter, drink]
+  - id: old-town-square-p
+    kind: hero
+    style: photographs
+    subject: old-town-square
+    pixabay: 2772941
+    alt: "A cobbled old-town square at dusk with tall timber-framed houses lit warmly"
+    tags: [hero, photo-real, old-town, square, city, evening, architecture, timber-framed, travel, cafe]
+  - id: kitchen-island-p
+    kind: hero
+    style: photographs
+    subject: kitchen-island
+    pixabay: 1940174
+    alt: "A white kitchen with a dark stone-topped island, three wooden stools and two lantern lamps"
+    tags: [hero, photo-real, kitchen, home, interior, island, stools, real-estate, renovation]
+  - id: kitchen-bar-stools-p
+    kind: hero
+    style: photographs
+    subject: kitchen-bar-stools
+    pixabay: 1171462
+    alt: "A rendered kitchen with a wooden breakfast bar, four wire stools and white cupboards"
+    tags: [hero, photo-real, kitchen, home, interior, bar, stools, render, design, modern]
+  - id: kitchen-island-2-p
+    kind: hero
+    style: photographs
+    subject: kitchen-island-2
+    pixabay: 2174593
+    alt: "A white and dark kitchen with a steel refrigerator and two upholstered chairs at the island"
+    tags: [hero, photo-real, kitchen, home, interior, island, chairs, real-estate, renovation, bright]
+  - id: room-kitchen-p
+    kind: hero
+    style: photographs
+    subject: room-kitchen
+    pixabay: 2400367
+    alt: "A long kitchen with wooden cupboards, stone counters, skylights and an island with dark bar stools"
+    tags: [hero, photo-real, kitchen, home, interior, wood, island, house, renovation]
+  - id: kitchen-tap-p
+    kind: hero
+    style: photographs
+    subject: kitchen-tap
+    pixabay: 791172
+    alt: "Water running from a black kitchen tap into a black sink, a small flower in a bottle beside it"
+    tags: [hero, photo-real, kitchen, tap, sink, water, plumbing, plumber, home]
+  - id: mountain-lake-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake
+    photo: "https://commons.wikimedia.org/wiki/File:Mountain_Lake_Dusk.jpg"
+    alt: "A turquoise lake winding through a dark valley below peaks lit orange at sunset"
+    tags: [hero, photo-real, mountain, lake, sunset, valley, landscape, travel, nature]
+  - id: mountain-lake-2-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake-2
+    photo: "https://commons.wikimedia.org/wiki/File:Lake_Mountain_Landscape.jpg"
+    alt: "A still lake mirroring a snow-capped peak beyond a conifer forest, rocks at the shore"
+    tags: [hero, photo-real, mountain, lake, reflection, snow, forest, calm, landscape, nature]
+  - id: mountain-lake-3-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake-3
+    pixabay: 1681485
+    alt: "A wooden mountain hut and woodpile on a meadow above a turquoise lake and rock walls"
+    tags: [hero, photo-real, mountain, lake, cabin, alpine, hiking, meadow, travel, summer]
+  - id: mountain-lake-panorama-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake-panorama
+    pixabay: 2534484
+    alt: "A wide panorama of a blue-green lake among grassy green mountains under a blue sky"
+    tags: [hero, photo-real, mountain, lake, panorama, alpine, summer, green, landscape, wide]
+  - id: mountain-lake-4-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake-4
+    pixabay: 2297204
+    alt: "A turquoise lake reflecting rocky peaks lit red by the sun, conifers along the shore"
+    tags: [hero, photo-real, mountain, lake, reflection, sunrise, forest, landscape, travel]
+  - id: mountain-lake-5-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake-5
+    pixabay: 2686353
+    alt: "A clear lake mirroring a row of sunlit rocky peaks, stones visible under the water"
+    tags: [hero, photo-real, mountain, lake, reflection, peaks, clear, landscape, travel]
+  - id: mountain-lake-6-p
+    kind: hero
+    style: photographs
+    subject: mountain-lake-6
+    pixabay: 2896379
+    alt: "A calm lake between snowy mountainsides on an overcast winter day, rocks along the edge"
+    tags: [hero, photo-real, mountain, lake, winter, snow, mist, calm, landscape]
+  - id: market-vegetables-p
+    kind: hero
+    style: photographs
+    subject: market-vegetables
+    pixabay: 1948264
+    alt: "Garlic, beetroot, carrots, spring onions and cabbages on wooden crates at a stall"
+    tags: [hero, photo-real, market, vegetables, garlic, beetroot, farm, produce, grocery, food]
+  - id: market-vegetables-2-p
+    kind: hero
+    style: photographs
+    subject: market-vegetables-2
+    pixabay: 3860952
+    alt: "Baskets of carrots, white radishes, cauliflower, broccoli, leeks and peppers on a dark cloth"
+    tags: [hero, photo-real, market, vegetables, produce, farm, grocery, food, baskets]
+  - id: market-fruit-stall-p
+    kind: hero
+    style: photographs
+    subject: market-fruit-stall
+    pixabay: 71776
+    alt: "Rows of oranges and apples with handwritten price signs and mushrooms at a covered market"
+    tags: [hero, photo-real, market, fruit, apples, oranges, mushrooms, grocery, food, shop]
+  - id: market-vegetables-3-p
+    kind: hero
+    style: photographs
+    subject: market-vegetables-3
+    pixabay: 3351156
+    alt: "Trays of cherry tomatoes with peppers, courgettes, onions and bananas on a market stall"
+    tags: [hero, photo-real, market, vegetables, tomatoes, peppers, produce, grocery, food, farm]

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2476782,
+  "page": "https://pixabay.com/photos/electrical-data-center-2476782/",
+  "uploaded": "2017-07-06",
+  "uploadedFrom": "/photo/2017/07/06/03/00/electrical-2476782_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/electrical-data-center-2476782/",
+      "https://pixabay.com/en/electrical-data-center-2476782/"
+    ],
+    "snapshot": null
+  },
+  "author": "Akela999",
+  "tags": "electrical, data center, electrical cabinet",
+  "size": {
+    "original": [
+      4096,
+      2160
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

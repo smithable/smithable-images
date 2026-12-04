@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3036620,
+  "page": "https://pixabay.com/photos/road-tram-transport-system-city-3036620/",
+  "uploaded": "2017-12-24",
+  "uploadedFrom": "/photo/2017/12/24/09/09/road-3036620_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/road-tram-transport-system-city-3036620/",
+      "https://pixabay.com/en/road-tram-transport-system-city-3036620/"
+    ],
+    "snapshot": null
+  },
+  "author": "8moments",
+  "tags": "road, tram, transport system, city, winter, vehicle, ride, urban, snow, public transport, wintry, cold, snowflakes, winter impressions, snowfall, public means of transport",
+  "size": {
+    "original": [
+      3456,
+      4608
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

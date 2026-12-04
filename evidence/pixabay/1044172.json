@@ -1,0 +1,27 @@
+{
+  "pixabayId": 1044172,
+  "page": "https://pixabay.com/photos/calculator-calculation-insurance-1044172/",
+  "uploaded": "2015-11-15",
+  "uploadedFrom": "/photo/2015/11/15/09/21/calculator-1044172_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/calculator-calculation-insurance-1044172/",
+      "https://pixabay.com/en/calculator-calculation-insurance-1044172/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20170201190343/https://pixabay.com/en/calculator-calculation-insurance-1044172/",
+      "timestamp": "20170201190343"
+    }
+  },
+  "author": "stevepb",
+  "tags": "calculator, calculation, insurance, finance, accounting, pen, investment, office, work, taxes, tax, accountant, business, paperwork, financial, document, bookkeeper, paper, calculate, desk, brown business, brown office, brown work, brown paper, brown finance, brown desk, brown company, brown document, brown accounting",
+  "size": {
+    "original": [
+      5472,
+      3648
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

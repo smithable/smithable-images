@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2486092,
+  "page": "https://pixabay.com/photos/home-interiors-kitchen-2486092/",
+  "uploaded": "2017-07-09",
+  "uploadedFrom": "/photo/2017/07/09/03/19/home-2486092_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/home-interiors-kitchen-2486092/",
+      "https://pixabay.com/en/home-interiors-kitchen-2486092/"
+    ],
+    "snapshot": null
+  },
+  "author": "user32212",
+  "tags": "home, interiors, kitchen, kitchen counter, kitchen countertop, countertop, living room, house, home furniture, home interior, house interior, design, interior design",
+  "size": {
+    "original": [
+      2981,
+      1992
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

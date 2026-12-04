@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1839406,
+  "page": "https://pixabay.com/photos/code-coding-computer-data-1839406/",
+  "uploaded": "2016-11-19",
+  "uploadedFrom": "/photo/2016/11/19/14/00/code-1839406_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/code-coding-computer-data-1839406/",
+      "https://pixabay.com/en/code-coding-computer-data-1839406/"
+    ],
+    "snapshot": null
+  },
+  "author": "Pexels",
+  "tags": "code, coding, computer, data, developing, development, ethernet, html, programmer, programming, screen, software, technology, work",
+  "size": {
+    "original": [
+      3543,
+      2365
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}
