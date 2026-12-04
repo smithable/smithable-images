@@ -4495,7 +4495,7 @@ images:
     subject: sea-clouds
     pixabay: 2609171
     alt: "White clouds over a pale sea with small islands far below"
-    tags: [hero, photo-real, sea, sky, clouds, islands, aerial, horizon, weather, cloud-service, calm]
+    tags: [hero, photo-real, sea, sky, clouds, islands, aerial, horizon, weather, calm]
   - id: fishing-village-p
     kind: hero
     style: photographs
@@ -4678,13 +4678,6 @@ images:
     pixabay: 2486092
     alt: "An open-plan home with a stone-topped kitchen island, wooden floors and a living room beyond"
     tags: [hero, photo-real, home, kitchen, living-room, interior, house, real-estate, wood]
-  - id: living-room-modern-p
-    kind: hero
-    style: photographs
-    subject: living-room-modern
-    pixabay: 998265
-    alt: "A rendered modern living room with a wall television, lit shelves, a low white table and a rug"
-    tags: [hero, photo-real, home, living-room, interior, modern, render, furniture, design]
   - id: apartment-interior-p
     kind: hero
     style: photographs
@@ -4797,13 +4790,6 @@ images:
     pixabay: 1940174
     alt: "A white kitchen with a dark stone-topped island, three wooden stools and two lantern lamps"
     tags: [hero, photo-real, kitchen, home, interior, island, stools, real-estate, renovation]
-  - id: kitchen-bar-stools-p
-    kind: hero
-    style: photographs
-    subject: kitchen-bar-stools
-    pixabay: 1171462
-    alt: "A rendered kitchen with a wooden breakfast bar, four wire stools and white cupboards"
-    tags: [hero, photo-real, kitchen, home, interior, bar, stools, render, design, modern]
   - id: kitchen-island-2-p
     kind: hero
     style: photographs

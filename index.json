@@ -13997,45 +13997,6 @@
     }
   },
   {
-    "id": "kitchen-bar-stools-p",
-    "kind": "hero",
-    "url": "https://docs.smithable.ai/images/hero/kitchen-bar-stools-p.webp",
-    "alt": "A rendered kitchen with a wooden breakfast bar, four wire stools and white cupboards",
-    "tags": [
-      "hero",
-      "photo-real",
-      "kitchen",
-      "home",
-      "interior",
-      "bar",
-      "stools",
-      "render",
-      "design",
-      "modern"
-    ],
-    "style": "photographs",
-    "subject": "kitchen-bar-stools",
-    "sha256": "de19674abc2a2eea50d7a2cbdc73e19285aaa712809c49211338920f3998ca5a",
-    "width": 1280,
-    "height": 1067,
-    "bytes": 197008,
-    "orientation": "landscape",
-    "tone": "mid",
-    "temperature": "warm",
-    "color": "#f8f8f8",
-    "source": "pixabay",
-    "photo": true,
-    "generated": false,
-    "credit": {
-      "page": "https://pixabay.com/photos/architecture-interior-furniture-1171462/",
-      "author": "Giovanni_cg",
-      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
-      "uploaded": "2016-01-31",
-      "evidence": "evidence/pixabay/1171462.json",
-      "fetched": "2026-12-04"
-    }
-  },
-  {
     "id": "kitchen-bright-p",
     "kind": "hero",
     "url": "https://docs.smithable.ai/images/hero/kitchen-bright-p.webp",
@@ -14598,44 +14559,6 @@
       "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
       "uploaded": "2017-05-25",
       "evidence": "evidence/pixabay/2344423.json",
-      "fetched": "2026-12-04"
-    }
-  },
-  {
-    "id": "living-room-modern-p",
-    "kind": "hero",
-    "url": "https://docs.smithable.ai/images/hero/living-room-modern-p.webp",
-    "alt": "A rendered modern living room with a wall television, lit shelves, a low white table and a rug",
-    "tags": [
-      "hero",
-      "photo-real",
-      "home",
-      "living-room",
-      "interior",
-      "modern",
-      "render",
-      "furniture",
-      "design"
-    ],
-    "style": "photographs",
-    "subject": "living-room-modern",
-    "sha256": "fab892a0b1590511a3b759c8af8926d4224e409429d8ec763c44ca9b22fb6810",
-    "width": 1280,
-    "height": 768,
-    "bytes": 93868,
-    "orientation": "landscape",
-    "tone": "mid",
-    "temperature": "warm",
-    "color": "#a89878",
-    "source": "pixabay",
-    "photo": true,
-    "generated": false,
-    "credit": {
-      "page": "https://pixabay.com/photos/furniture-living-room-modern-998265/",
-      "author": "newhouse",
-      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
-      "uploaded": "2015-10-20",
-      "evidence": "evidence/pixabay/998265.json",
       "fetched": "2026-12-04"
     }
   },
@@ -22013,7 +21936,6 @@
       "aerial",
       "horizon",
       "weather",
-      "cloud-service",
       "calm"
     ],
     "style": "photographs",
