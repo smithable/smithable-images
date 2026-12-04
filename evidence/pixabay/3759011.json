@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3759011,
+  "page": "https://pixabay.com/photos/coffee-espresso-latte-brown-coffee-3759011/",
+  "uploaded": "2018-10-19",
+  "uploadedFrom": "/photo/2018/10/19/16/46/coffee-3759011_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/coffee-espresso-latte-brown-coffee-3759011/",
+      "https://pixabay.com/en/coffee-espresso-latte-brown-coffee-3759011/"
+    ],
+    "snapshot": null
+  },
+  "author": "poedynchuk",
+  "tags": "coffee, espresso, latte, brown coffee",
+  "size": {
+    "original": [
+      4690,
+      5863
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

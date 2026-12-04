@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3373432,
+  "page": "https://pixabay.com/photos/snow-winter-mountains-house-home-3373432/",
+  "uploaded": "2018-05-04",
+  "uploadedFrom": "/photo/2018/05/04/07/55/snow-3373432_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/snow-winter-mountains-house-home-3373432/",
+      "https://pixabay.com/en/snow-winter-mountains-house-home-3373432/"
+    ],
+    "snapshot": null
+  },
+  "author": "JerzyGórecki",
+  "tags": "snow, winter, mountains, house, home, night, light, cozy, hope, view, nature, landscape, poland, forest, cottage, shelter, target",
+  "size": {
+    "original": [
+      4288,
+      2688
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

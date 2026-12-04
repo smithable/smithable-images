@@ -1,0 +1,24 @@
+{
+  "pixabayId": 775668,
+  "page": "https://pixabay.com/photos/antique-car-automobile-classic-775668/",
+  "uploaded": "2015-05-20",
+  "uploadedFrom": "/photo/2015/05/20/15/28/oldtimer-775668_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/antique-car-automobile-classic-775668/",
+      "https://pixabay.com/en/antique-car-automobile-classic-775668/"
+    ],
+    "snapshot": null
+  },
+  "author": "markusspiske",
+  "tags": "antique car, automobile, classic, vintage car automobile, nsu, rarity, retro, vintage, racing car, rims, vehicle, old, rare, chrome, spokes, run uphill, start number",
+  "size": {
+    "original": [
+      3033,
+      1981
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

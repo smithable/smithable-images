@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3612474,
+  "page": "https://pixabay.com/photos/traffic-road-street-cars-vehicles-3612474/",
+  "uploaded": "2018-08-17",
+  "uploadedFrom": "/photo/2018/08/17/10/04/traffic-3612474_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/traffic-road-street-cars-vehicles-3612474/",
+      "https://pixabay.com/en/traffic-road-street-cars-vehicles-3612474/"
+    ],
+    "snapshot": null
+  },
+  "author": "pixel2013",
+  "tags": "traffic, road, street, cars, vehicles, autos, avenue, urban, city, roadway, drive, lane, urban transport",
+  "size": {
+    "original": [
+      5184,
+      3694
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

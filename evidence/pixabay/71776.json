@@ -1,0 +1,27 @@
+{
+  "pixabayId": 71776,
+  "page": "https://pixabay.com/photos/fruit-market-fruits-market-stall-71776/",
+  "uploaded": "2012-12-21",
+  "uploadedFrom": "/photo/2012/12/21/13/14/fruit-71776_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/fruit-market-fruits-market-stall-71776/",
+      "https://pixabay.com/en/fruit-market-fruits-market-stall-71776/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20150915180730/https://pixabay.com/en/fruit-market-fruits-market-stall-71776/",
+      "timestamp": "20150915180730"
+    }
+  },
+  "author": "12019",
+  "tags": "fruit, market, fruits, market stall, street vendor, seattle, washington, shoppers, shopping, brown shopping, brown street, brown shop, brown fruits, brown market",
+  "size": {
+    "original": [
+      4725,
+      6300
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 682003,
+  "page": "https://pixabay.com/photos/forest-hiking-trees-path-trail-682003/",
+  "uploaded": "2015-03-20",
+  "uploadedFrom": "/photo/2015/03/20/09/59/forest-682003_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/forest-hiking-trees-path-trail-682003/",
+      "https://pixabay.com/en/forest-hiking-trees-path-trail-682003/"
+    ],
+    "snapshot": null
+  },
+  "author": "thomashendele",
+  "tags": "forest, hiking, trees, path, trail, mossy, forest trail, nature path, nature trail, woods, woodlands, forest path, away, moss, nature, outdoors",
+  "size": {
+    "original": [
+      2000,
+      1335
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

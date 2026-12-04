@@ -1,0 +1,27 @@
+{
+  "pixabayId": 791172,
+  "page": "https://pixabay.com/photos/tap-black-faucet-kitchen-sink-791172/",
+  "uploaded": "2015-05-31",
+  "uploadedFrom": "/photo/2015/05/31/11/24/tap-791172_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/tap-black-faucet-kitchen-sink-791172/",
+      "https://pixabay.com/en/tap-black-faucet-kitchen-sink-791172/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20181231100438/https://pixabay.com/en/tap-black-faucet-kitchen-sink-791172/",
+      "timestamp": "20181231100438"
+    }
+  },
+  "author": "kaboompics",
+  "tags": "tap, black, faucet, kitchen, sink, interior, design, modern, water",
+  "size": {
+    "original": [
+      5395,
+      3597
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

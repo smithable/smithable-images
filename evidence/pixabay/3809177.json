@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3809177,
+  "page": "https://pixabay.com/photos/tool-wood-to-carve-tools-work-3809177/",
+  "uploaded": "2018-11-11",
+  "uploadedFrom": "/photo/2018/11/11/17/13/tool-3809177_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/tool-wood-to-carve-tools-work-3809177/",
+      "https://pixabay.com/en/tool-wood-to-carve-tools-work-3809177/"
+    ],
+    "snapshot": null
+  },
+  "author": "LPArt",
+  "tags": "tool, wood, to carve, tools, work, equipment, carpenter, table, carpentry, handyman, building, hammer, woodwork, woodworking, traditional, homemade, art, master, planing",
+  "size": {
+    "original": [
+      4336,
+      2898
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

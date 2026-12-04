@@ -1,0 +1,27 @@
+{
+  "pixabayId": 2463779,
+  "page": "https://pixabay.com/photos/books-bookshelf-library-education-2463779/",
+  "uploaded": "2017-07-02",
+  "uploadedFrom": "/photo/2017/07/02/09/03/books-2463779_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/books-bookshelf-library-education-2463779/",
+      "https://pixabay.com/en/books-bookshelf-library-education-2463779/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20181229233912/https://pixabay.com/en/books-bookshelf-library-education-2463779/",
+      "timestamp": "20181229233912"
+    }
+  },
+  "author": "AhmadArdity",
+  "tags": "books, bookshelf, library, education, literature, read, knowledge, bookstore, row, research, learning, publication, reading, literary, shelf",
+  "size": {
+    "original": [
+      4568,
+      3218
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

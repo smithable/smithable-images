@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1681485,
+  "page": "https://pixabay.com/photos/lake-mountains-hut-mountain-lake-1681485/",
+  "uploaded": "2016-09-19",
+  "uploadedFrom": "/photo/2016/09/19/22/46/lake-1681485_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/lake-mountains-hut-mountain-lake-1681485/",
+      "https://pixabay.com/en/lake-mountains-hut-mountain-lake-1681485/"
+    ],
+    "snapshot": null
+  },
+  "author": "TeeFarm",
+  "tags": "lake, mountains, hut, mountain lake, mountain hut, cabin, building, house, alpine, alps, nature, scenic, lake oeschinen, switzerland",
+  "size": {
+    "original": [
+      5472,
+      3648
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

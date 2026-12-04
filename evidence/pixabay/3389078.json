@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3389078,
+  "page": "https://pixabay.com/photos/giglio-island-mediterranean-3389078/",
+  "uploaded": "2018-05-10",
+  "uploadedFrom": "/photo/2018/05/10/23/04/giglio-3389078_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/giglio-island-mediterranean-3389078/",
+      "https://pixabay.com/en/giglio-island-mediterranean-3389078/"
+    ],
+    "snapshot": null
+  },
+  "author": "Couleur",
+  "tags": "giglio, island, mediterranean, tuscan archipelago, island of giglio, italy, landscape, village, sea, summer",
+  "size": {
+    "original": [
+      4706,
+      3137
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

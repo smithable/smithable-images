@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1984238,
+  "page": "https://pixabay.com/photos/color-samples-trend-colors-1984238/",
+  "uploaded": "2017-01-16",
+  "uploadedFrom": "/photo/2017/01/16/14/59/color-patterns-1984238_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/color-samples-trend-colors-1984238/",
+      "https://pixabay.com/en/color-samples-trend-colors-1984238/"
+    ],
+    "snapshot": null
+  },
+  "author": "stux",
+  "tags": "color samples, trend colors, interior design, interior-design, judgement, decision, layout, inneneinrichter, interior architect, painter, wall gestalter, to dye, color circle, paint brush, color theory, itten",
+  "size": {
+    "original": [
+      4752,
+      3168
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1516352,
+  "page": "https://pixabay.com/photos/hairdressing-cutting-hair-haircut-1516352/",
+  "uploaded": "2016-07-14",
+  "uploadedFrom": "/photo/2016/07/14/08/39/hairdressing-1516352_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/hairdressing-cutting-hair-haircut-1516352/",
+      "https://pixabay.com/en/hairdressing-cutting-hair-haircut-1516352/"
+    ],
+    "snapshot": null
+  },
+  "author": "Jo_Johnston",
+  "tags": "hairdressing, cutting hair, haircut, hair, comb, hair cut, scissors, hairdresser, cut, cutting, gray hair",
+  "size": {
+    "original": [
+      2592,
+      1728
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}

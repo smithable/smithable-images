@@ -1,0 +1,27 @@
+{
+  "pixabayId": 2297204,
+  "page": "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/",
+  "uploaded": "2017-05-09",
+  "uploadedFrom": "/photo/2017/05/09/03/46/alberta-2297204_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/",
+      "https://pixabay.com/en/alberta-canada-lake-mountains-2297204/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20180903160223/https://pixabay.com/en/alberta-canada-lake-mountains-2297204/",
+      "timestamp": "20180903160223"
+    }
+  },
+  "author": "jameswheeler",
+  "tags": "alberta, canada, lake, mountains, banff, beautiful, amazing, blue, forest, lake louise, landscape, nature, reflection, rock, sunrise, water, canadian, destination, outdoor, peaceful, peaks, pristine, rockies, scenery, scenic, summit, tranquil, nature wallpaper, blue nature, blue water, blue forest, blue landscape, blue mountain, blue sunrise, blue beauty, blue wallpaper, blue peace, blue rock, blue lake, blue natural",
+  "size": {
+    "original": [
+      4226,
+      2847
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-04"
+}
