@@ -17080,32 +17080,6 @@
       "generated": true
     },
     {
-      "id": "garden-6-sq",
-      "kind": "sample",
-      "url": "https://docs.smithable.ai/images/files/4e3d6dc6bcd8fccfc1e9442be1c7b4732ac6fe9d2cd6ff188086d24a316c1ff3.webp",
-      "alt": "Gloved hands pruning a rose bush",
-      "tags": [
-        "sample",
-        "service",
-        "garden",
-        "gardening",
-        "pruning"
-      ],
-      "style": "lifelike",
-      "subject": "garden-6",
-      "sha256": "4e3d6dc6bcd8fccfc1e9442be1c7b4732ac6fe9d2cd6ff188086d24a316c1ff3",
-      "width": 640,
-      "height": 640,
-      "bytes": 56388,
-      "orientation": "square",
-      "tone": "mid",
-      "temperature": "warm",
-      "color": "#181808",
-      "source": "gpt-image-2",
-      "photo": true,
-      "generated": true
-    },
-    {
       "id": "garden-7-sq",
       "kind": "sample",
       "url": "https://docs.smithable.ai/images/files/19acb788906fe6bd0b1148488c4f9cac5f0c7b7cfb60be961c1510f4433d2801.webp",
@@ -28737,32 +28711,6 @@
       "tone": "mid",
       "temperature": "warm",
       "color": "#988878",
-      "source": "gpt-image-2",
-      "photo": true,
-      "generated": true
-    },
-    {
-      "id": "painting-6-sq",
-      "kind": "sample",
-      "url": "https://docs.smithable.ai/images/files/34172c0e08cb8ddbd2420c0773501a1fee41e5811be646c9160aedce3944b042.webp",
-      "alt": "A hand cutting in with a brush along a window frame",
-      "tags": [
-        "sample",
-        "service",
-        "painting",
-        "painter",
-        "brush"
-      ],
-      "style": "lifelike",
-      "subject": "painting-6",
-      "sha256": "34172c0e08cb8ddbd2420c0773501a1fee41e5811be646c9160aedce3944b042",
-      "width": 640,
-      "height": 640,
-      "bytes": 20574,
-      "orientation": "square",
-      "tone": "light",
-      "temperature": "warm",
-      "color": "#887868",
       "source": "gpt-image-2",
       "photo": true,
       "generated": true

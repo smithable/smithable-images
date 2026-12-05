@@ -8315,17 +8315,6 @@ images:
     prompt: "A half-painted room with covered furniture and a ladder."
     alt: "A half-painted room with covered furniture and a ladder"
     tags: [sample, service, painting, painter, room]
-  - id: painting-6-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: painting-6
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A hand cutting in with a brush along a window frame."
-    alt: "A hand cutting in with a brush along a window frame"
-    tags: [sample, service, painting, painter, brush]
   - id: painting-7-sq
     kind: sample
     shape: square
@@ -8469,17 +8458,6 @@ images:
     prompt: "A new stone patio with potted plants."
     alt: "A new stone patio with potted plants"
     tags: [sample, service, garden, gardening, patio]
-  - id: garden-6-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: garden-6
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Gloved hands pruning a rose bush."
-    alt: "Gloved hands pruning a rose bush"
-    tags: [sample, service, garden, gardening, pruning]
   - id: garden-7-sq
     kind: sample
     shape: square
