@@ -4888,3 +4888,54 @@ images:
     pixabay: 3351156
     alt: "Trays of cherry tomatoes with peppers, courgettes, onions and bananas on a market stall"
     tags: [hero, photo-real, market, vegetables, tomatoes, peppers, produce, grocery, food, farm]
+  # Johan's picks from the daily batch of 12-05 (T933): Pixabay from before its licence change
+  # and Commons; each described from the picture itself.
+  - id: wedding-flowers-p
+    kind: hero
+    style: photographs
+    subject: wedding-flowers
+    pixabay: 1853622
+    alt: "A tall silver vase with a bouquet of white, cream and dusty purple flowers on a table set with glasses and candle holders"
+    tags: [hero, photo-real, wedding, flowers, bouquet, table, centrepiece, event, venue, florist, dinner]
+  - id: notebook-pen-p
+    kind: hero
+    style: photographs
+    subject: notebook-pen
+    pixabay: 1840276
+    alt: "A silver fountain pen resting on an open ruled notebook with handwritten notes, on a wooden table"
+    tags: [hero, photo-real, notebook, pen, fountain-pen, writing, diary, notes, journal, study]
+  - id: notebook-pen-2-p
+    kind: hero
+    style: photographs
+    subject: notebook-pen-2
+    pixabay: 1854169
+    alt: "An uncapped black fountain pen lying on a sheet with a short handwritten quotation, on a dark table"
+    tags: [hero, photo-real, pen, fountain-pen, writing, letter, paper, quote, stationery]
+  - id: notebook-pen-3-p
+    kind: hero
+    style: photographs
+    subject: notebook-pen-3
+    pixabay: 1276779
+    alt: "An open lined notebook with a fountain pen beside a cup of black coffee on a green saucer, seen from above"
+    tags: [hero, photo-real, notebook, pen, coffee, desk, writing, journal, planning, flat-lay]
+  - id: desk-notebook-phone-p
+    kind: hero
+    style: photographs
+    subject: desk-notebook-phone
+    pixabay: 2846221
+    alt: "A phone lying on an open notebook with a pen, beside the corner of a silver laptop on a worn wooden desk"
+    tags: [hero, photo-real, notebook, pen, phone, laptop, desk, work, office, business]
+  - id: car-charging-p
+    kind: hero
+    style: photographs
+    subject: car-charging
+    pixabay: 734573
+    alt: "A yellow coiled cable plugged into the charging port beside the tail lights of a small white electric car"
+    tags: [hero, photo-real, electric-car, charging, cable, transport, energy, mobility, garage]
+  - id: car-charging-2-p
+    kind: hero
+    style: photographs
+    subject: car-charging-2
+    pixabay: 1458836
+    alt: "A small white electric car plugged into a green charging post with an orange cable"
+    tags: [hero, photo-real, electric-car, charging, station, cable, transport, energy, mobility]

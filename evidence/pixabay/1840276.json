@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1840276,
+  "page": "https://pixabay.com/photos/notebook-notes-pen-writing-diary-1840276/",
+  "uploaded": "2016-11-19",
+  "uploadedFrom": "/photo/2016/11/19/16/48/notebook-1840276_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/notebook-notes-pen-writing-diary-1840276/",
+      "https://pixabay.com/en/notebook-notes-pen-writing-diary-1840276/"
+    ],
+    "snapshot": null
+  },
+  "author": "Pexels",
+  "tags": "notebook, notes, pen, writing, diary, paper, fountain pen, journal, write, writing notes",
+  "size": {
+    "original": [
+      4592,
+      3448
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-05"
+}
