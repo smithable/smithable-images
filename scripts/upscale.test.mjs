@@ -5,7 +5,10 @@ import { classOf, current, needs, queue, usesOf, widthsFor } from "./upscale.mjs
 const hero = (id, width, tags = []) => ({ id, kind: "hero", width, tags, sha256: id });
 const sample = (id, width, uses) => ({ id, kind: "sample", width, tags: [], uses, sha256: id });
 
-test("uses default by kind; logos and icons have none", () => {
+test("uses default by kind; logos, icons and square samples have none", () => {
+  const square = { ...sample("q", 640), shape: "square" };
+  assert.deepEqual(usesOf(square), []);
+  assert.deepEqual(queue([square], new Map()), []);
   assert.deepEqual(usesOf(hero("h", 1600)), ["hero"]);
   assert.deepEqual(usesOf(sample("s", 900)), ["item"]);
   assert.deepEqual(usesOf(sample("s", 900, ["hero"])), ["item", "hero"]);

@@ -62,6 +62,9 @@ const KINDS = {
   icon: { size: "1024x1024", long: 256, quality: 90, transparent: true },
 };
 
+// The side a square sample is stored at (`shape: square`, a record's picture: small beside a hero).
+const SQUARE_LONG = 640;
+
 // USD per picture, from OpenAI's pricing page (checked 2026-10-02); check again before a big run.
 const PRICE = {
   "gpt-image-1": { low: [0.011, 0.016], medium: [0.042, 0.063], high: [0.167, 0.25] },
@@ -123,6 +126,9 @@ const entries = manifest.images.map((e) => {
   // What else a sample may serve as besides an item's picture (T1040): a hero under a title, a filler beside text.
   if (e.uses !== undefined && (e.kind !== "sample" || !Array.isArray(e.uses) || !e.uses.length || e.uses.some((u) => !["hero", "filler"].includes(u))))
     throw new Error(`${e.id}: uses is a list of hero and filler, on a sample`);
+  // A small square picture for a record's card and page (T2342): made by an image model from a prompt.
+  if (e.shape !== undefined && (e.shape !== "square" || e.kind !== "sample" || !(e.prompt || (e.from && e.model)) || e.uses))
+    throw new Error(`${e.id}: shape is square, on a sample made from a prompt or copied with its model, with no uses`);
   return {
     ...e,
     model: e.model ?? defaults.models?.[e.kind] ?? "gpt-image-1-mini",
@@ -155,14 +161,16 @@ if (reused.length && !args.upload && !args["dry-run"])
 // A picture may name its style (a product shot in the sample kind); otherwise its kind's.
 const promptOf = (e) =>
   [e.prompt, defaults.style?.[e["prompt-style"] ?? e.kind] ?? defaults.style?.all].filter(Boolean).join(" ");
+const sizeOf = (e) => (e.shape === "square" ? "1024x1024" : KINDS[e.kind].size);
+const longOf = (e) => (e.shape === "square" ? SQUARE_LONG : KINDS[e.kind].long);
 const priceOf = (e) => {
   const p = PRICE[e.model]?.[e.quality];
   if (!p) throw new Error(`${e.id}: no price for ${e.model} at ${e.quality}`);
-  return KINDS[e.kind].size === "1024x1024" ? p[0] : p[1];
+  return sizeOf(e) === "1024x1024" ? p[0] : p[1];
 };
 
 function requestBody(e) {
-  const body = { model: e.model, prompt: promptOf(e), size: KINDS[e.kind].size, quality: e.quality, n: 1 };
+  const body = { model: e.model, prompt: promptOf(e), size: sizeOf(e), quality: e.quality, n: 1 };
   // Photographs come back as high-quality JPEG (a tenth of a PNG's size; they are re-encoded as
   // WebP anyway), so a batch's output file stays small. Transparent ones need PNG.
   if (KINDS[e.kind].transparent) Object.assign(body, { output_format: "png", background: "transparent" });
@@ -220,7 +228,7 @@ async function store(e, input) {
   if (kind.transparent) input = await clearHaze(input);
   const resize = photographed(e)
     ? { width: kind.long, height: Math.round((kind.long * 2) / 3), fit: "cover", position: "attention", withoutEnlargement: true }
-    : { width: kind.long, height: kind.long, fit: "inside", withoutEnlargement: true };
+    : { width: longOf(e), height: longOf(e), fit: "inside", withoutEnlargement: true };
   const output = sharp(input)
     .rotate()
     .resize(resize)
@@ -438,7 +446,7 @@ function dryRun() {
   const toMake = missing.filter((e) => e.prompt);
   const byModel = {};
   for (const e of toMake) {
-    const key = `${e.model} ${e.quality} ${KINDS[e.kind].size}`;
+    const key = `${e.model} ${e.quality} ${sizeOf(e)}`;
     byModel[key] ??= { count: 0, cost: 0 };
     byModel[key].count++;
     byModel[key].cost += priceOf(e);
@@ -652,13 +660,14 @@ async function sheets() {
   const cell = 300;
   const label = 22;
   const cols = 6;
-  for (const kind of Object.keys(KINDS)) {
-    const present = selected.filter((e) => e.kind === kind && existsSync(e.file));
+  // Square samples have sheets of their own, so none is cut to 3:2.
+  for (const [kind, shape] of [...Object.keys(KINDS).map((k) => [k]), ["sample", "square"]]) {
+    const present = selected.filter((e) => e.kind === kind && e.shape === shape && existsSync(e.file));
     if (!present.length) continue;
     for (let page = 0; page * 48 < present.length; page++) {
       const slice = present.slice(page * 48, page * 48 + 48);
       const rows = Math.ceil(slice.length / cols);
-      const height = KINDS[kind].size === "1536x1024" ? Math.round(cell * (2 / 3)) : cell;
+      const height = sizeOf(slice[0]) === "1536x1024" ? Math.round(cell * (2 / 3)) : cell;
       const composites = [];
       for (const [i, e] of slice.entries()) {
         const left = (i % cols) * cell;
@@ -682,7 +691,7 @@ async function sheets() {
           top: top + height,
         });
       }
-      const name = `sheet-${kind}${page ? `-${page + 1}` : ""}.jpg`;
+      const name = `sheet-${kind}${shape ? `-${shape}` : ""}${page ? `-${page + 1}` : ""}.jpg`;
       const jpeg = await sharp({ create: { width: cols * cell, height: rows * (height + label), channels: 3, background: "#222" } })
         .composite(composites)
         .jpeg({ quality: 85 })
