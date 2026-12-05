@@ -65,14 +65,15 @@ const KINDS = {
 // The side a square sample is stored at (`shape: square`, a record's picture: small beside a hero).
 const SQUARE_LONG = 640;
 
-// USD per picture, from OpenAI's pricing page (checked 2026-10-02); check again before a big run.
+// USD per picture, from OpenAI's pricing page (checked 2026-10-02, gpt-image-2 low
+// at 1024 square measured from the API's token counts 2026-12-05); check again before a big run.
 const PRICE = {
   "gpt-image-1": { low: [0.011, 0.016], medium: [0.042, 0.063], high: [0.167, 0.25] },
   "gpt-image-1-mini": { low: [0.005, 0.006], medium: [0.011, 0.015], high: [0.036, 0.052] },
   "gpt-image-1.5": { low: [0.009, 0.013], medium: [0.034, 0.05], high: [0.133, 0.2] },
-  "gpt-image-2": { low: [0.006, 0.005], medium: [0.053, 0.041], high: [0.211, 0.165] },
+  "gpt-image-2": { low: [0.0068, 0.005], medium: [0.053, 0.041], high: [0.211, 0.165] },
 };
-const BATCH_MODELS = new Set(["gpt-image-1", "gpt-image-1-mini", "gpt-image-1.5"]);
+const BATCH_MODELS = new Set(["gpt-image-1", "gpt-image-1-mini", "gpt-image-1.5", "gpt-image-2"]);
 
 const manifest = parse(readFileSync(join(ROOT, "manifest.yml"), "utf8"));
 const defaults = manifest.defaults ?? {};
