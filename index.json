@@ -12104,6 +12104,7 @@
       "service",
       "electrical",
       "electrician",
+      "multimeter",
       "cable"
     ],
     "style": "lifelike",
@@ -36078,7 +36079,7 @@
     "id": "staff-builder-2-sq",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/staff-builder-2-sq.webp",
-    "alt": "A builder in a worn work jacket, tool belt and yellow hard hat on a building site",
+    "alt": "A builder in a worn work jacket and yellow hard hat on a building site",
     "tags": [
       "sample",
       "staff",

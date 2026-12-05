@@ -6014,7 +6014,7 @@ images:
     quality: low
     prompt-style: record
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A builder in a worn work jacket, tool belt and yellow hard hat on a building site. A woman. This person has olive skin."
-    alt: "A builder in a worn work jacket, tool belt and yellow hard hat on a building site"
+    alt: "A builder in a worn work jacket and yellow hard hat on a building site"
     tags: [sample, staff, builder, construction, portrait, person]
   - id: staff-painter-sq
     kind: sample
@@ -8556,7 +8556,7 @@ images:
     prompt-style: record
     prompt: "A dark blue multimeter lying flat on a workbench beside one neat coil of cable. Everything rests on the bench. A blank screen and no lettering."
     alt: "A dark blue multimeter lying flat on a workbench beside one neat coil of cable"
-    tags: [sample, service, electrical, electrician, cable]
+    tags: [sample, service, electrical, electrician, multimeter, cable]
   - id: painting-sq
     kind: sample
     shape: square
