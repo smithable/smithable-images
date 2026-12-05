@@ -25,7 +25,7 @@ function library(t, entries) {
   symlinkSync(fileURLToPath(new URL("../node_modules", import.meta.url)), join(root, "node_modules"), "dir");
   writeFileSync(join(root, "manifest.yml"), `defaults:
   quality: medium
-  models: {sample: gpt-image-1.5}
+  models: {sample: gpt-image-2}
 styles:
   - id: lifelike
     kind: ai-realistic
@@ -41,12 +41,20 @@ test("a square sample is priced as a square and a plain one as 3:2", (t) => {
   const { run } = library(t, entry("dog", "shape: square\n    prompt: A dog") + entry("barn", "prompt: A barn"));
   const r = run("--dry-run");
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /1 × gpt-image-1\.5 medium 1024x1024: \$0\.03\b/);
-  assert.match(r.stdout, /1 × gpt-image-1\.5 medium 1536x1024: \$0\.05\b/);
+  assert.match(r.stdout, /1 × gpt-image-2 medium 1024x1024: \$0\.05\b/);
+  assert.match(r.stdout, /1 × gpt-image-2 medium 1536x1024: \$0\.04\b/);
+});
+
+test("an entry that names a retired model is reported, not priced", (t) => {
+  const { run } = library(t, entry("dog", "prompt: A dog") + entry("barn", "model: gpt-image-1.5\n    prompt: A barn"));
+  const r = run("--dry-run");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /1 entries name a retired model or none \(barn: gpt-image-1\.5\)/);
+  assert.match(r.stdout, /1 × gpt-image-2 medium 1536x1024/);
 });
 
 test("a square sample is cut and stored at 640 px a side, indexed as square and generated", async (t) => {
-  const { root, run } = library(t, entry("dog", "shape: square\n    model: gpt-image-1.5\n    from: dog.png"));
+  const { root, run } = library(t, entry("dog", "shape: square\n    model: gpt-image-2\n    from: dog.png"));
   await sharp({ create: { width: 1200, height: 800, channels: 3, background: "#876" } }).png().toFile(join(root, "dog.png"));
   const r = run("--index");
   assert.equal(r.status, 0, r.stderr);

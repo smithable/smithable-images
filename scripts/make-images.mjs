@@ -68,12 +68,12 @@ const SQUARE_LONG = 640;
 // USD per picture, from OpenAI's pricing page (checked 2026-10-02, gpt-image-2 low
 // at 1024 square measured from the API's token counts 2026-12-05); check again before a big run.
 const PRICE = {
-  "gpt-image-1": { low: [0.011, 0.016], medium: [0.042, 0.063], high: [0.167, 0.25] },
-  "gpt-image-1-mini": { low: [0.005, 0.006], medium: [0.011, 0.015], high: [0.036, 0.052] },
-  "gpt-image-1.5": { low: [0.009, 0.013], medium: [0.034, 0.05], high: [0.133, 0.2] },
   "gpt-image-2": { low: [0.0068, 0.005], medium: [0.053, 0.041], high: [0.211, 0.165] },
 };
-const BATCH_MODELS = new Set(["gpt-image-1", "gpt-image-1-mini", "gpt-image-1.5", "gpt-image-2"]);
+const BATCH_MODELS = new Set(["gpt-image-2"]);
+// Models OpenAI has shut down (checked 2026-12-05). Older entries keep naming them, as the record
+// of what made their picture; making one again takes a current model on the entry.
+const RETIRED = new Set(["gpt-image-1", "gpt-image-1-mini", "gpt-image-1.5"]);
 
 const manifest = parse(readFileSync(join(ROOT, "manifest.yml"), "utf8"));
 const defaults = manifest.defaults ?? {};
@@ -132,7 +132,7 @@ const entries = manifest.images.map((e) => {
     throw new Error(`${e.id}: shape is square, on a sample made from a prompt or copied with its model, with no uses`);
   return {
     ...e,
-    model: e.model ?? defaults.models?.[e.kind] ?? "gpt-image-1-mini",
+    model: e.model ?? defaults.models?.[e.kind],
     quality: e.quality ?? defaults.quality ?? "medium",
     file: join(ROOT, "images", e.kind, `${e.id}.webp`),
   };
@@ -169,6 +169,17 @@ const priceOf = (e) => {
   if (!p) throw new Error(`${e.id}: no price for ${e.model} at ${e.quality}`);
   return sizeOf(e) === "1024x1024" ? p[0] : p[1];
 };
+
+// The missing pictures a current model can make; the others are named, and the run ends as failed.
+function toGenerate() {
+  const prompted = missing.filter((e) => e.prompt);
+  const dead = prompted.filter((e) => !e.model || RETIRED.has(e.model));
+  if (dead.length) {
+    console.log(`${dead.length} entries name a retired model or none (${dead[0].id}: ${dead[0].model ?? "no model"}); give each a current model to make it`);
+    if (!args["dry-run"]) process.exitCode = 1;
+  }
+  return prompted.filter((e) => !dead.includes(e));
+}
 
 function requestBody(e) {
   const body = { model: e.model, prompt: promptOf(e), size: sizeOf(e), quality: e.quality, n: 1 };
@@ -444,7 +455,7 @@ async function pool(items, n, fn) {
 }
 
 function dryRun() {
-  const toMake = missing.filter((e) => e.prompt);
+  const toMake = toGenerate();
   const byModel = {};
   for (const e of toMake) {
     const key = `${e.model} ${e.quality} ${sizeOf(e)}`;
@@ -453,7 +464,7 @@ function dryRun() {
     byModel[key].cost += priceOf(e);
   }
   for (const e of missing) console.log(`${e.kind}/${e.id}  ${e.from ? `from ${e.from}` : e.photo ? `photo ${e.photo}` : e.pixabay ? `pixabay ${e.pixabay}` : e.wordpress ? `wordpress ${e.wordpress}` : `${e.model} ${e.quality}: ${promptOf(e)}`}`);
-  console.log(`\n${missing.length - toMake.length} to copy or fetch, ${toMake.length} to generate, ${selected.length - missing.length} present`);
+  console.log(`\n${missing.filter((e) => !e.prompt).length} to copy or fetch, ${toMake.length} to generate, ${selected.length - missing.length} present`);
   let total = 0;
   for (const [key, { count, cost }] of Object.entries(byModel)) {
     console.log(`  ${String(count).padStart(4)} × ${key}: $${cost.toFixed(2)}`);
@@ -578,7 +589,7 @@ async function copyFiles() {
 
 async function generate() {
   await copyFiles();
-  const toMake = missing.filter((e) => e.prompt);
+  const toMake = toGenerate();
   let tokens = 0;
   const failures = await pool(toMake, Number(args.concurrency), async (e) => {
     const res = await api("/images/generations", {
@@ -601,7 +612,7 @@ const readBatches = () => (existsSync(BATCHES) ? JSON.parse(readFileSync(BATCHES
 async function batch(step) {
   if (step === "submit") {
     await copyFiles();
-    const toMake = missing.filter((e) => e.prompt);
+    const toMake = toGenerate();
     const direct = toMake.filter((e) => !BATCH_MODELS.has(e.model));
     if (direct.length) console.log(`${direct.length} entries use a model the Batch API does not take (${direct[0].model}); run them without --batch`);
     const batches = readBatches();
