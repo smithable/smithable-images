@@ -1,0 +1,24 @@
+{
+  "pixabayId": 734573,
+  "page": "https://pixabay.com/photos/electric-car-refuel-electricity-734573/",
+  "uploaded": "2015-04-22",
+  "uploadedFrom": "/photo/2015/04/22/10/49/electric-car-734573_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/electric-car-refuel-electricity-734573/",
+      "https://pixabay.com/en/electric-car-refuel-electricity-734573/"
+    ],
+    "snapshot": null
+  },
+  "author": "stux",
+  "tags": "electric car, refuel, electricity, ecology, e car, automobile, fuel, power cable, ecologically, technology, energy, gas pump, gas station, environmental protection, eco, charging station, cable, yellow",
+  "size": {
+    "original": [
+      4752,
+      3168
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-05"
+}

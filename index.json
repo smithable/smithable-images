@@ -2404,6 +2404,82 @@
     ]
   },
   {
+    "id": "car-charging-2-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/car-charging-2-p.webp",
+    "alt": "A small white electric car plugged into a green charging post with an orange cable",
+    "tags": [
+      "hero",
+      "photo-real",
+      "electric-car",
+      "charging",
+      "station",
+      "cable",
+      "transport",
+      "energy",
+      "mobility"
+    ],
+    "style": "photographs",
+    "subject": "car-charging-2",
+    "sha256": "e97e4133d78b2823ac141922bbd67212aad06ac60acb7471cc0b50e6bb94221e",
+    "width": 1280,
+    "height": 719,
+    "bytes": 60312,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "cool",
+    "color": "#a8d8f8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/electric-car-car-electric-vehicle-1458836/",
+      "author": "VariousPhotography",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-06-15",
+      "evidence": "evidence/pixabay/1458836.json",
+      "fetched": "2026-12-05"
+    }
+  },
+  {
+    "id": "car-charging-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/car-charging-p.webp",
+    "alt": "A yellow coiled cable plugged into the charging port beside the tail lights of a small white electric car",
+    "tags": [
+      "hero",
+      "photo-real",
+      "electric-car",
+      "charging",
+      "cable",
+      "transport",
+      "energy",
+      "mobility",
+      "garage"
+    ],
+    "style": "photographs",
+    "subject": "car-charging",
+    "sha256": "62944cba362737bd289bb25f677f2fff03e3fa535697bf12eebfd3f77791c05c",
+    "width": 1280,
+    "height": 853,
+    "bytes": 60656,
+    "orientation": "landscape",
+    "tone": "light",
+    "temperature": "neutral",
+    "color": "#e8e8f8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/electric-car-refuel-electricity-734573/",
+      "author": "stux",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2015-04-22",
+      "evidence": "evidence/pixabay/734573.json",
+      "fetched": "2026-12-05"
+    }
+  },
+  {
     "id": "car-electric-b",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/car-electric-b.webp",
@@ -5206,6 +5282,45 @@
       "uploaded": "2017-11-27",
       "evidence": "evidence/pixabay/2982270.json",
       "fetched": "2026-11-21"
+    }
+  },
+  {
+    "id": "desk-notebook-phone-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/desk-notebook-phone-p.webp",
+    "alt": "A phone lying on an open notebook with a pen, beside the corner of a silver laptop on a worn wooden desk",
+    "tags": [
+      "hero",
+      "photo-real",
+      "notebook",
+      "pen",
+      "phone",
+      "laptop",
+      "desk",
+      "work",
+      "office",
+      "business"
+    ],
+    "style": "photographs",
+    "subject": "desk-notebook-phone",
+    "sha256": "611980d54a5261a8272d43bb241e0c3e0876801f6ba0024af7598623f9bbaf46",
+    "width": 1280,
+    "height": 853,
+    "bytes": 71960,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#c8c8d8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/business-computer-mobile-smartphone-2846221/",
+      "author": "6689062",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2017-10-12",
+      "evidence": "evidence/pixabay/2846221.json",
+      "fetched": "2026-12-05"
     }
   },
   {
@@ -11043,6 +11158,44 @@
       "uploaded": "2018-05-18",
       "evidence": "evidence/pixabay/3410836.json",
       "fetched": "2026-12-04"
+    }
+  },
+  {
+    "id": "fountain-pen-paper-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/fountain-pen-paper-p.webp",
+    "alt": "An uncapped black fountain pen lying on a sheet with a short handwritten quotation, on a dark table",
+    "tags": [
+      "hero",
+      "photo-real",
+      "pen",
+      "fountain-pen",
+      "writing",
+      "paper",
+      "handwriting",
+      "quote",
+      "stationery"
+    ],
+    "style": "photographs",
+    "subject": "fountain-pen-paper",
+    "sha256": "c853db2d663214e452e3977711d4f86273dcbc67cb5ad42eb95c9f8ee0ee1ea2",
+    "width": 1280,
+    "height": 853,
+    "bytes": 22688,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#d8c8c8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
+      "author": "Pexels",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-11-23",
+      "evidence": "evidence/pixabay/1854169.json",
+      "fetched": "2026-12-05"
     }
   },
   {
@@ -18733,6 +18886,33 @@
     ]
   },
   {
+    "id": "marketplace-hero-ink-goods",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/marketplace-hero-ink-goods.webp",
+    "alt": "A drawn still life of second-hand things: a chair, a lamp, a bicycle, books, a record player, a teapot with cups and a basket",
+    "tags": [
+      "hero",
+      "marketplace",
+      "ink-wash",
+      "illustration",
+      "second-hand",
+      "still-life"
+    ],
+    "style": "ink-wash",
+    "subject": "marketplace-hero-7",
+    "sha256": "3f778a3fc2359620a6f4371797870def4d5adef989f6aabe5bd69c82169a664d",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 205076,
+    "orientation": "landscape",
+    "tone": "light",
+    "temperature": "neutral",
+    "color": "#f8f8e8",
+    "source": "gpt-image-2",
+    "photo": false,
+    "generated": true
+  },
+  {
     "id": "marketplace-hero-p",
     "kind": "hero",
     "url": "https://docs.smithable.ai/images/hero/marketplace-hero-p.webp",
@@ -19452,6 +19632,84 @@
       "licence": "CC0 1.0 (WordPress Photo Directory)",
       "evidence": "evidence/wordpress/1926976fc8.json",
       "fetched": "2026-11-21"
+    }
+  },
+  {
+    "id": "notebook-pen-2-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/notebook-pen-2-p.webp",
+    "alt": "An open lined notebook with a fountain pen beside a cup of black coffee on a green saucer, seen from above",
+    "tags": [
+      "hero",
+      "photo-real",
+      "notebook",
+      "pen",
+      "coffee",
+      "desk",
+      "writing",
+      "journal",
+      "planning",
+      "flat-lay"
+    ],
+    "style": "photographs",
+    "subject": "notebook-pen-2",
+    "sha256": "22d6a75d35c4a955866584aa31429ad59383f2b28126593dbd8fb8aa07e36963",
+    "width": 1280,
+    "height": 837,
+    "bytes": 67070,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#d8d8d8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/notepad-coffee-pen-fountain-pen-1276779/",
+      "author": "freephotocc",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-03-24",
+      "evidence": "evidence/pixabay/1276779.json",
+      "fetched": "2026-12-05"
+    }
+  },
+  {
+    "id": "notebook-pen-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/notebook-pen-p.webp",
+    "alt": "A silver fountain pen resting on an open ruled notebook with handwritten notes, on a wooden table",
+    "tags": [
+      "hero",
+      "photo-real",
+      "notebook",
+      "pen",
+      "fountain-pen",
+      "writing",
+      "diary",
+      "notes",
+      "journal",
+      "study"
+    ],
+    "style": "photographs",
+    "subject": "notebook-pen",
+    "sha256": "e81fdd714e5c6b4c9902d15e9348ea37a18d71915cff2d609afd52ab7ee4ddbd",
+    "width": 1280,
+    "height": 961,
+    "bytes": 31722,
+    "orientation": "landscape",
+    "tone": "light",
+    "temperature": "warm",
+    "color": "#c8b8a8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/notebook-notes-pen-writing-diary-1840276/",
+      "author": "Pexels",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-11-19",
+      "evidence": "evidence/pixabay/1840276.json",
+      "fetched": "2026-12-05"
     }
   },
   {
@@ -25382,6 +25640,46 @@
         "sha256": "645dbe6bc4ca156fa7275b139fa71f1a262ae2e7dc48cd29db9601e5369e85af"
       }
     ]
+  },
+  {
+    "id": "wedding-flowers-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/wedding-flowers-p.webp",
+    "alt": "A tall silver vase with a bouquet of white, cream and dusty purple flowers on a table set with glasses and candle holders",
+    "tags": [
+      "hero",
+      "photo-real",
+      "wedding",
+      "flowers",
+      "bouquet",
+      "table",
+      "centrepiece",
+      "event",
+      "venue",
+      "florist",
+      "dinner"
+    ],
+    "style": "photographs",
+    "subject": "wedding-flowers",
+    "sha256": "26f8cdefd38ff30d4e84bb6dc3fb0bfc6819b181f700b6722fdc11b0612049f8",
+    "width": 1280,
+    "height": 855,
+    "bytes": 60818,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#e8e8e8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/bouquet-flower-arrangement-vase-1853622/",
+      "author": "Pexels",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-11-23",
+      "evidence": "evidence/pixabay/1853622.json",
+      "fetched": "2026-12-05"
+    }
   },
   {
     "id": "yoga-p1",

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1853622,
+  "page": "https://pixabay.com/photos/bouquet-flower-arrangement-vase-1853622/",
+  "uploaded": "2016-11-23",
+  "uploadedFrom": "/photo/2016/11/23/15/42/bouquet-1853622_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/bouquet-flower-arrangement-vase-1853622/",
+      "https://pixabay.com/en/bouquet-flower-arrangement-vase-1853622/"
+    ],
+    "snapshot": null
+  },
+  "author": "Pexels",
+  "tags": "bouquet, flower arrangement, vase, floral arrangement, flower vase, centerpiece, bloom, blossom, floral, decoration, flowers, glass, indoors, roses",
+  "size": {
+    "original": [
+      5785,
+      3862
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-05"
+}

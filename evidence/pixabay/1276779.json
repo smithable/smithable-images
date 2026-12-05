@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1276779,
+  "page": "https://pixabay.com/photos/notepad-coffee-pen-fountain-pen-1276779/",
+  "uploaded": "2016-03-24",
+  "uploadedFrom": "/photo/2016/03/24/13/45/notepad-1276779_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/notepad-coffee-pen-fountain-pen-1276779/",
+      "https://pixabay.com/en/notepad-coffee-pen-fountain-pen-1276779/"
+    ],
+    "snapshot": null
+  },
+  "author": "freephotocc",
+  "tags": "notepad, coffee, pen, fountain pen, empty notebook, empty pages, pages, open notebook, journal, diary, notebook, notes, write",
+  "size": {
+    "original": [
+      2924,
+      1913
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-05"
+}

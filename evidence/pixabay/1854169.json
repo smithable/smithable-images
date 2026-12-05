@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1854169,
+  "page": "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
+  "uploaded": "2016-11-23",
+  "uploadedFrom": "/photo/2016/11/23/18/14/fountain-pen-1854169_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
+      "https://pixabay.com/en/fountain-pen-notebook-paper-writing-1854169/"
+    ],
+    "snapshot": null
+  },
+  "author": "Pexels",
+  "tags": "fountain pen, notebook, paper, writing, write, pen, written, calligraphy, notes, vintage, old, nostalgic, nostalgia",
+  "size": {
+    "original": [
+      4608,
+      3072
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-05"
+}

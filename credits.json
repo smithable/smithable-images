@@ -190,6 +190,22 @@
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "fetched": "2026-11-18"
   },
+  "car-charging-2-p": {
+    "page": "https://pixabay.com/photos/electric-car-car-electric-vehicle-1458836/",
+    "author": "VariousPhotography",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-06-15",
+    "evidence": "evidence/pixabay/1458836.json",
+    "fetched": "2026-12-05"
+  },
+  "car-charging-p": {
+    "page": "https://pixabay.com/photos/electric-car-refuel-electricity-734573/",
+    "author": "stux",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2015-04-22",
+    "evidence": "evidence/pixabay/734573.json",
+    "fetched": "2026-12-05"
+  },
   "car-vintage-p": {
     "page": "https://pixabay.com/photos/antique-car-automobile-classic-775668/",
     "author": "markusspiske",
@@ -423,6 +439,14 @@
     "uploaded": "2017-11-27",
     "evidence": "evidence/pixabay/2982270.json",
     "fetched": "2026-11-21"
+  },
+  "desk-notebook-phone-p": {
+    "page": "https://pixabay.com/photos/business-computer-mobile-smartphone-2846221/",
+    "author": "6689062",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-10-12",
+    "evidence": "evidence/pixabay/2846221.json",
+    "fetched": "2026-12-05"
   },
   "drink-coffee-p": {
     "page": "https://pixabay.com/photos/coffee-pen-notebook-open-notebook-2306471/",
@@ -894,6 +918,14 @@
     "evidence": "evidence/pixabay/3410836.json",
     "fetched": "2026-12-04"
   },
+  "fountain-pen-paper-p": {
+    "page": "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
+    "author": "Pexels",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-11-23",
+    "evidence": "evidence/pixabay/1854169.json",
+    "fetched": "2026-12-05"
+  },
   "garden-chair-flowers-p": {
     "page": "https://pixabay.com/photos/summer-still-life-daisies-yellow-779386/",
     "author": "JillWellington",
@@ -1315,6 +1347,22 @@
     "licence": "CC0 1.0 (WordPress Photo Directory)",
     "evidence": "evidence/wordpress/1926976fc8.json",
     "fetched": "2026-11-21"
+  },
+  "notebook-pen-2-p": {
+    "page": "https://pixabay.com/photos/notepad-coffee-pen-fountain-pen-1276779/",
+    "author": "freephotocc",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-03-24",
+    "evidence": "evidence/pixabay/1276779.json",
+    "fetched": "2026-12-05"
+  },
+  "notebook-pen-p": {
+    "page": "https://pixabay.com/photos/notebook-notes-pen-writing-diary-1840276/",
+    "author": "Pexels",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-11-19",
+    "evidence": "evidence/pixabay/1840276.json",
+    "fetched": "2026-12-05"
   },
   "old-town-square-p": {
     "page": "https://pixabay.com/photos/hildesheim-night-city-germany-2772941/",
@@ -1771,6 +1819,14 @@
     "licence": "CC0",
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "fetched": "2026-11-08"
+  },
+  "wedding-flowers-p": {
+    "page": "https://pixabay.com/photos/bouquet-flower-arrangement-vase-1853622/",
+    "author": "Pexels",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-11-23",
+    "evidence": "evidence/pixabay/1853622.json",
+    "fetched": "2026-12-05"
   },
   "yoga-p1": {
     "page": "https://commons.wikimedia.org/wiki/File:Operation-_Flintlock_80th_Anniversary-_Sunrise_Yoga_at_CRC_Gym_(8218589).jpg",
