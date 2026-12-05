@@ -5551,8 +5551,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A young barber with curly black hair in a striped apron beside a barber chair. A woman. This person has East Asian features."
-    alt: "A young barber with curly black hair in a striped apron beside a barber chair"
+    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A woman barber with long curly black hair in a striped apron beside an empty barber chair. This person has East Asian features."
+    alt: "A woman barber with long curly black hair in a striped apron beside an empty barber chair"
     tags: [sample, staff, barber, salon, portrait, person]
   - id: staff-hairdresser-sq
     kind: sample
@@ -7795,8 +7795,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A sleek high ponytail seen from behind."
-    alt: "A sleek high ponytail seen from behind"
+    prompt: "A woman with a sleek high ponytail seen from behind. Head and shoulders of an adult person, human hair."
+    alt: "A woman with a sleek high ponytail seen from behind"
     tags: [sample, service, hairstyle, haircut, salon]
   - id: hairstyle-8-sq
     kind: sample
@@ -7828,8 +7828,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "Tight natural curls shaped into a rounded cut seen from behind."
-    alt: "Tight natural curls shaped into a rounded cut seen from behind"
+    prompt: "A man with tight natural curls in a rounded cut seen from behind. Head and shoulders of an adult person, human hair."
+    alt: "A man with tight natural curls in a rounded cut seen from behind"
     tags: [sample, service, hairstyle, haircut, salon]
   - id: massage-sq
     kind: sample
@@ -8290,8 +8290,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "Coils of cable and a multimeter on a workbench."
-    alt: "Coils of cable and a multimeter on a workbench"
+    prompt: "Coils of cable and a dark blue multimeter on a workbench. A generic instrument with a blank screen and no lettering."
+    alt: "Coils of cable and a dark blue multimeter on a workbench"
     tags: [sample, service, electrical, electrician, cable]
   - id: painting-sq
     kind: sample
@@ -8422,8 +8422,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A new wooden deck with a drill resting on it."
-    alt: "A new wooden deck with a drill resting on it"
+    prompt: "A new wooden deck with a grey and teal cordless drill resting on it. A generic tool with no lettering anywhere."
+    alt: "A new wooden deck with a grey and teal cordless drill resting on it"
     tags: [sample, service, carpentry, carpenter, deck]
   - id: carpentry-5-sq
     kind: sample
@@ -9005,8 +9005,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A white tiled bathroom with a round mirror."
-    alt: "A white tiled bathroom with a round mirror"
+    prompt: "A white tiled bathroom with a round mirror above a wooden vanity. An empty room: the mirror reflects only the tiled wall. No people."
+    alt: "A white tiled bathroom with a round mirror above a wooden vanity"
     tags: [sample, property, bathroom, interior, white]
   - id: bathroom-2-sq
     kind: sample
@@ -9115,7 +9115,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A calm white bedroom with linen bedding."
+    prompt: "A calm white bedroom with linen bedding. An empty room with no people and no animals."
     alt: "A calm white bedroom with linen bedding"
     tags: [sample, property, bedroom, interior, white]
   - id: bedroom-2-sq
@@ -9445,7 +9445,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A grey hatchback parked on a gravel road. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A grey hatchback parked on a gravel road. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A grey hatchback parked on a gravel road"
     tags: [sample, vehicle, car, hatchback]
   - id: car-2-sq
@@ -9456,7 +9456,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A dark blue estate car by a forest. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A dark blue estate car by a forest. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A dark blue estate car by a forest"
     tags: [sample, vehicle, car, estate]
   - id: car-3-sq
@@ -9500,7 +9500,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A small red city car on a cobbled street. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A small red city car on a cobbled street. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A small red city car on a cobbled street"
     tags: [sample, vehicle, car, city]
   - id: car-7-sq
@@ -9511,7 +9511,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A black pickup truck beside a barn. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A black pickup truck beside a barn. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A black pickup truck beside a barn"
     tags: [sample, vehicle, car, pickup]
   - id: car-8-sq
@@ -9522,7 +9522,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A yellow convertible on a coast road. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A yellow convertible on a coast road. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A yellow convertible on a coast road"
     tags: [sample, vehicle, car, convertible]
   - id: car-9-sq
@@ -9566,7 +9566,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A dark red coupe in evening light. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A dark red coupe in evening light. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A dark red coupe in evening light"
     tags: [sample, vehicle, car, coupe]
   - id: car-13-sq
@@ -9599,7 +9599,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A plain white delivery van outside a workshop. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A plain white delivery van outside a workshop. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A plain white delivery van outside a workshop"
     tags: [sample, vehicle, van, delivery]
   - id: van-2-sq
@@ -9610,7 +9610,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A cream camper van parked by a lake. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A cream camper van parked by a lake. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A cream camper van parked by a lake"
     tags: [sample, vehicle, van, camper]
   - id: van-3-sq
@@ -9621,7 +9621,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A silver minibus waiting at a kerb. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A silver minibus waiting at a kerb. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A silver minibus waiting at a kerb"
     tags: [sample, vehicle, van, minibus]
   - id: van-4-sq
@@ -9632,7 +9632,7 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A blue work van with a ladder on the roof. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
+    prompt: "A blue work van with a ladder on the roof. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design: a smooth closed front panel in place of a grille, unusual slim lamps and simple rounded body lines."
     alt: "A blue work van with a ladder on the roof"
     tags: [sample, vehicle, van, trade]
   - id: van-5-sq
@@ -9852,8 +9852,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A blue touring motorcycle with side bags. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
-    alt: "A blue touring motorcycle with side bags"
+    prompt: "A teal touring motorcycle with side bags. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design with plain bodywork and no lettering anywhere."
+    alt: "A teal touring motorcycle with side bags"
     tags: [sample, vehicle, motorcycle, touring]
   - id: motorcycle-3-sq
     kind: sample
@@ -9863,8 +9863,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A cream scooter parked by a cafe wall. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
-    alt: "A cream scooter parked by a cafe wall"
+    prompt: "A pale green electric scooter parked by a cafe wall. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design with a flat angular body, unlike any classic scooter, and no lettering anywhere."
+    alt: "A pale green electric scooter parked by a cafe wall"
     tags: [sample, vehicle, motorcycle, scooter]
   - id: motorcycle-4-sq
     kind: sample
@@ -9874,8 +9874,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A green off-road motorcycle on a dirt track. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model."
-    alt: "A green off-road motorcycle on a dirt track"
+    prompt: "A purple off-road motorcycle on a dirt track. The vehicle has no badges and no brand, and its number plate is blank. It is a generic design that resembles no real manufacturer or model. An invented design with plain bodywork and no lettering anywhere."
+    alt: "A purple off-road motorcycle on a dirt track"
     tags: [sample, vehicle, motorcycle, off-road]
   - id: chair-sq
     kind: sample
@@ -10908,8 +10908,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: product
-    prompt: "A retro style camera without a brand."
-    alt: "A retro style camera without a brand"
+    prompt: "A compact olive green camera with a round lens. An invented design with no lettering anywhere."
+    alt: "A compact olive green camera with a round lens"
     tags: [sample, goods, camera, electronics]
   - id: monitor-sq
     kind: sample
@@ -10930,8 +10930,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: product
-    prompt: "A white wireless keyboard and mouse."
-    alt: "A white wireless keyboard and mouse"
+    prompt: "A dark grey mechanical keyboard with round keys and a matching mouse. Blank keys and no logo."
+    alt: "A dark grey mechanical keyboard with round keys and a matching mouse"
     tags: [sample, goods, keyboard, electronics]
   - id: watch-sq
     kind: sample
@@ -10963,8 +10963,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: product
-    prompt: "A plain game controller on a table."
-    alt: "A plain game controller on a table"
+    prompt: "A rounded sand coloured game controller on a table. An invented design with two thumb sticks, four plain round buttons and no lettering."
+    alt: "A rounded sand coloured game controller on a table"
     tags: [sample, goods, console, electronics, gaming]
   - id: coffee-machine-sq
     kind: sample
@@ -11282,8 +11282,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "An orbital sander on a sanded tabletop."
-    alt: "An orbital sander on a sanded tabletop"
+    prompt: "A grey and teal orbital sander on a sanded tabletop. A generic tool with no lettering anywhere."
+    alt: "A grey and teal orbital sander on a sanded tabletop"
     tags: [sample, equipment, tool, sander]
   - id: tool-9-sq
     kind: sample
@@ -11293,8 +11293,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A chainsaw without a brand resting on a log."
-    alt: "A chainsaw without a brand resting on a log"
+    prompt: "A dark green chainsaw resting on a log. A generic tool with no lettering anywhere."
+    alt: "A dark green chainsaw resting on a log"
     tags: [sample, equipment, tool, chainsaw]
   - id: tool-10-sq
     kind: sample
@@ -11392,8 +11392,8 @@ images:
     model: gpt-image-2
     quality: low
     prompt-style: record
-    prompt: "A pressure washer on a wet stone patio."
-    alt: "A pressure washer on a wet stone patio"
+    prompt: "A grey and blue pressure washer on a wet stone patio. A generic machine with no lettering anywhere."
+    alt: "A grey and blue pressure washer on a wet stone patio"
     tags: [sample, equipment, tool, pressure-washer]
   - id: tool-19-sq
     kind: sample
