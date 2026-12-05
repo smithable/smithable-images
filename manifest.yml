@@ -5323,17 +5323,6 @@ images:
     prompt: "A beagle with a red collar on autumn leaves."
     alt: "A beagle with a red collar on autumn leaves"
     tags: [sample, pet, dog, beagle, animal]
-  - id: dog-8-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: dog-8
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A black labrador shaking dry beside a lake."
-    alt: "A black labrador shaking dry beside a lake"
-    tags: [sample, pet, dog, labrador, animal]
   - id: dog-9-sq
     kind: sample
     shape: square
@@ -5367,17 +5356,6 @@ images:
     prompt: "A golden retriever puppy sitting on a blanket."
     alt: "A golden retriever puppy sitting on a blanket"
     tags: [sample, pet, puppy, dog, retriever, animal]
-  - id: puppy-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: puppy-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A chocolate labrador puppy chewing a rope toy."
-    alt: "A chocolate labrador puppy chewing a rope toy"
-    tags: [sample, pet, puppy, dog, labrador, animal]
   - id: puppy-3-sq
     kind: sample
     shape: square
@@ -5664,17 +5642,6 @@ images:
     prompt: "A siamese kitten with blue eyes on a wooden table."
     alt: "A siamese kitten with blue eyes on a wooden table"
     tags: [sample, pet, kitten, cat, siamese, animal]
-  - id: horse-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: horse
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A bay horse standing in a green paddock."
-    alt: "A bay horse standing in a green paddock"
-    tags: [sample, pet, horse, bay, animal]
   - id: horse-2-sq
     kind: sample
     shape: square
@@ -5697,17 +5664,6 @@ images:
     prompt: "A chestnut horse looking over a stable door."
     alt: "A chestnut horse looking over a stable door"
     tags: [sample, pet, horse, chestnut, animal]
-  - id: horse-4-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: horse-4
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A black horse trotting in a sandy arena."
-    alt: "A black horse trotting in a sandy arena"
-    tags: [sample, pet, horse, black, animal]
   - id: horse-5-sq
     kind: sample
     shape: square
@@ -5851,17 +5807,6 @@ images:
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A woman barber with long curly black hair in a striped apron beside an empty barber chair. This person has East Asian features."
     alt: "A woman barber with long curly black hair in a striped apron beside an empty barber chair"
     tags: [sample, staff, barber, salon, portrait, person]
-  - id: staff-hairdresser-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: staff-hairdresser
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A hairdresser with long auburn hair in a bright salon. A man. This person has olive skin."
-    alt: "A hairdresser with long auburn hair in a bright salon"
-    tags: [sample, staff, hairdresser, salon, stylist, portrait, person]
   - id: staff-hairdresser-2-sq
     kind: sample
     shape: square
@@ -5917,17 +5862,6 @@ images:
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A grey-haired chef with folded arms in a steel kitchen. A man. This person has dark brown skin."
     alt: "A grey-haired chef with folded arms in a steel kitchen"
     tags: [sample, staff, chef, restaurant, cook, portrait, person]
-  - id: staff-baker-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: staff-baker
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A baker dusted with flour in front of shelves of bread. A woman. This person has East Asian features."
-    alt: "A baker dusted with flour in front of shelves of bread"
-    tags: [sample, staff, baker, bakery, portrait, person]
   - id: staff-baker-2-sq
     kind: sample
     shape: square
@@ -6005,28 +5939,6 @@ images:
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A builder in a yellow hard hat and hi-vis vest at a timber frame house. A man. This person has East Asian features."
     alt: "A builder in a yellow hard hat and hi-vis vest at a timber frame house"
     tags: [sample, staff, builder, construction, portrait, person]
-  - id: staff-builder-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: staff-builder-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. An older site foreman in a white hard hat holding rolled drawings. A woman. This person has olive skin."
-    alt: "An older site foreman in a white hard hat holding rolled drawings"
-    tags: [sample, staff, builder, construction, portrait, person]
-  - id: staff-painter-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: staff-painter
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A house painter in white work clothes with a roller beside a freshly painted wall. A man. This person has medium brown South Asian features."
-    alt: "A house painter in white work clothes with a roller beside a freshly painted wall"
-    tags: [sample, staff, painter, construction, decorator, portrait, person]
   - id: staff-painter-2-sq
     kind: sample
     shape: square
@@ -6236,17 +6148,6 @@ images:
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A woman consultant with short black hair in a meeting room. This person has East Asian features."
     alt: "A woman consultant with short black hair in a meeting room"
     tags: [sample, staff, consultant, office, advisor, portrait, person]
-  - id: staff-lawyer-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: staff-lawyer
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A lawyer in a dark suit in front of a bookcase. A man. This person has olive skin."
-    alt: "A lawyer in a dark suit in front of a bookcase"
-    tags: [sample, staff, lawyer, office, legal, portrait, person]
   - id: staff-manager-sq
     kind: sample
     shape: square
@@ -6422,17 +6323,6 @@ images:
     prompt-style: record
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. A florist in a green apron among buckets of flowers. A woman. This person has warm tan Latin American features."
     alt: "A florist in a green apron among buckets of flowers"
-    tags: [sample, staff, florist, shop, portrait, person]
-  - id: staff-florist-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: staff-florist-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. An older florist with grey curls tying a bouquet at the counter. A man. This person has deep dark skin."
-    alt: "An older florist with grey curls tying a bouquet at the counter"
     tags: [sample, staff, florist, shop, portrait, person]
   - id: staff-gardener-sq
     kind: sample
@@ -6995,28 +6885,6 @@ images:
     prompt: "Crispy tofu with stir-fried vegetables and noodles."
     alt: "Crispy tofu with stir-fried vegetables and noodles"
     tags: [sample, food, vegetarian, tofu, dish]
-  - id: vegetarian-12-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: vegetarian-12
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A beetroot patty on a toasted bun with pickled onion."
-    alt: "A beetroot patty on a toasted bun with pickled onion"
-    tags: [sample, food, vegetarian, beetroot-burger, dish]
-  - id: pizza-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: pizza
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A margherita pizza with fresh basil on a wooden board."
-    alt: "A margherita pizza with fresh basil on a wooden board"
-    tags: [sample, food, pizza, margherita, dish]
   - id: pizza-2-sq
     kind: sample
     shape: square
@@ -7105,17 +6973,6 @@ images:
     prompt: "A spicy pizza with chilli and salami."
     alt: "A spicy pizza with chilli and salami"
     tags: [sample, food, pizza, spicy, dish]
-  - id: pizza-10-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: pizza-10
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "One slice of pizza lifted with stretching cheese."
-    alt: "One slice of pizza lifted with stretching cheese"
-    tags: [sample, food, pizza, slice, dish]
   - id: burger-sq
     kind: sample
     shape: square
@@ -7138,28 +6995,6 @@ images:
     prompt: "A crispy chicken burger with slaw."
     alt: "A crispy chicken burger with slaw"
     tags: [sample, food, burger, chicken, dish]
-  - id: burger-3-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: burger-3
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A vegetarian burger with avocado and tomato."
-    alt: "A vegetarian burger with avocado and tomato"
-    tags: [sample, food, burger, vegetarian, dish]
-  - id: burger-4-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: burger-4
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A double cheeseburger in a paper-lined basket."
-    alt: "A double cheeseburger in a paper-lined basket"
-    tags: [sample, food, burger, double, dish]
   - id: burger-5-sq
     kind: sample
     shape: square
@@ -7171,28 +7006,6 @@ images:
     prompt: "A fish burger with tartar sauce and lettuce."
     alt: "A fish burger with tartar sauce and lettuce"
     tags: [sample, food, burger, fish, dish]
-  - id: burger-6-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: burger-6
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Three small sliders on a board."
-    alt: "Three small sliders on a board"
-    tags: [sample, food, burger, sliders, dish]
-  - id: burger-7-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: burger-7
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A pulled pork bun with pickles."
-    alt: "A pulled pork bun with pickles"
-    tags: [sample, food, burger, pulled-pork, dish]
   - id: burger-8-sq
     kind: sample
     shape: square
@@ -7413,17 +7226,6 @@ images:
     prompt: "A slice of cheesecake with raspberry sauce."
     alt: "A slice of cheesecake with raspberry sauce"
     tags: [sample, food, dessert, cheesecake, dish]
-  - id: dessert-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: dessert-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A warm chocolate fondant with vanilla ice cream."
-    alt: "A warm chocolate fondant with vanilla ice cream"
-    tags: [sample, food, dessert, chocolate, dish]
   - id: dessert-3-sq
     kind: sample
     shape: square
@@ -7952,17 +7754,6 @@ images:
     prompt: "A chicken wrap cut open on paper."
     alt: "A chicken wrap cut open on paper"
     tags: [sample, food, sandwich, wrap, dish]
-  - id: sandwich-5-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: sandwich-5
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A bagel with cream cheese and smoked salmon."
-    alt: "A bagel with cream cheese and smoked salmon"
-    tags: [sample, food, sandwich, bagel, dish]
   - id: sandwich-6-sq
     kind: sample
     shape: square
@@ -8028,17 +7819,6 @@ images:
     prompt-style: record
     prompt: "A woman's long wavy brown hair seen from behind in a salon."
     alt: "A woman's long wavy brown hair seen from behind in a salon"
-    tags: [sample, service, hairstyle, haircut, salon]
-  - id: hairstyle-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: hairstyle-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A sharp blonde bob seen from behind in a salon chair."
-    alt: "A sharp blonde bob seen from behind in a salon chair"
     tags: [sample, service, hairstyle, haircut, salon]
   - id: hairstyle-3-sq
     kind: sample
@@ -8161,17 +7941,6 @@ images:
     prompt: "A folded stack of white towels, a candle and a bottle of oil without a label."
     alt: "A folded stack of white towels, a candle and a bottle of oil without a label"
     tags: [sample, service, massage, spa, wellness]
-  - id: spa-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: spa
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A wooden sauna with a bucket and ladle."
-    alt: "A wooden sauna with a bucket and ladle"
-    tags: [sample, service, spa, wellness, sauna]
   - id: spa-2-sq
     kind: sample
     shape: square
@@ -8337,17 +8106,6 @@ images:
     prompt: "A bright empty dental surgery with a modern chair."
     alt: "A bright empty dental surgery with a modern chair"
     tags: [sample, service, dental-clinic, dental, clinic]
-  - id: dental-clinic-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: dental-clinic-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A dental model of a set of teeth on a white counter."
-    alt: "A dental model of a set of teeth on a white counter"
-    tags: [sample, service, dental-clinic, dental, teeth]
   - id: dental-clinic-3-sq
     kind: sample
     shape: square
@@ -8469,28 +8227,6 @@ images:
     prompt: "A new chrome kitchen tap running water into a sink."
     alt: "A new chrome kitchen tap running water into a sink"
     tags: [sample, service, plumbing, plumber, tap]
-  - id: plumbing-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: plumbing-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Neat copper pipes and valves on a utility room wall."
-    alt: "Neat copper pipes and valves on a utility room wall"
-    tags: [sample, service, plumbing, plumber, pipes]
-  - id: plumbing-3-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: plumbing-3
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Gloved hands tightening a pipe fitting with a wrench."
-    alt: "Gloved hands tightening a pipe fitting with a wrench"
-    tags: [sample, service, plumbing, plumber, wrench]
   - id: plumbing-4-sq
     kind: sample
     shape: square
@@ -8502,28 +8238,6 @@ images:
     prompt: "A newly fitted rain shower head against grey tiles."
     alt: "A newly fitted rain shower head against grey tiles"
     tags: [sample, service, plumbing, plumber, shower]
-  - id: plumbing-5-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: plumbing-5
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A white radiator with a new thermostat valve."
-    alt: "A white radiator with a new thermostat valve"
-    tags: [sample, service, plumbing, plumber, radiator]
-  - id: plumbing-6-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: plumbing-6
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A heat pump unit installed beside a wooden house wall."
-    alt: "A heat pump unit installed beside a wooden house wall"
-    tags: [sample, service, plumbing, plumber, heat-pump]
   - id: electrical-sq
     kind: sample
     shape: square
@@ -8535,28 +8249,6 @@ images:
     prompt: "A tidy open fuse cabinet with rows of switches."
     alt: "A tidy open fuse cabinet with rows of switches"
     tags: [sample, service, electrical, electrician, fuses]
-  - id: electrical-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: electrical-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Gloved hands fitting a wall socket with a screwdriver."
-    alt: "Gloved hands fitting a wall socket with a screwdriver"
-    tags: [sample, service, electrical, electrician, socket]
-  - id: electrical-3-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: electrical-3
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A new pendant lamp being hung, seen with the installer's hands only."
-    alt: "A new pendant lamp being hung, seen with the installer's hands only"
-    tags: [sample, service, electrical, electrician, lamp]
   - id: electrical-4-sq
     kind: sample
     shape: square
@@ -8568,28 +8260,6 @@ images:
     prompt: "Solar panels on a red tiled roof."
     alt: "Solar panels on a red tiled roof"
     tags: [sample, service, electrical, electrician, solar]
-  - id: electrical-5-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: electrical-5
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A wall charging box beside a garage door with a coiled cable."
-    alt: "A wall charging box beside a garage door with a coiled cable"
-    tags: [sample, service, electrical, electrician, charger]
-  - id: electrical-6-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: electrical-6
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Coils of cable and a dark blue multimeter on a workbench. A generic instrument with a blank screen and no lettering."
-    alt: "Coils of cable and a dark blue multimeter on a workbench"
-    tags: [sample, service, electrical, electrician, cable]
   - id: painting-sq
     kind: sample
     shape: square
@@ -8766,28 +8436,6 @@ images:
     prompt: "A tidy workbench with chisels hung on the wall behind."
     alt: "A tidy workbench with chisels hung on the wall behind"
     tags: [sample, service, carpentry, carpenter, bench]
-  - id: garden-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: garden
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A lawn mower on a half-cut green lawn."
-    alt: "A lawn mower on a half-cut green lawn"
-    tags: [sample, service, garden, gardening, lawn]
-  - id: garden-2-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: garden-2
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A neatly trimmed hedge with shears resting on it."
-    alt: "A neatly trimmed hedge with shears resting on it"
-    tags: [sample, service, garden, gardening, hedge]
   - id: garden-3-sq
     kind: sample
     shape: square
@@ -8843,17 +8491,6 @@ images:
     prompt: "A rake beside a pile of autumn leaves."
     alt: "A rake beside a pile of autumn leaves"
     tags: [sample, service, garden, gardening, leaves]
-  - id: garden-8-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: garden-8
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A snow shovel standing in a cleared path beside deep snow."
-    alt: "A snow shovel standing in a cleared path beside deep snow"
-    tags: [sample, service, garden, gardening, snow]
   - id: house-sq
     kind: sample
     shape: square
@@ -11252,28 +10889,6 @@ images:
     prompt: "A wooden tabletop radio."
     alt: "A wooden tabletop radio"
     tags: [sample, goods, radio, electronics, audio]
-  - id: console-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: console
-    model: gpt-image-2
-    quality: low
-    prompt-style: product
-    prompt: "A rounded sand coloured game controller on a table. An invented design with two thumb sticks, four plain round buttons and no lettering."
-    alt: "A rounded sand coloured game controller on a table"
-    tags: [sample, goods, controller, electronics, gaming]
-  - id: coffee-machine-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: coffee-machine
-    model: gpt-image-2
-    quality: low
-    prompt-style: product
-    prompt: "A compact espresso machine without a brand."
-    alt: "A compact espresso machine without a brand"
-    tags: [sample, goods, coffee-machine, electronics, appliance]
   - id: toaster-sq
     kind: sample
     shape: square
@@ -11296,17 +10911,6 @@ images:
     prompt: "A matte steel electric kettle."
     alt: "A matte steel electric kettle"
     tags: [sample, goods, kettle, electronics, appliance]
-  - id: drone-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: drone
-    model: gpt-image-2
-    quality: low
-    prompt-style: product
-    prompt: "A small folding drone on a wooden table."
-    alt: "A small folding drone on a wooden table"
-    tags: [sample, goods, drone, electronics]
   - id: toy-sq
     kind: sample
     shape: square
@@ -11637,17 +11241,6 @@ images:
     prompt: "A spade and a fork leaning on a shed."
     alt: "A spade and a fork leaning on a shed"
     tags: [sample, equipment, tool, shovel]
-  - id: tool-14-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: tool-14
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "Pliers and wire cutters on a leather mat."
-    alt: "Pliers and wire cutters on a leather mat"
-    tags: [sample, equipment, tool, pliers]
   - id: tool-15-sq
     kind: sample
     shape: square
@@ -11802,17 +11395,6 @@ images:
     prompt: "A gym corner with kettlebells in a row."
     alt: "A gym corner with kettlebells in a row"
     tags: [sample, equipment, class, gym]
-  - id: class-7-sq
-    kind: sample
-    shape: square
-    style: lifelike
-    subject: class-7
-    model: gpt-image-2
-    quality: low
-    prompt-style: record
-    prompt: "A row of exercise bikes in a dim studio."
-    alt: "A row of exercise bikes in a dim studio"
-    tags: [sample, equipment, class, indoor-cycling]
   - id: class-8-sq
     kind: sample
     shape: square

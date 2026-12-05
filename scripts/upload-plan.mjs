@@ -3,7 +3,7 @@
 // published) never goes up, and neither does a version listed as never published.
 
 /** Versions in versions/ that are never put in the bucket (README, "Versions never published"). */
-export const NEVER_PUBLISHED = ["2026-11-18.5"];
+export const NEVER_PUBLISHED = ["2026-11-18.5", "2026-12-05.2"];
 
 /**
  * index: the entries of the version being published ({ id, kind, sha256 }).

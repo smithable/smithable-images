@@ -127,6 +127,9 @@ published numbers have a gap there. `--upload` sends only the files of the entri
 publishes; a picture lying in `images/` that no entry names (withdrawn, or taken out before
 publishing) never goes up.
 
+`2026-12-05.2`, the first wave of square samples, was merged but not uploaded: 38 of its pictures
+were then taken out after being looked through, and its file is removed the same way.
+
 ## Picture provenance
 
 A version's styles carry `kind` (`ai-realistic`, `ai-drawn`, or `photograph`).
