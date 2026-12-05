@@ -11161,6 +11161,44 @@
     }
   },
   {
+    "id": "fountain-pen-paper-p",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/fountain-pen-paper-p.webp",
+    "alt": "An uncapped black fountain pen lying on a sheet with a short handwritten quotation, on a dark table",
+    "tags": [
+      "hero",
+      "photo-real",
+      "pen",
+      "fountain-pen",
+      "writing",
+      "paper",
+      "handwriting",
+      "quote",
+      "stationery"
+    ],
+    "style": "photographs",
+    "subject": "fountain-pen-paper",
+    "sha256": "c853db2d663214e452e3977711d4f86273dcbc67cb5ad42eb95c9f8ee0ee1ea2",
+    "width": 1280,
+    "height": 853,
+    "bytes": 22688,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#d8c8c8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
+      "author": "Pexels",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-11-23",
+      "evidence": "evidence/pixabay/1854169.json",
+      "fetched": "2026-12-05"
+    }
+  },
+  {
     "id": "furniture-bed-b",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/furniture-bed-b.webp",
@@ -19600,44 +19638,6 @@
     "id": "notebook-pen-2-p",
     "kind": "hero",
     "url": "https://docs.smithable.ai/images/hero/notebook-pen-2-p.webp",
-    "alt": "An uncapped black fountain pen lying on a sheet with a short handwritten quotation, on a dark table",
-    "tags": [
-      "hero",
-      "photo-real",
-      "pen",
-      "fountain-pen",
-      "writing",
-      "letter",
-      "paper",
-      "quote",
-      "stationery"
-    ],
-    "style": "photographs",
-    "subject": "notebook-pen-2",
-    "sha256": "c853db2d663214e452e3977711d4f86273dcbc67cb5ad42eb95c9f8ee0ee1ea2",
-    "width": 1280,
-    "height": 853,
-    "bytes": 22688,
-    "orientation": "landscape",
-    "tone": "mid",
-    "temperature": "neutral",
-    "color": "#d8c8c8",
-    "source": "pixabay",
-    "photo": true,
-    "generated": false,
-    "credit": {
-      "page": "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
-      "author": "Pexels",
-      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
-      "uploaded": "2016-11-23",
-      "evidence": "evidence/pixabay/1854169.json",
-      "fetched": "2026-12-05"
-    }
-  },
-  {
-    "id": "notebook-pen-3-p",
-    "kind": "hero",
-    "url": "https://docs.smithable.ai/images/hero/notebook-pen-3-p.webp",
     "alt": "An open lined notebook with a fountain pen beside a cup of black coffee on a green saucer, seen from above",
     "tags": [
       "hero",
@@ -19652,7 +19652,7 @@
       "flat-lay"
     ],
     "style": "photographs",
-    "subject": "notebook-pen-3",
+    "subject": "notebook-pen-2",
     "sha256": "22d6a75d35c4a955866584aa31429ad59383f2b28126593dbd8fb8aa07e36963",
     "width": 1280,
     "height": 837,

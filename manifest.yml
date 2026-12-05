@@ -4888,8 +4888,8 @@ images:
     pixabay: 3351156
     alt: "Trays of cherry tomatoes with peppers, courgettes, onions and bananas on a market stall"
     tags: [hero, photo-real, market, vegetables, tomatoes, peppers, produce, grocery, food, farm]
-  # Johan's picks from the daily batch of 12-05 (T933): Pixabay from before its licence change
-  # and Commons; each described from the picture itself.
+  # Johan's picks from the daily batch of 12-05 (T933): Pixabay from before its licence change;
+  # each described from the picture itself.
   - id: wedding-flowers-p
     kind: hero
     style: photographs
@@ -4904,17 +4904,17 @@ images:
     pixabay: 1840276
     alt: "A silver fountain pen resting on an open ruled notebook with handwritten notes, on a wooden table"
     tags: [hero, photo-real, notebook, pen, fountain-pen, writing, diary, notes, journal, study]
+  - id: fountain-pen-paper-p
+    kind: hero
+    style: photographs
+    subject: fountain-pen-paper
+    pixabay: 1854169
+    alt: "An uncapped black fountain pen lying on a sheet with a short handwritten quotation, on a dark table"
+    tags: [hero, photo-real, pen, fountain-pen, writing, paper, handwriting, quote, stationery]
   - id: notebook-pen-2-p
     kind: hero
     style: photographs
     subject: notebook-pen-2
-    pixabay: 1854169
-    alt: "An uncapped black fountain pen lying on a sheet with a short handwritten quotation, on a dark table"
-    tags: [hero, photo-real, pen, fountain-pen, writing, letter, paper, quote, stationery]
-  - id: notebook-pen-3-p
-    kind: hero
-    style: photographs
-    subject: notebook-pen-3
     pixabay: 1276779
     alt: "An open lined notebook with a fountain pen beside a cup of black coffee on a green saucer, seen from above"
     tags: [hero, photo-real, notebook, pen, coffee, desk, writing, journal, planning, flat-lay]
