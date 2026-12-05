@@ -175,7 +175,7 @@ function toGenerate() {
   const prompted = missing.filter((e) => e.prompt);
   const dead = prompted.filter((e) => !e.model || RETIRED.has(e.model));
   if (dead.length) {
-    console.log(`${dead.length} entries name a retired model or none (${dead[0].id}: ${dead[0].model ?? "no model"}); give each a current model to make it`);
+    console.log(`${dead.length} entries name a retired model or none (${dead.map((e) => `${e.id}: ${e.model ?? "no model"}`).join(", ")}); give each a current model to make it`);
     if (!args["dry-run"]) process.exitCode = 1;
   }
   return prompted.filter((e) => !dead.includes(e));

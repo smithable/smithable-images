@@ -51,6 +51,7 @@ test("an entry that names a retired model is reported, not priced", (t) => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /1 entries name a retired model or none \(barn: gpt-image-1\.5\)/);
   assert.match(r.stdout, /1 × gpt-image-2 medium 1536x1024/);
+  assert.doesNotMatch(r.stdout, /× gpt-image-1\.5\b/);
 });
 
 test("a square sample is cut and stored at 640 px a side, indexed as square and generated", async (t) => {
