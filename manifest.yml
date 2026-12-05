@@ -6,8 +6,7 @@ defaults:
   quality: medium
   models:
     hero: gpt-image-2
-    sample: gpt-image-1-mini
-    logo: gpt-image-1
+    sample: gpt-image-2
   style:
     hero: >-
       Photograph, natural daylight, a Nordic setting, warm and lively colors. A wide composition with
@@ -136,6 +135,7 @@ images:
     tags: [hero, accounting, meeting, people, indoor, calm, invoice, bookkeeping, client, payment]
   - id: accounting-review-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: accounting-review
@@ -144,6 +144,7 @@ images:
     tags: [sample, accounting, office, meeting, people, documents, indoor]
   - id: accounting-laptops-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: accounting-laptops
@@ -152,6 +153,7 @@ images:
     tags: [sample, accounting, office, laptop, people, indoor, calm]
   - id: accounting-calculator-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: accounting-calculator
@@ -161,6 +163,7 @@ images:
     tags: [sample, accounting, office, documents, calculator, invoice, indoor, calm, starter-invoicing]
   - id: accounting-team-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: accounting-team
@@ -169,6 +172,7 @@ images:
     tags: [sample, accounting, office, meeting, team, people, indoor]
   - id: accounting-signing-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: accounting-signing
@@ -184,6 +188,7 @@ images:
     tags: [hero, cafe, barista, coffee, people, indoor, warm]
   - id: cafe-latte-art-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cafe-latte-art
@@ -192,6 +197,7 @@ images:
     tags: [sample, cafe, barista, coffee, people, indoor, warm]
   - id: cafe-readers-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cafe-readers
@@ -200,6 +206,7 @@ images:
     tags: [sample, cafe, coffee, books, people, indoor, warm, calm]
   - id: cafe-cinnamon-buns-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cafe-cinnamon-buns
@@ -209,6 +216,7 @@ images:
     tags: [sample, cafe, food, bakery, buns, indoor, warm]
   - id: cafe-friends-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cafe-friends
@@ -217,6 +225,7 @@ images:
     tags: [sample, cafe, coffee, people, indoor, warm]
   - id: cafe-cup-street-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cafe-cup-street
@@ -232,6 +241,7 @@ images:
     tags: [hero, construction, builder, timber, people, outdoor]
   - id: construction-frame-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: construction-frame
@@ -240,6 +250,7 @@ images:
     tags: [sample, construction, builder, timber, house, people, outdoor]
   - id: construction-measuring
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: construction-measuring
@@ -248,6 +259,7 @@ images:
     tags: [sample, construction, builder, timber, tools, people, outdoor]
   - id: construction-wooden-house-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: construction-wooden-house
@@ -256,6 +268,7 @@ images:
     tags: [sample, construction, house, building, property, outdoor]
   - id: construction-plans-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: construction-plans
@@ -264,6 +277,7 @@ images:
     tags: [sample, construction, plans, documents, people, outdoor]
   - id: construction-living-room-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: construction-living-room
@@ -279,6 +293,7 @@ images:
     tags: [hero, consulting, office, meeting, people, indoor, sales, crm, deal, lead, pipeline, agency]
   - id: consulting-workshop-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: consulting-workshop
@@ -287,6 +302,7 @@ images:
     tags: [sample, consulting, office, workshop, team, people, indoor]
   - id: consulting-conversation-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: consulting-conversation
@@ -295,6 +311,7 @@ images:
     tags: [sample, consulting, office, meeting, people, indoor]
   - id: consulting-coworking-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: consulting-coworking
@@ -303,6 +320,7 @@ images:
     tags: [sample, consulting, office, coworking, laptop, people, indoor]
   - id: consulting-video-call-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: consulting-video-call
@@ -311,6 +329,7 @@ images:
     tags: [sample, consulting, office, laptop, remote, indoor, calm]
   - id: consulting-handshake-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: consulting-handshake
@@ -326,6 +345,7 @@ images:
     tags: [hero, dental, clinic, health, people, indoor, calm]
   - id: dental-dentist
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dental-dentist
@@ -334,6 +354,7 @@ images:
     tags: [sample, dental, clinic, health, people, indoor]
   - id: dental-chair-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dental-chair
@@ -342,6 +363,7 @@ images:
     tags: [sample, dental, clinic, health, room, indoor, calm]
   - id: dental-reception-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dental-reception
@@ -350,6 +372,7 @@ images:
     tags: [sample, dental, clinic, reception, people, indoor, calm]
   - id: dental-instruments-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dental-instruments
@@ -359,6 +382,7 @@ images:
     tags: [sample, dental, clinic, health, tools, people, indoor]
   - id: dental-waiting-room-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dental-waiting-room
@@ -374,6 +398,7 @@ images:
     tags: [hero, fitness, yoga, studio, class, people, indoor, calm, starter-booking]
   - id: fitness-stretching
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: fitness-stretching
@@ -382,6 +407,7 @@ images:
     tags: [sample, gallery, fitness, yoga, class, studio, people, indoor, calm, starter-booking]
   - id: fitness-trainer-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: fitness-trainer
@@ -390,6 +416,7 @@ images:
     tags: [sample, fitness, trainer, weights, people, outdoor]
   - id: fitness-yoga-mat-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: fitness-yoga-mat
@@ -399,6 +426,7 @@ images:
     tags: [sample, gallery, fitness, yoga, mat, studio, indoor, calm, starter-booking]
   - id: fitness-coast-run-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: fitness-coast-run
@@ -407,6 +435,7 @@ images:
     tags: [sample, gallery, fitness, running, sea, coast, evening, people, outdoor, warm, starter-booking]
   - id: fitness-gym-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: fitness-gym
@@ -422,6 +451,7 @@ images:
     tags: [hero, florist, flowers, people, indoor, warm]
   - id: florist-bouquet-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: florist-bouquet
@@ -430,6 +460,7 @@ images:
     tags: [sample, florist, flowers, bouquet, people, indoor, warm]
   - id: florist-buckets-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: florist-buckets
@@ -439,6 +470,7 @@ images:
     tags: [sample, florist, flowers, shop, outdoor]
   - id: florist-wrapped-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: florist-wrapped
@@ -448,6 +480,7 @@ images:
     tags: [sample, florist, flowers, bouquet, product, indoor, calm]
   - id: florist-storefront-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: florist-storefront
@@ -456,6 +489,7 @@ images:
     tags: [sample, florist, plants, shop, storefront, outdoor]
   - id: florist-ribbon-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: florist-ribbon
@@ -471,6 +505,7 @@ images:
     tags: [hero, plumber, repair, kitchen, people, indoor]
   - id: plumber-sink-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plumber-sink
@@ -479,6 +514,7 @@ images:
     tags: [sample, plumber, repair, pipes, people, indoor]
   - id: plumber-van-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plumber-van
@@ -487,6 +523,7 @@ images:
     tags: [sample, plumber, van, vehicle, car, house, outdoor]
   - id: plumber-tools-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plumber-tools
@@ -496,6 +533,7 @@ images:
     tags: [sample, plumber, tools, product, outdoor]
   - id: plumber-customer-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plumber-customer
@@ -504,6 +542,7 @@ images:
     tags: [sample, plumber, customer, bathroom, people, indoor]
   - id: plumber-bathroom-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plumber-bathroom
@@ -794,6 +833,7 @@ images:
   # Samples: things people list, book, sell or manage.
   - id: car-hatchback-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: car-hatchback
@@ -803,6 +843,7 @@ images:
     tags: [sample, car, vehicle, outdoor]
   - id: car-estate-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: car-estate
@@ -812,6 +853,7 @@ images:
     tags: [sample, car, vehicle, outdoor]
   - id: car-electric-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: car-electric
@@ -821,6 +863,7 @@ images:
     tags: [sample, car, vehicle, electric, outdoor]
   - id: car-vintage-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: car-vintage
@@ -830,6 +873,7 @@ images:
     tags: [sample, car, vehicle, vintage, outdoor]
   - id: car-van-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: car-van
@@ -839,6 +883,7 @@ images:
     tags: [sample, van, vehicle, car, outdoor]
   - id: bike-city-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: bike-city
@@ -848,6 +893,7 @@ images:
     tags: [sample, bike, bicycle, vehicle, outdoor]
   - id: bike-road-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: bike-road
@@ -857,6 +903,7 @@ images:
     tags: [sample, bike, bicycle, sports, outdoor]
   - id: bike-cargo-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: bike-cargo
@@ -866,6 +913,7 @@ images:
     tags: [sample, bike, bicycle, cargo, vehicle, outdoor]
   - id: bike-kids-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: bike-kids
@@ -875,6 +923,7 @@ images:
     tags: [sample, bike, bicycle, kids, outdoor]
   - id: bike-mountain-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: bike-mountain
@@ -884,6 +933,7 @@ images:
     tags: [sample, bike, bicycle, sports, outdoor]
   - id: boat-rowing-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: boat-rowing
@@ -893,6 +943,7 @@ images:
     tags: [sample, boat, sea, lake, outdoor, calm]
   - id: boat-sail-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: boat-sail
@@ -902,6 +953,7 @@ images:
     tags: [sample, boat, sailing, sea, outdoor]
   - id: boat-motor-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: boat-motor
@@ -911,6 +963,7 @@ images:
     tags: [sample, boat, sea, harbor, outdoor]
   - id: boat-kayak-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: boat-kayak
@@ -920,6 +973,7 @@ images:
     tags: [sample, boat, kayak, sports, sea, outdoor]
   - id: dog-labrador-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dog-labrador
@@ -928,6 +982,7 @@ images:
     tags: [sample, dog, pets, animal, outdoor]
   - id: dog-terrier-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dog-terrier
@@ -936,6 +991,7 @@ images:
     tags: [sample, dog, pets, animal, indoor]
   - id: dog-shepherd-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dog-shepherd
@@ -944,6 +1000,7 @@ images:
     tags: [sample, dog, pets, animal, outdoor]
   - id: dog-puppy-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dog-puppy
@@ -952,6 +1009,7 @@ images:
     tags: [sample, dog, puppy, pets, animal, indoor]
   - id: dog-walk-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: dog-walk
@@ -960,6 +1018,7 @@ images:
     tags: [sample, dog, pets, animal, walk, outdoor]
   - id: cat-tabby-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: cat-tabby
@@ -968,6 +1027,7 @@ images:
     tags: [sample, cat, pets, animal, indoor]
   - id: cat-black-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cat-black
@@ -976,6 +1036,7 @@ images:
     tags: [sample, cat, pets, animal, indoor]
   - id: cat-kitten-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cat-kitten
@@ -984,6 +1045,7 @@ images:
     tags: [sample, cat, kitten, pets, animal, indoor]
   - id: cat-garden-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: cat-garden
@@ -992,6 +1054,7 @@ images:
     tags: [sample, cat, pets, animal, outdoor]
   - id: horse-paddock-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: horse-paddock
@@ -1000,6 +1063,7 @@ images:
     tags: [sample, horse, animal, farm, outdoor]
   - id: horse-white-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: horse-white
@@ -1008,6 +1072,7 @@ images:
     tags: [sample, horse, animal, farm, outdoor]
   - id: horse-pony-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: horse-pony
@@ -1016,6 +1081,7 @@ images:
     tags: [sample, horse, pony, animal, farm, outdoor]
   - id: animal-rabbit-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: animal-rabbit
@@ -1024,6 +1090,7 @@ images:
     tags: [sample, rabbit, pets, animal, indoor]
   - id: animal-hens-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: animal-hens
@@ -1032,6 +1099,7 @@ images:
     tags: [sample, hens, chicken, animal, farm, outdoor]
   - id: animal-sheep-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: animal-sheep
@@ -1040,6 +1108,7 @@ images:
     tags: [sample, sheep, animal, farm, outdoor]
   - id: sofa-gray-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: sofa-gray
@@ -1049,6 +1118,7 @@ images:
     tags: [A gray three-seater sofa in a bright room]
   - id: sofa-green-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: sofa-green
@@ -1058,6 +1128,7 @@ images:
     tags: [sample, sofa, furniture, indoor]
   - id: sofa-leather-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sofa-leather
@@ -1067,6 +1138,7 @@ images:
     tags: [sample, sofa, furniture, indoor, warm]
   - id: table-dining-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: table-dining
@@ -1076,6 +1148,7 @@ images:
     tags: [sample, table, furniture, dining, indoor]
   - id: table-coffee-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: table-coffee
@@ -1085,6 +1158,7 @@ images:
     tags: [sample, table, furniture, indoor]
   - id: table-desk-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: table-desk
@@ -1094,6 +1168,7 @@ images:
     tags: [sample, desk, table, furniture, office, indoor]
   - id: chair-wooden-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: chair-wooden
@@ -1103,6 +1178,7 @@ images:
     tags: [sample, chair, furniture, indoor]
   - id: chair-armchair-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: chair-armchair
@@ -1112,6 +1188,7 @@ images:
     tags: [sample, chair, armchair, furniture, indoor]
   - id: chair-office-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: chair-office
@@ -1121,6 +1198,7 @@ images:
     tags: [sample, chair, furniture, office, indoor]
   - id: lamp-floor-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: lamp-floor
@@ -1130,6 +1208,7 @@ images:
     tags: [sample, lamp, lighting, furniture, indoor]
   - id: lamp-desk-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: lamp-desk
@@ -1139,6 +1218,7 @@ images:
     tags: [sample, lamp, lighting, furniture, indoor]
   - id: lamp-pendant-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: lamp-pendant
@@ -1148,6 +1228,7 @@ images:
     tags: [sample, lamp, lighting, furniture, indoor]
   - id: furniture-bookshelf-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: furniture-bookshelf
@@ -1157,6 +1238,7 @@ images:
     tags: [sample, bookshelf, furniture, books, indoor]
   - id: furniture-bed-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: furniture-bed
@@ -1166,6 +1248,7 @@ images:
     tags: [sample, bed, furniture, bedroom, indoor]
   - id: furniture-wardrobe-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: furniture-wardrobe
@@ -1175,6 +1258,7 @@ images:
     tags: [sample, wardrobe, furniture, indoor]
   - id: phone-black-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: phone-black
@@ -1193,6 +1277,7 @@ images:
     tags: [sample, phone, electronics, indoor]
   - id: laptop-open-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: laptop-open
@@ -1202,6 +1287,7 @@ images:
     tags: [sample, laptop, computer, electronics, office, indoor]
   - id: laptop-closed-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: laptop-closed
@@ -1211,6 +1297,7 @@ images:
     tags: [sample, laptop, computer, electronics, indoor]
   - id: camera-film-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: camera-film
@@ -1220,6 +1307,7 @@ images:
     tags: [sample, camera, electronics, photography, indoor]
   - id: camera-digital-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: camera-digital
@@ -1229,6 +1317,7 @@ images:
     tags: [sample, camera, electronics, photography, indoor]
   - id: electronics-headphones-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: electronics-headphones
@@ -1238,6 +1327,7 @@ images:
     tags: [sample, headphones, electronics, music, indoor]
   - id: electronics-speaker-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: electronics-speaker
@@ -1247,6 +1337,7 @@ images:
     tags: [sample, speaker, electronics, music, indoor]
   - id: electronics-tablet-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: electronics-tablet
@@ -1256,6 +1347,7 @@ images:
     tags: [sample, tablet, electronics, indoor]
   - id: electronics-monitor-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: electronics-monitor
@@ -1265,6 +1357,7 @@ images:
     tags: [sample, monitor, computer, electronics, office, indoor]
   - id: clothes-jacket-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: clothes-jacket
@@ -1274,6 +1367,7 @@ images:
     tags: [sample, jacket, clothes, fashion, indoor]
   - id: clothes-sweater-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: clothes-sweater
@@ -1283,6 +1377,7 @@ images:
     tags: [sample, sweater, clothes, fashion, indoor]
   - id: clothes-shoes-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: clothes-shoes
@@ -1292,6 +1387,7 @@ images:
     tags: [sample, shoes, boots, clothes, fashion, indoor]
   - id: clothes-dress-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: clothes-dress
@@ -1301,6 +1397,7 @@ images:
     tags: [sample, dress, clothes, fashion, indoor]
   - id: clothes-rack-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: clothes-rack
@@ -1310,6 +1407,7 @@ images:
     tags: [sample, clothes, fashion, shop, indoor]
   - id: clothes-bag-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: clothes-bag
@@ -1319,6 +1417,7 @@ images:
     tags: [sample, bag, clothes, fashion, indoor]
   - id: books-stack-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: books-stack
@@ -1328,6 +1427,7 @@ images:
     tags: [sample, books, reading, indoor]
   - id: books-open-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: books-open
@@ -1337,6 +1437,7 @@ images:
     tags: [sample, books, reading, indoor, calm]
   - id: books-shelf-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: books-shelf
@@ -1346,6 +1447,7 @@ images:
     tags: [sample, books, library, indoor]
   - id: tools-drill-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: tools-drill
@@ -1355,6 +1457,7 @@ images:
     tags: [sample, tools, drill, workshop, indoor]
   - id: tools-hand-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: tools-hand
@@ -1364,6 +1467,7 @@ images:
     tags: [sample, tools, workshop, indoor]
   - id: tools-garden-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: tools-garden
@@ -1373,6 +1477,7 @@ images:
     tags: [sample, tools, garden, outdoor]
   - id: tools-ladder-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: tools-ladder
@@ -1382,6 +1487,7 @@ images:
     tags: [sample, tools, ladder, outdoor]
   - id: tools-toolbox-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: tools-toolbox
@@ -1391,6 +1497,7 @@ images:
     tags: [sample, tools, toolbox, indoor]
   - id: plant-monstera-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plant-monstera
@@ -1400,6 +1507,7 @@ images:
     tags: [sample, plant, plants, houseplant, indoor]
   - id: plant-succulents-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plant-succulents
@@ -1409,6 +1517,7 @@ images:
     tags: [sample, plant, plants, houseplant, indoor]
   - id: plant-herbs-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plant-herbs
@@ -1418,6 +1527,7 @@ images:
     tags: [sample, plant, plants, herbs, kitchen, indoor]
   - id: plant-tree-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plant-tree
@@ -1427,6 +1537,7 @@ images:
     tags: [sample, plant, tree, garden, outdoor]
   - id: plant-flowers-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: plant-flowers
@@ -1436,6 +1547,7 @@ images:
     tags: [sample, plant, flowers, indoor]
   - id: food-salad-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-salad
@@ -1445,6 +1557,7 @@ images:
     tags: [sample, food, dish, salad, indoor]
   - id: food-soup-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-soup
@@ -1454,6 +1567,7 @@ images:
     tags: [sample, food, dish, soup, indoor, warm]
   - id: food-pasta-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-pasta
@@ -1463,6 +1577,7 @@ images:
     tags: [sample, food, dish, pasta, indoor]
   - id: food-fish-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-fish
@@ -1472,6 +1587,7 @@ images:
     tags: [sample, food, dish, fish, indoor]
   - id: food-burger
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: food-burger
     prompt: "A burger with fries on a board."
@@ -1480,6 +1596,7 @@ images:
     tags: [sample, food, dish, burger, indoor]
   - id: food-pizza-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-pizza
@@ -1489,6 +1606,7 @@ images:
     tags: [sample, food, dish, pizza, indoor]
   - id: food-cake-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-cake
@@ -1498,6 +1616,7 @@ images:
     tags: [sample, food, cake, dessert, bakery, indoor]
   - id: food-bread-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-bread
@@ -1507,6 +1626,7 @@ images:
     tags: [sample, food, bread, bakery, indoor]
   - id: food-breakfast-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-breakfast
@@ -1516,6 +1636,7 @@ images:
     tags: [sample, food, breakfast, indoor]
   - id: food-vegetables-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-vegetables
@@ -1525,6 +1646,7 @@ images:
     tags: [sample, food, vegetables, market, indoor]
   - id: food-fruit-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-fruit
@@ -1534,6 +1656,7 @@ images:
     tags: [sample, food, fruit, indoor]
   - id: food-cheese-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: food-cheese
@@ -1543,6 +1666,7 @@ images:
     tags: [sample, food, cheese, indoor]
   - id: drink-coffee-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: drink-coffee
@@ -1552,6 +1676,7 @@ images:
     tags: [sample, drink, coffee, cafe, indoor]
   - id: drink-tea-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: drink-tea
@@ -1561,6 +1686,7 @@ images:
     tags: [sample, drink, tea, indoor, calm]
   - id: drink-juice-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: drink-juice
@@ -1570,6 +1696,7 @@ images:
     tags: [sample, drink, juice, indoor]
   - id: drink-wine-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: drink-wine
@@ -1579,6 +1706,7 @@ images:
     tags: [sample, drink, wine, indoor, evening]
   - id: drink-beer-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: drink-beer
@@ -1588,6 +1716,7 @@ images:
     tags: [sample, drink, beer, bar, indoor]
   - id: drink-cocktail-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: drink-cocktail
@@ -1597,6 +1726,7 @@ images:
     tags: [sample, drink, cocktail, bar, indoor]
   - id: room-bedroom-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-bedroom
@@ -1605,6 +1735,7 @@ images:
     tags: [sample, room, bedroom, interior, property, indoor, calm]
   - id: room-kitchen-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-kitchen
@@ -1613,6 +1744,7 @@ images:
     tags: [sample, room, kitchen, interior, property, indoor]
   - id: room-office-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-office
@@ -1621,6 +1753,7 @@ images:
     tags: [sample, room, office, interior, indoor]
   - id: room-living-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-living
@@ -1629,6 +1762,7 @@ images:
     tags: [sample, room, living-room, interior, property, indoor]
   - id: room-bathroom-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-bathroom
@@ -1637,6 +1771,7 @@ images:
     tags: [sample, room, bathroom, interior, property, indoor]
   - id: room-meeting-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-meeting
@@ -1645,6 +1780,7 @@ images:
     tags: [sample, room, meeting-room, office, indoor]
   - id: room-hall-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: room-hall
@@ -1653,6 +1789,7 @@ images:
     tags: [sample, room, hall, interior, indoor]
   - id: house-red-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: house-red
@@ -1661,6 +1798,7 @@ images:
     tags: [sample, house, property, building, outdoor]
   - id: house-yellow-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: house-yellow
@@ -1669,6 +1807,7 @@ images:
     tags: [sample, house, property, building, outdoor]
   - id: house-modern-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: house-modern
@@ -1677,6 +1816,7 @@ images:
     tags: [sample, house, property, building, outdoor]
   - id: house-cottage-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: house-cottage
@@ -1685,6 +1825,7 @@ images:
     tags: [sample, house, cottage, property, rental, outdoor]
   - id: house-terrace-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: house-terrace
@@ -1693,6 +1834,7 @@ images:
     tags: [sample, house, property, building, outdoor]
   - id: apartment-block-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: apartment-block
@@ -1701,6 +1843,7 @@ images:
     tags: [An apartment building with balconies]
   - id: apartment-interior-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: apartment-interior
@@ -1709,6 +1852,7 @@ images:
     tags: [sample, apartment, property, interior, indoor]
   - id: apartment-studio-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: apartment-studio
@@ -1717,6 +1861,7 @@ images:
     tags: [sample, apartment, property, interior, indoor]
   - id: apartment-balcony-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: apartment-balcony
@@ -1725,6 +1870,7 @@ images:
     tags: [sample, apartment, property, balcony, outdoor]
   - id: people-portrait-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-1
     prompt: "A portrait of a woman in her forties against a plain wall."
@@ -1732,6 +1878,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-2-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-2
     prompt: "A portrait of a man in his thirties against a plain wall."
@@ -1739,6 +1886,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-3-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-3
     prompt: "A portrait of an older man with a gray beard."
@@ -1746,6 +1894,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-4-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-4
     prompt: "A portrait of a young woman with short hair."
@@ -1753,6 +1902,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-5-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-5
     prompt: "A portrait of a woman in her sixties smiling."
@@ -1760,6 +1910,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-6-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-6
     prompt: "A portrait of a young man with curly hair."
@@ -1767,6 +1918,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-7-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-7
     prompt: "A portrait of a woman with dark skin and braided hair."
@@ -1774,6 +1926,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-portrait-8-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: people-portrait-8
     prompt: "A portrait of a man with glasses in a cardigan."
@@ -1781,6 +1934,7 @@ images:
     tags: [sample, people, person, portrait, indoor]
   - id: people-chef-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-chef
@@ -1789,6 +1943,7 @@ images:
     tags: [sample, people, chef, restaurant, work, indoor]
   - id: people-carpenter-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-carpenter
@@ -1797,6 +1952,7 @@ images:
     tags: [sample, people, carpenter, craft, work, indoor]
   - id: people-farmer-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-farmer
@@ -1805,6 +1961,7 @@ images:
     tags: [sample, people, farmer, farm, work, outdoor]
   - id: people-nurse-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-nurse
@@ -1813,6 +1970,7 @@ images:
     tags: [sample, people, nurse, health, work, indoor]
   - id: people-teacher-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-teacher
@@ -1821,6 +1979,7 @@ images:
     tags: [sample, people, teacher, school, work, indoor]
   - id: people-mechanic-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-mechanic
@@ -1829,6 +1988,7 @@ images:
     tags: [sample, people, mechanic, garage, work, indoor]
   - id: people-office-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-office
@@ -1837,6 +1997,7 @@ images:
     tags: [sample, people, office, work, indoor]
   - id: people-courier-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-courier
@@ -1845,6 +2006,7 @@ images:
     tags: [sample, people, courier, delivery, work, outdoor]
   - id: people-shopkeeper-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-shopkeeper
@@ -1853,6 +2015,7 @@ images:
     tags: [sample, people, shop, work, indoor]
   - id: people-gardener-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-gardener
@@ -1861,6 +2024,7 @@ images:
     tags: [sample, people, gardener, garden, work, outdoor]
   - id: people-team-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-team
@@ -1869,6 +2033,7 @@ images:
     tags: [sample, people, team, office, meeting, indoor]
   - id: people-hiker-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: people-hiker
@@ -1877,6 +2042,7 @@ images:
     tags: [sample, people, hiking, outdoor, travel]
   - id: document-contract-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: document-contract
     prompt: "document-contract."
@@ -1885,6 +2051,7 @@ images:
     tags: [A printed contract with a pen]
   - id: document-invoice-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: document-invoice
@@ -1893,6 +2060,7 @@ images:
     tags: [sample, document, documents, invoice, office, indoor]
   - id: document-folder-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: document-folder
@@ -1902,6 +2070,7 @@ images:
     tags: [sample, document, documents, folder, office, indoor]
   - id: document-notebook-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: document-notebook
@@ -1911,6 +2080,7 @@ images:
     tags: [sample, document, documents, notes, indoor]
   - id: document-letter-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: document-letter
@@ -1920,6 +2090,7 @@ images:
     tags: [sample, document, documents, mail, letter, indoor]
   - id: document-receipts-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: document-receipts
@@ -1929,6 +2100,7 @@ images:
     tags: [sample, document, documents, receipt, accounting, indoor]
   - id: document-plans-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: document-plans
@@ -1938,6 +2110,7 @@ images:
     tags: [sample, document, documents, plans, construction, indoor]
   - id: product-box-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-box
@@ -1947,6 +2120,7 @@ images:
     tags: [sample, product, box, parcel, shipping, indoor]
   - id: product-boxes-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-boxes
@@ -1956,6 +2130,7 @@ images:
     tags: [sample, product, boxes, parcel, shipping, warehouse, indoor]
   - id: product-parcel-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-parcel
@@ -1965,6 +2140,7 @@ images:
     tags: [sample, product, parcel, delivery, outdoor]
   - id: product-bottle-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: product-bottle
@@ -1974,6 +2150,7 @@ images:
     tags: [sample, product, bottle, indoor]
   - id: product-jar-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-jar
@@ -1983,6 +2160,7 @@ images:
     tags: [sample, product, jar, food, indoor]
   - id: product-soap-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-soap
@@ -1992,6 +2170,7 @@ images:
     tags: [sample, product, soap, craft, indoor]
   - id: product-candle-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-candle
@@ -2001,6 +2180,7 @@ images:
     tags: [sample, product, candle, home, indoor, warm]
   - id: product-mug-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-mug
@@ -2010,6 +2190,7 @@ images:
     tags: [sample, product, mug, ceramics, craft, indoor]
   - id: product-vase-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-vase
@@ -2019,6 +2200,7 @@ images:
     tags: [sample, product, vase, ceramics, craft, indoor]
   - id: product-watch-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-watch
@@ -2028,6 +2210,7 @@ images:
     tags: [sample, product, watch, fashion, indoor]
   - id: product-sunglasses-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: product-sunglasses
@@ -2037,6 +2220,7 @@ images:
     tags: [sample, product, sunglasses, fashion, indoor]
   - id: instrument-guitar-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: instrument-guitar
@@ -2046,6 +2230,7 @@ images:
     tags: [sample, instrument, guitar, music, indoor]
   - id: instrument-piano-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: instrument-piano
@@ -2055,6 +2240,7 @@ images:
     tags: [sample, instrument, piano, music, indoor]
   - id: instrument-violin-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: instrument-violin
@@ -2064,6 +2250,7 @@ images:
     tags: [sample, instrument, violin, music, indoor]
   - id: instrument-drums-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: instrument-drums
@@ -2073,6 +2260,7 @@ images:
     tags: [sample, instrument, drums, music, indoor]
   - id: instrument-keyboard-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: instrument-keyboard
@@ -2082,6 +2270,7 @@ images:
     tags: [sample, instrument, keyboard, music, indoor]
   - id: toy-blocks-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: toy-blocks
@@ -2091,6 +2280,7 @@ images:
     tags: [Wooden toy blocks on a floor]
   - id: toy-teddy-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: toy-teddy
@@ -2100,6 +2290,7 @@ images:
     tags: [sample, toy, toys, kids, indoor]
   - id: toy-train-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: toy-train
@@ -2109,6 +2300,7 @@ images:
     tags: [sample, toy, toys, kids, indoor]
   - id: toy-puzzle-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: toy-puzzle
@@ -2118,6 +2310,7 @@ images:
     tags: [sample, toy, toys, game, indoor]
   - id: toy-boardgame-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: toy-boardgame
@@ -2127,6 +2320,7 @@ images:
     tags: [sample, toy, game, boardgame, indoor]
   - id: sports-skis-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-skis
@@ -2136,6 +2330,7 @@ images:
     tags: [Cross-country skis in the snow]
   - id: sports-football-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-football
@@ -2145,6 +2340,7 @@ images:
     tags: [sample, sports, football, ball, outdoor]
   - id: sports-tennis-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-tennis
@@ -2154,6 +2350,7 @@ images:
     tags: [sample, sports, tennis, outdoor]
   - id: sports-skates-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-skates
@@ -2163,6 +2360,7 @@ images:
     tags: [sample, sports, skates, winter, outdoor]
   - id: sports-tent-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: sports-tent
@@ -2172,6 +2370,7 @@ images:
     tags: [sample, sports, camping, tent, outdoor]
   - id: sports-backpack-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-backpack
@@ -2181,6 +2380,7 @@ images:
     tags: [sample, sports, backpack, hiking, outdoor]
   - id: sports-weights-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-weights
@@ -2190,6 +2390,7 @@ images:
     tags: [sample, sports, weights, gym, fitness, indoor]
   - id: sports-golf-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: sports-golf
@@ -2199,6 +2400,7 @@ images:
     tags: [sample, sports, golf, outdoor]
   - id: sports-fishing-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: sports-fishing
@@ -2208,6 +2410,7 @@ images:
     tags: [sample, sports, fishing, lake, outdoor]
   - id: event-concert-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: event-concert
@@ -2216,6 +2419,7 @@ images:
     tags: [sample, event, concert, music, indoor, evening]
   - id: event-workshop-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: event-workshop
@@ -2224,6 +2428,7 @@ images:
     tags: [sample, event, workshop, class, indoor]
   - id: event-dinner-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: event-dinner
@@ -2232,6 +2437,7 @@ images:
     tags: [sample, event, dinner, party, indoor, evening]
   - id: event-wedding-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: event-wedding
@@ -2240,6 +2446,7 @@ images:
     tags: [sample, event, wedding, outdoor, summer]
   - id: event-tickets-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: event-tickets
@@ -2249,6 +2456,7 @@ images:
     tags: [sample, event, tickets, indoor]
   - id: service-cleaning-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-cleaning
@@ -2257,6 +2465,7 @@ images:
     tags: [sample, service, cleaning, indoor]
   - id: service-haircut-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-haircut
@@ -2265,6 +2474,7 @@ images:
     tags: [sample, service, salon, haircut, beauty, indoor]
   - id: service-massage-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-massage
@@ -2273,6 +2483,7 @@ images:
     tags: [sample, service, massage, health, indoor, calm]
   - id: service-moving-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-moving
@@ -2281,6 +2492,7 @@ images:
     tags: [sample, service, moving, boxes, indoor]
   - id: service-painting-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [hero, filler]
     style: lifelike
     subject: service-painting
@@ -2289,6 +2501,7 @@ images:
     tags: [sample, service, painting, decorating, indoor]
   - id: service-repair-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-repair
@@ -2297,6 +2510,7 @@ images:
     tags: [sample, service, repair, bike, indoor]
   - id: service-tutoring-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-tutoring
@@ -2305,6 +2519,7 @@ images:
     tags: [sample, service, tutoring, education, indoor]
   - id: service-photography-b
     kind: sample
+    model: gpt-image-1-mini
     uses: [filler]
     style: lifelike
     subject: service-photography
@@ -2314,288 +2529,345 @@ images:
   # Logos for sample apps.
   - id: logo-circle-b
     kind: logo
+    model: gpt-image-1
     prompt: "Two overlapping circles, one coral and one clear blue."
     alt: "Two overlapping circles"
     tags: [logo, mark, abstract, round, community, partners]
   - id: logo-wave-c
     kind: logo
+    model: gpt-image-1
     prompt: "A single bold wave line in teal."
     alt: "A single wave line"
     tags: [logo, mark, abstract, sea, water, coast, surf, swimming]
   - id: logo-leaf-c
     kind: logo
+    model: gpt-image-1
     prompt: "A simple leaf shape in a fresh green."
     alt: "A simple leaf shape"
     tags: [logo, mark, abstract, nature, garden, plants, green, organic]
   - id: logo-mountain-b
     kind: logo
+    model: gpt-image-1
     prompt: "Two triangles as mountains, in amber and coral."
     alt: "Two triangles as mountains"
     tags: [logo, mark, abstract, mountains, hiking, outdoor, travel]
   - id: logo-sun-c
     kind: logo
+    model: gpt-image-1
     prompt: "A half sun over a line."
     alt: "A half sun over a line"
     tags: [logo, mark, abstract, warm, sun, summer, morning]
   - id: logo-square
     kind: logo
+    model: gpt-image-1
     prompt: "Two offset rounded squares."
     alt: "Two offset rounded squares"
     tags: [logo, mark, abstract, geometric, building, blocks]
   - id: logo-house-c
     kind: logo
+    model: gpt-image-1
     prompt: "A house outline with a single window, in a clear blue with an amber window."
     alt: "A house outline with a single window"
     tags: [logo, mark, abstract, home, property, house, rental, cabin]
   - id: logo-drop-c
     kind: logo
+    model: gpt-image-1
     prompt: "A water drop."
     alt: "A water drop"
     tags: [logo, mark, abstract, water, plumbing, plumber, cleaning]
   - id: logo-star-c
     kind: logo
+    model: gpt-image-1
     prompt: "A four-pointed star in amber."
     alt: "A four-pointed star"
     tags: [logo, mark, abstract, bold, star, review, rating]
   - id: logo-flower-c
     kind: logo
+    model: gpt-image-1
     prompt: "A flower of five round petals in coral with an amber centre."
     alt: "A flower of five round petals"
     tags: [logo, mark, abstract, flowers, florist, spring]
   - id: logo-arc-c
     kind: logo
+    model: gpt-image-1
     prompt: "Three nested arcs in teal, amber and coral."
     alt: "Three nested arcs"
     tags: [logo, mark, abstract, geometric, rainbow]
   - id: logo-knot-c
     kind: logo
+    model: gpt-image-1
     prompt: "A thick rope tied in a simple overhand knot with both ends showing, in magenta."
     alt: "A loop forming a simple knot"
     tags: [logo, mark, abstract, craft, knitting, sewing, sailing]
   # Marks for the starters (starter-<name>) and the trades a description names (C 15, docs/design/app-logo.md §3–4).
   - id: logo-lotus-c
     kind: logo
+    model: gpt-image-1
     prompt: "A lotus flower of five pointed petals over a single ripple line, in coral and teal."
     alt: "A lotus over a ripple"
     tags: [logo, mark, starter-booking, yoga, studio, wellness, meditation, class]
   - id: logo-rings
     kind: logo
+    model: gpt-image-1
     prompt: "Two interlinked rings, one clear blue and one amber."
     alt: "Two interlinked rings"
     tags: [logo, mark, starter-crm, crm, sales, deal, relationship, partners]
   - id: logo-receipt-c
     kind: logo
+    model: gpt-image-1
     prompt: "A receipt with a zigzag torn bottom edge and three short lines on it, in teal with an amber coin at its corner."
     alt: "A receipt with a torn edge and a coin"
     tags: [logo, mark, starter-invoicing, invoice, invoicing, payment, bookkeeping, freelance]
   - id: logo-tag-c
     kind: logo
+    model: gpt-image-1
     prompt: "The silhouette of a price tag with a round hole and a short string: a single solid coral shape and nothing inside it."
     alt: "A price tag"
     tags: [logo, mark, starter-marketplace, market, second-hand, sell, listing]
   - id: logo-cards-c
     kind: logo
+    model: gpt-image-1
     prompt: "Three plain rounded rectangles stacked with a slight offset, like a fanned deck of cards, in clear blue, teal and amber, with nothing drawn on them."
     alt: "Three stacked cards"
     tags: [logo, mark, starter-records, records, list, collection, inventory, register]
   - id: logo-pulse
     kind: logo
+    model: gpt-image-1
     prompt: "A heartbeat pulse line inside a circle, in a fresh green."
     alt: "A pulse line in a circle"
     tags: [logo, mark, starter-status, status, uptime, incident, monitoring, outage]
   - id: logo-plug-c
     kind: logo
+    model: gpt-image-1
     prompt: "A simple electric plug with two prongs, in a clear blue with an amber spark."
     alt: "A plug"
     tags: [logo, mark, starter-api, api, developer, integration, assistant, data]
   - id: logo-cup-c
     kind: logo
+    model: gpt-image-1
     prompt: "A coffee cup with two curls of steam, in amber and coral."
     alt: "A coffee cup with steam"
     tags: [logo, mark, cafe, coffee, barista, tea]
   - id: logo-wheat-c
     kind: logo
+    model: gpt-image-1
     prompt: "An ear of wheat, in amber."
     alt: "An ear of wheat"
     tags: [logo, mark, bakery, bread, baking, farm, grain]
   - id: logo-fork-c
     kind: logo
+    model: gpt-image-1
     prompt: "A fork and a knife side by side, in coral."
     alt: "A fork and a knife"
     tags: [logo, mark, restaurant, food, dining, catering, lunch]
   - id: logo-paw-c
     kind: logo
+    model: gpt-image-1
     prompt: "A paw print of four toes and a pad, in amber."
     alt: "A paw print"
     tags: [logo, mark, dog, pets, animal, kennel, veterinary, cat, walking]
   - id: logo-cat-c
     kind: logo
+    model: gpt-image-1
     prompt: "A sitting cat seen from behind, a plain silhouette in coral."
     alt: "A sitting cat"
     tags: [logo, mark, cat, pets, animal, shelter]
   - id: logo-horseshoe-c
     kind: logo
+    model: gpt-image-1
     prompt: "A horseshoe, in amber."
     alt: "A horseshoe"
     tags: [logo, mark, horses, stable, riding, farm]
   - id: logo-ball-c
     kind: logo
+    model: gpt-image-1
     prompt: "A football with a simple pattern of pentagons, in a fresh green and white."
     alt: "A football"
     tags: [logo, mark, football, sports, match, league, team, player]
   - id: logo-dumbbell-c
     kind: logo
+    model: gpt-image-1
     prompt: "A dumbbell, in coral."
     alt: "A dumbbell"
     tags: [logo, mark, fitness, gym, training, sports, coach]
   - id: logo-heart-cross-c
     kind: logo
+    model: gpt-image-1
     prompt: "A rounded plus sign with a small heart in its centre, in teal and coral."
     alt: "A plus sign with a heart"
     tags: [logo, mark, clinic, health, care, medical, nurse, doctor]
   - id: logo-tooth-c
     kind: logo
+    model: gpt-image-1
     prompt: "A tooth, in clear blue."
     alt: "A tooth"
     tags: [logo, mark, dental, dentist, clinic, health]
   - id: logo-hands-c
     kind: logo
+    model: gpt-image-1
     prompt: "Two cupped hands holding a heart, in amber and coral."
     alt: "Two hands holding a heart"
     tags: [logo, mark, care, elderly, nursing, charity, volunteer, community]
   - id: logo-wrench-c
     kind: logo
+    model: gpt-image-1
     prompt: "A wrench, in clear blue."
     alt: "A wrench"
     tags: [logo, mark, plumber, repair, mechanic, tools, maintenance, service]
   - id: logo-hammer-c
     kind: logo
+    model: gpt-image-1
     prompt: "A hammer, in amber with a teal head."
     alt: "A hammer"
     tags: [logo, mark, construction, builder, carpenter, craft, renovation, diy]
   - id: logo-key-c
     kind: logo
+    model: gpt-image-1
     prompt: "A key with a round bow, in amber."
     alt: "A key"
     tags: [logo, mark, property, rental, cabin, cottage, hotel, home, apartment, locksmith]
   - id: logo-coins-c
     kind: logo
+    model: gpt-image-1
     prompt: "Three coins stacked, in amber, with one coin beside them in teal."
     alt: "A stack of coins"
     tags: [logo, mark, accounting, bookkeeping, payment, money, budget, finance]
   - id: logo-cap-c
     kind: logo
+    model: gpt-image-1
     prompt: "A graduation cap, in clear blue with an amber tassel."
     alt: "A graduation cap"
     tags: [logo, mark, school, education, classroom, course, lesson, pupil, student]
   - id: logo-book-c
     kind: logo
+    model: gpt-image-1
     prompt: "An open book seen from the front, in teal with lighter teal pages, no dark outlines, nothing drawn on the pages."
     alt: "An open book"
     tags: [logo, mark, library, books, education, archive, reading]
   - id: logo-ticket-c
     kind: logo
+    model: gpt-image-1
     prompt: "A plain ticket with a half-round notch on each side and a dashed line across it, solid magenta, with no letters or symbols on it."
     alt: "A ticket"
     tags: [logo, mark, event, conference, registration, attendee, party, concert]
   - id: logo-note-c
     kind: logo
+    model: gpt-image-1
     prompt: "A pair of joined music notes, in magenta."
     alt: "Two music notes"
     tags: [logo, mark, music, instruments, piano, lesson, choir, band, vinyl]
   - id: logo-sprout-c
     kind: logo
+    model: gpt-image-1
     prompt: "A sprout of two leaves rising from a short line of soil, in a fresh green."
     alt: "A sprout"
     tags: [logo, mark, garden, plants, allotment, gardener, vegetable, nursery]
   - id: logo-tulip-c
     kind: logo
+    model: gpt-image-1
     prompt: "A tulip, in coral with a fresh green stem."
     alt: "A tulip"
     tags: [logo, mark, florist, flowers, bouquet, wedding]
   - id: logo-car-c
     kind: logo
+    model: gpt-image-1
     prompt: "A small car seen from the side, in clear blue."
     alt: "A car from the side"
     tags: [logo, mark, car, garage, mechanic, driving, taxi]
   - id: logo-bike-c
     kind: logo
+    model: gpt-image-1
     prompt: "A bicycle, in teal."
     alt: "A bicycle"
     tags: [logo, mark, bike, cycling, rental, delivery]
   - id: logo-scissors-c
     kind: logo
+    model: gpt-image-1
     prompt: "Open scissors, in magenta."
     alt: "Open scissors"
     tags: [starter-barbers, logo, mark, salon, hair, hairdresser, barber, haircut, beauty, tailor]
   - id: logo-plane-c
     kind: logo
+    model: gpt-image-1
     prompt: "A folded paper plane, in clear blue."
     alt: "A paper plane"
     tags: [logo, mark, travel, trip, tour, holiday, flight, hotel]
   - id: logo-sailboat-c
     kind: logo
+    model: gpt-image-1
     prompt: "A sailboat with one triangular sail on a short wave line, in teal and coral."
     alt: "A sailboat"
     tags: [logo, mark, boats, marina, harbour, harbor, sea, sailing]
   - id: logo-toolbox-c
     kind: logo
+    model: gpt-image-1
     prompt: "A toolbox with a handle, in coral."
     alt: "A toolbox"
     tags: [logo, mark, tools, tool, lend, borrow, workshop, diy, drill, neighbor]
   - id: logo-barn-c
     kind: logo
+    model: gpt-image-1
     prompt: "A barn with a peaked roof and crossed doors, in coral."
     alt: "A barn"
     tags: [logo, mark, farm, countryside, stable, field, harvest]
   - id: logo-grapes-c
     kind: logo
+    model: gpt-image-1
     prompt: "A bunch of grapes with one leaf, in magenta and a fresh green."
     alt: "A bunch of grapes"
     tags: [logo, mark, vineyard, wine, farm, tasting]
   - id: logo-camera-c
     kind: logo
+    model: gpt-image-1
     prompt: "A camera with a round lens, in teal."
     alt: "A camera"
     tags: [logo, mark, photography, photographer, studio, portrait]
   - id: logo-flask-c
     kind: logo
+    model: gpt-image-1
     prompt: "A laboratory flask with liquid in it, in teal."
     alt: "A flask"
     tags: [logo, mark, lab, science, research, chemistry, experiment]
   - id: logo-bubble-c
     kind: logo
+    model: gpt-image-1
     prompt: "A rounded speech bubble with three dots, in clear blue."
     alt: "A speech bubble"
     tags: [starter-support, logo, mark, ticket, helpdesk, support, chat, contact, feedback]
   - id: logo-calendar-c
     kind: logo
+    model: gpt-image-1
     prompt: "A calendar page with one day marked, in coral with an amber mark."
     alt: "A calendar page"
     tags: [logo, mark, calendar, booking, appointment, schedule, event, reservation]
   - id: logo-bird-c
     kind: logo
+    model: gpt-image-1
     prompt: "A small bird in flight, in teal."
     alt: "A bird in flight"
     tags: [logo, mark, bird, birdwatching, wildlife, species, sighting, nature]
   - id: logo-bag-c
     kind: logo
+    model: gpt-image-1
     prompt: "The silhouette of a shopping bag with two handles: a single solid amber shape and nothing inside it."
     alt: "A shopping bag"
     tags: [logo, mark, shop, retail, store, boutique]
   - id: logo-pin-c
     kind: logo
+    model: gpt-image-1
     prompt: "A map pin, in coral."
     alt: "A map pin"
     tags: [logo, mark, map, place, location, local, guide, city]
   - id: logo-box-c
     kind: logo
+    model: gpt-image-1
     prompt: "A parcel box, in amber."
     alt: "A parcel box"
     tags: [logo, mark, warehouse, logistics, storage, delivery, inventory, stock]
   # The marketplace starter (Torget): second-hand things staged as a seller's photos, one or two each.
   - id: market-sideboard-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-sideboard-1
     prompt: "A used mid-century teak sideboard with sliding doors, photographed by its seller against a white wall on a wooden floor."
@@ -2604,6 +2876,7 @@ images:
     tags: [sample, furniture, sideboard, second-hand, indoor]
   - id: market-sideboard-2-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-sideboard-2
     prompt: "A close-up of the top corner and grain of a used teak sideboard, with small signs of wear, in daylight."
@@ -2612,6 +2885,7 @@ images:
     tags: [sample, furniture, sideboard, second-hand, indoor]
   - id: market-chairs-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-chairs-1
     prompt: "A pair of used oak dining chairs side by side on a wooden floor by a window, photographed by their seller."
@@ -2620,6 +2894,7 @@ images:
     tags: [sample, furniture, chair, second-hand, indoor]
   - id: market-armchair-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-armchair-1
     prompt: "A used armchair upholstered in gray wool, with wooden legs, in a bright living room corner, photographed by its seller."
@@ -2628,6 +2903,7 @@ images:
     tags: [sample, furniture, armchair, chair, second-hand, indoor]
   - id: market-armchair-2-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-armchair-2
     prompt: "A close-up of the gray wool fabric and the armrest of a used armchair, in soft daylight."
@@ -2636,6 +2912,7 @@ images:
     tags: [sample, furniture, armchair, second-hand, indoor]
   - id: market-lamp-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-lamp-1
     prompt: "A used brass floor lamp with a white linen shade, switched on, against a plain wall, photographed by its seller."
@@ -2644,6 +2921,7 @@ images:
     tags: [sample, lamp, lighting, furniture, second-hand, indoor]
   - id: market-city-bike-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-city-bike-1
     prompt: "A used dark green city bicycle with a front basket, standing on a gravel drive by a wooden house, photographed by its seller."
@@ -2652,6 +2930,7 @@ images:
     tags: [sample, bike, bicycle, vehicle, second-hand, outdoor]
   - id: market-city-bike-2-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-city-bike-2
     prompt: "A close-up of the handlebar, bell and wicker basket of a used city bicycle, outdoors."
@@ -2660,6 +2939,7 @@ images:
     tags: [sample, bike, bicycle, second-hand, outdoor]
   - id: market-balance-bike-1
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-balance-bike-1
     prompt: "A small used wooden balance bike for a child, standing on a green lawn, photographed by its seller."
@@ -2667,6 +2947,7 @@ images:
     tags: [sample, bike, kids, toy, second-hand, outdoor]
   - id: market-road-bike-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-road-bike-1
     prompt: "A used gray road bike leaning against a garage wall, side view, photographed by its seller."
@@ -2675,6 +2956,7 @@ images:
     tags: [sample, bike, bicycle, sports, second-hand, outdoor]
   - id: market-laptop-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-laptop-1
     prompt: "A used silver laptop, open with a dark blank screen, on a wooden table, with its charger coiled beside it, photographed by its seller."
@@ -2683,6 +2965,7 @@ images:
     tags: [sample, laptop, computer, electronics, second-hand, indoor]
   - id: market-headphones-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-headphones-1
     prompt: "A pair of used black over-ear headphones lying on a wooden table, photographed by their seller."
@@ -2691,6 +2974,7 @@ images:
     tags: [sample, headphones, electronics, music, second-hand, indoor]
   - id: market-turntable-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-turntable-1
     prompt: "A used record player with a wooden base and a clear lid, on a low shelf beside a few records with plain sleeves, photographed by its seller."
@@ -2699,6 +2983,7 @@ images:
     tags: [sample, turntable, electronics, music, second-hand, indoor]
   - id: market-turntable-2-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-turntable-2
     prompt: "A close-up of the tonearm and platter of a used record player, a record on it, in warm daylight."
@@ -2707,6 +2992,7 @@ images:
     tags: [sample, turntable, music, second-hand, indoor]
   - id: market-skis-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-skis-1
     prompt: "A pair of used cross-country skis with poles, leaning against a red wooden wall in the snow, photographed by their seller."
@@ -2715,6 +3001,7 @@ images:
     tags: [sample, skis, sports, winter, second-hand, outdoor]
   - id: market-dinghy-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-dinghy-1
     prompt: "A small used white sailing dinghy on a road trailer, parked on grass by a granite shore in the Åland archipelago, photographed by its seller."
@@ -2723,6 +3010,7 @@ images:
     tags: [sample, boat, sailing, sea, vehicle, second-hand, outdoor]
   - id: market-dinghy-2-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-dinghy-2
     prompt: "The folded sail and wooden tiller lying inside a small used sailing dinghy, seen from above."
@@ -2731,6 +3019,7 @@ images:
     tags: [sample, boat, sailing, second-hand, outdoor]
   - id: market-roof-box-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-roof-box-1
     prompt: "A used black car roof box lying on a garage floor, photographed by its seller."
@@ -2739,6 +3028,7 @@ images:
     tags: [sample, car, vehicle, accessories, second-hand, indoor]
   - id: market-books-1-b
     kind: sample
+    model: gpt-image-1-mini
     style: lifelike
     subject: market-books-1
     prompt: "An open cardboard box of used children's picture books with plain, unreadable covers, on a wooden floor, photographed by their seller."
@@ -2933,42 +3223,49 @@ images:
     tags: [logo, mark, optician, optometrist, eyewear, spectacles, eyeglasses]
   - id: logo-mono-stillwater-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "The letter S, in coral and teal."
     alt: "Stillwater Yoga's monogram"
     tags: [logo, monogram, monogram-booking]
   - id: logo-mono-acme-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "The letter A, in teal and its darker shade."
     alt: "Acme CRM's monogram"
     tags: [logo, monogram, monogram-crm]
   - id: logo-mono-invoicely-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "A single capital letter I: one upright stroke with a crossbar at the top and at the bottom, nothing beside it, in a clear blue and amber."
     alt: "Invoicely's monogram"
     tags: [logo, monogram, monogram-invoicing]
   - id: logo-mono-torget-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "The letter T, in coral and its darker shade."
     alt: "Torget's monogram"
     tags: [logo, monogram, monogram-marketplace]
   - id: logo-mono-our-collection-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "The letters O and C, in amber and a clear blue."
     alt: "Our Collection's monogram"
     tags: [logo, monogram, monogram-records]
   - id: logo-mono-northwind-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "The letter N, in a fresh green and teal."
     alt: "Northwind Status's monogram"
     tags: [logo, monogram, monogram-status]
   - id: logo-mono-team-tasks-c
     kind: logo
+    model: gpt-image-1
     prompt-style: monogram
     prompt: "The letters T and T, in magenta and a clear blue."
     alt: "The Team Tasks monogram"
