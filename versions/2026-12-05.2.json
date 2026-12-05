@@ -7585,7 +7585,7 @@
         "sample",
         "equipment",
         "class",
-        "spinning"
+        "indoor-cycling"
       ],
       "style": "lifelike",
       "subject": "class-7",
@@ -8626,7 +8626,7 @@
       "tags": [
         "sample",
         "goods",
-        "console",
+        "controller",
         "electronics",
         "gaming"
       ],
@@ -12996,7 +12996,7 @@
       "tags": [
         "sample",
         "food",
-        "fish",
+        "seafood",
         "mussels",
         "dish"
       ],
@@ -13048,7 +13048,7 @@
       "tags": [
         "sample",
         "food",
-        "fish",
+        "seafood",
         "shrimp",
         "dish"
       ],
@@ -20396,7 +20396,7 @@
       "tags": [
         "sample",
         "property",
-        "hotel-room",
+        "guesthouse",
         "hotel",
         "reception"
       ],
@@ -31684,7 +31684,7 @@
         "service",
         "plumbing",
         "plumber",
-        "boiler"
+        "heat-pump"
       ],
       "style": "lifelike",
       "subject": "plumbing-6",
@@ -36037,7 +36037,7 @@
         "staff",
         "agent",
         "office",
-        "realtor",
+        "estate-agent",
         "portrait",
         "person"
       ],

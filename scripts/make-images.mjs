@@ -229,7 +229,7 @@ async function store(e, input) {
   if (kind.transparent) input = await clearHaze(input);
   const resize = photographed(e)
     ? { width: kind.long, height: Math.round((kind.long * 2) / 3), fit: "cover", position: "attention", withoutEnlargement: true }
-    : { width: longOf(e), height: longOf(e), fit: "inside", withoutEnlargement: true };
+    : { width: longOf(e), height: longOf(e), fit: e.shape === "square" ? "cover" : "inside", position: "attention", withoutEnlargement: true };
   const output = sharp(input)
     .rotate()
     .resize(resize)

@@ -5993,7 +5993,7 @@ images:
     prompt-style: record
     prompt: "A fictional adult, head and shoulders, looking at the camera with a friendly smile. An estate agent holding a set of keys outside a house door. A man. This person has fair skin."
     alt: "An estate agent holding a set of keys outside a house door"
-    tags: [sample, staff, agent, office, realtor, portrait, person]
+    tags: [sample, staff, agent, office, estate-agent, portrait, person]
   - id: staff-architect-sq
     kind: sample
     shape: square
@@ -6378,7 +6378,7 @@ images:
     prompt-style: record
     prompt: "A pot of steamed mussels with parsley and bread."
     alt: "A pot of steamed mussels with parsley and bread"
-    tags: [sample, food, fish, mussels, dish]
+    tags: [sample, food, seafood, mussels, dish]
   - id: fish-7-sq
     kind: sample
     shape: square
@@ -6400,7 +6400,7 @@ images:
     prompt-style: record
     prompt: "Garlic prawns in a cast iron pan."
     alt: "Garlic prawns in a cast iron pan"
-    tags: [sample, food, fish, shrimp, dish]
+    tags: [sample, food, seafood, shrimp, dish]
   - id: fish-9-sq
     kind: sample
     shape: square
@@ -8226,7 +8226,7 @@ images:
     prompt-style: record
     prompt: "A heat pump unit installed beside a wooden house wall."
     alt: "A heat pump unit installed beside a wooden house wall"
-    tags: [sample, service, plumbing, plumber, boiler]
+    tags: [sample, service, plumbing, plumber, heat-pump]
   - id: electrical-sq
     kind: sample
     shape: square
@@ -9436,7 +9436,7 @@ images:
     prompt-style: record
     prompt: "A small guesthouse reception desk with a bell and keys."
     alt: "A small guesthouse reception desk with a bell and keys"
-    tags: [sample, property, hotel-room, hotel, reception]
+    tags: [sample, property, guesthouse, hotel, reception]
   - id: car-sq
     kind: sample
     shape: square
@@ -10965,7 +10965,7 @@ images:
     prompt-style: product
     prompt: "A rounded sand coloured game controller on a table. An invented design with two thumb sticks, four plain round buttons and no lettering."
     alt: "A rounded sand coloured game controller on a table"
-    tags: [sample, goods, console, electronics, gaming]
+    tags: [sample, goods, controller, electronics, gaming]
   - id: coffee-machine-sq
     kind: sample
     shape: square
@@ -11515,7 +11515,7 @@ images:
     prompt-style: record
     prompt: "A row of exercise bikes in a dim studio."
     alt: "A row of exercise bikes in a dim studio"
-    tags: [sample, equipment, class, spinning]
+    tags: [sample, equipment, class, indoor-cycling]
   - id: class-8-sq
     kind: sample
     shape: square

@@ -45,9 +45,9 @@ test("a square sample is priced as a square and a plain one as 3:2", (t) => {
   assert.match(r.stdout, /1 × gpt-image-1\.5 medium 1536x1024: \$0\.05\b/);
 });
 
-test("a square sample is stored at 640 px a side and indexed as square and generated", async (t) => {
+test("a square sample is cut and stored at 640 px a side, indexed as square and generated", async (t) => {
   const { root, run } = library(t, entry("dog", "shape: square\n    model: gpt-image-1.5\n    from: dog.png"));
-  await sharp({ create: { width: 1024, height: 1024, channels: 3, background: "#876" } }).png().toFile(join(root, "dog.png"));
+  await sharp({ create: { width: 1200, height: 800, channels: 3, background: "#876" } }).png().toFile(join(root, "dog.png"));
   const r = run("--index");
   assert.equal(r.status, 0, r.stderr);
   const [e] = JSON.parse(readFileSync(join(root, "index.json"), "utf8"));
