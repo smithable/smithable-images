@@ -43,6 +43,8 @@ const CPU_BIN = process.env.UPSCALE_CPU_BIN ?? join(homedir(), "repos/.session-s
 
 // The uses of an entry: a hero is a hero and a sample an item page, which marks (`uses:` in the manifest) add to.
 export function usesOf(e) {
+  // A square sample (`shape: square`) is a record's small picture, served as stored (T2342).
+  if (e.shape === "square") return [];
   if (e.uses?.length) return e.kind === "sample" ? [...new Set(["item", ...e.uses])] : e.uses;
   return e.kind === "hero" ? ["hero"] : e.kind === "sample" ? ["item"] : [];
 }
@@ -171,7 +173,7 @@ export function readResults(file = RESULTS) {
 async function libraryEntries() {
   const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
   const marks = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.map((m) => [m.id, m]));
-  return index.map((x) => ({ ...x, uses: marks.get(x.id)?.uses, file: join(ROOT, "images", x.kind, `${x.id}.webp`) })).filter((x) => existsSync(x.file));
+  return index.map((x) => ({ ...x, uses: marks.get(x.id)?.uses, shape: marks.get(x.id)?.shape, file: join(ROOT, "images", x.kind, `${x.id}.webp`) })).filter((x) => existsSync(x.file));
 }
 
 // Pictures outside the manifest (newly generated app pictures): a folder, or a file with one path a line.
