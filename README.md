@@ -130,6 +130,9 @@ publishing) never goes up.
 `2026-12-05.2`, the first wave of square samples, was merged but not uploaded: 40 of its pictures
 were then taken out after being looked through (two of them because they show work being done: a sample is an object), and its file is removed the same way.
 
+The second wave (`2026-12-05.4`) makes 35 of those pictures again under the same ids, with new
+descriptions and tags.
+
 ## Picture provenance
 
 A version's styles carry `kind` (`ai-realistic`, `ai-drawn`, or `photograph`).
