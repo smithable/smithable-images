@@ -823,6 +823,7 @@ function tar() {
   console.log(`${name}: gh release create images-${name.slice(7, 17)} ${name}`);
 }
 
+if (args.complete && !args["check-provenance"]) throw new Error("--complete goes with --check-provenance");
 if (args["dry-run"]) dryRun();
 else if (args.upload) await upload();
 else if (args.tar) tar();
