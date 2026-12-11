@@ -145,7 +145,7 @@ XMP statement on generated originals and resized copies. Before making a new ver
 generated files without re-encoding. It preserves the association between the original and its
 resized copies. Run it while the upscaler is idle. Existing XMP with another statement needs a
 manual metadata merge. The upscaler's `--dir` and `--list` inputs are for app pictures already
-known to be generated. The read-only `--check-provenance` command verifies local outputs.
+known to be generated. The read-only `--check-provenance` command verifies local outputs; it checks the files present, so a partial checkout can be checked on purpose. Add `--complete` (before staging a catalogue) to also fail, naming every selected generated picture whose local file is missing.
 Versioning needs the local WebP files and uses their resulting content hashes. Previously published version files and the
 immutable files they reference keep their original bytes.
 

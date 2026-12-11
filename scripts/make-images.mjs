@@ -12,7 +12,7 @@
 //   node scripts/make-images.mjs --tar                           images-<date>.tar, for a release asset
 //   node scripts/make-images.mjs --index                         copies `from:`, fetches `photo:` and writes index.json; no model
 //   node scripts/make-images.mjs --backfill-provenance [--only <id|kind|tag>]  stamps local generated files without re-encoding
-//   node scripts/make-images.mjs --check-provenance [--only <id|kind|tag>]  checks local generated files, read-only
+//   node scripts/make-images.mjs --check-provenance [--only <id|kind|tag>] [--complete]  checks local generated files, read-only; --complete also names every selected generated entry whose file is missing
 //   node scripts/make-images.mjs --version                       writes versions/<id>.json when the library changed (--upload does it too)
 //
 // The key is read from OPENAI_API_KEY or ~/.config/smithable/openai.env and never printed.
@@ -48,6 +48,7 @@ const { values: args } = parseArgs({
     index: { type: "boolean" },
     version: { type: "boolean" },
     "check-provenance": { type: "boolean" },
+    complete: { type: "boolean" },
     "backfill-provenance": { type: "boolean" },
     out: { type: "string", default: "/mnt/c/Users/johan/Pictures/claude/images" },
     concurrency: { type: "string", default: "4" },
@@ -337,9 +338,12 @@ function upscaleFiles(entry, result) {
     .filter((file) => existsSync(file));
 }
 
-async function checkProvenance(pictures) {
+async function checkProvenance(pictures, { complete = false } = {}) {
   let originals = 0;
   let copies = 0;
+  // A partial local checkout may be checked on purpose; --complete is for before staging a catalogue.
+  const missing = complete ? pictures.filter((e) => generated(e) && !existsSync(e.file)).map((e) => e.id) : [];
+  if (missing.length) throw new Error(`${missing.length} generated pictures have no local file: ${missing.join(", ")}`);
   for (const entry of pictures) {
     if (!generated(entry) || !existsSync(entry.file)) continue;
     await assertGeneratedWebp(entry.file, entry.id);
@@ -819,12 +823,14 @@ function tar() {
   console.log(`${name}: gh release create images-${name.slice(7, 17)} ${name}`);
 }
 
+if (args.complete && (!args["check-provenance"] || ["dry-run", "upload", "tar", "sheet", "backfill-provenance", "version", "index"].some((k) => args[k])))
+  throw new Error("--complete goes with --check-provenance alone");
 if (args["dry-run"]) dryRun();
 else if (args.upload) await upload();
 else if (args.tar) tar();
 else if (args.sheet) await sheets();
 else if (args["backfill-provenance"]) await backfillProvenance(selected);
-else if (args["check-provenance"]) await checkProvenance(selected);
+else if (args["check-provenance"]) await checkProvenance(selected, { complete: args.complete });
 else if (args.version) await writeVersion();
 else if (args.index) {
   await copyFiles();
