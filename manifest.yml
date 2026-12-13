@@ -555,8 +555,8 @@ images:
     style: lifelike
     subject: hero-yoga-studio
     prompt: "An empty yoga studio with wooden floors, mats laid out and tall windows in morning light."
-    alt: "An empty yoga studio with wooden floors, mats laid out and tall windows in morning light"
-    tags: [hero, studio, yoga, fitness, indoor, calm, light]
+    alt: "Three people practising yoga on mats in a studio with wooden floors and tall windows in morning light"
+    tags: [hero, studio, yoga, fitness, people, indoor, calm, light]
   - id: hero-office-b
     kind: hero
     style: lifelike
@@ -800,36 +800,36 @@ images:
     style: lifelike
     subject: hero-abstract-calm
     prompt: "Soft out-of-focus light through linen curtains in pale tones."
-    alt: "Soft out-of-focus light through linen curtains in pale tones"
-    tags: [hero, abstract, calm, light, texture]
+    alt: "A light living room and open kitchen in warm daylight, with a person at the kitchen counter"
+    tags: [hero, home, interior, living-room, kitchen, indoor, calm, light]
   - id: hero-abstract-bold-b
     kind: hero
     style: lifelike
     subject: hero-abstract-bold
     prompt: "Deep blue water with a strong diagonal of sunlight, abstract."
-    alt: "Deep blue water with a strong diagonal of sunlight, abstract"
-    tags: [hero, abstract, bold, water, cool]
+    alt: "Two kayakers on deep blue sea seen from above, with sunlight glittering on the water by a rocky shore"
+    tags: [hero, sea, water, kayak, coast, outdoor, bold, cool]
   - id: hero-abstract-warm-b
     kind: hero
     style: lifelike
     subject: hero-abstract-warm
     prompt: "Sunlight and shadow on a warm plastered wall."
-    alt: "Sunlight and shadow on a warm plastered wall"
-    tags: [hero, abstract, warm, texture, light]
+    alt: "An ochre plastered wall in evening sun with leaf shadows, and people at café tables below"
+    tags: [hero, city, street, cafe, outdoor, warm, evening, light]
   - id: hero-abstract-dark-b
     kind: hero
     style: lifelike
     subject: hero-abstract-dark
     prompt: "Dark slate stone surface with faint light across it."
-    alt: "Dark slate stone surface with faint light across it"
-    tags: [hero, abstract, dark, texture]
+    alt: "An adult and a child fishing from smooth coastal rocks at dusk, with houses on the far shore"
+    tags: [hero, coast, sea, fishing, nature, outdoor, evening, dark]
   - id: hero-abstract-green-b
     kind: hero
     style: lifelike
     subject: hero-abstract-green
     prompt: "Close-up of green leaves with dew in soft light."
-    alt: "Close-up of green leaves with dew in soft light"
-    tags: [hero, abstract, nature, plants, calm]
+    alt: "Green leaves with raindrops in the foreground, a lake and a person fishing blurred behind them"
+    tags: [hero, nature, plants, lake, fishing, outdoor, calm]
   # Samples: things people list, book, sell or manage.
   - id: car-hatchback-b
     kind: sample
