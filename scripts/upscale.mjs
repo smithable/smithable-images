@@ -21,10 +21,11 @@
 // Usage: node scripts/upscale.mjs [--limit N] [--only id,id] [--dir folder | --list file] [--dry-run]
 //        node scripts/upscale.mjs --sheet [N]   crop sheet of the last N results (default 12) into sheets/upscale/
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
 import { basename, dirname, join, resolve } from "node:path";
 import { homedir } from "node:os";
+import { setTimeout as sleep } from "node:timers/promises";
 import sharp from "sharp";
 import { parse } from "yaml";
 import { encodedPicture } from "./image-provenance.mjs";
@@ -39,6 +40,7 @@ const MASTER = 3200;
 const OUTLIER = Number(process.env.UPSCALE_OUTLIER ?? 6);
 const GATE_LOCK = "/var/lib/smithable-gate/.gate-lock";
 const GPU_DIR = "/mnt/c/Users/johan/upscale/realesrgan";
+const POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe";
 const CPU_BIN = process.env.UPSCALE_CPU_BIN ?? join(homedir(), "repos/.session-scripts/c/upscale/bin/realesrgan-ncnn-vulkan");
 
 // The uses of an entry: a hero is a hero and a sample an item page, which marks (`uses:` in the manifest) add to.
@@ -68,9 +70,9 @@ export function widthsFor(e, master) {
 // The result that stands for each source, by its sha256: the last line. A picture's files are named by its id, so
 // a later enlargement of another source replaces an earlier one's, which then no longer counts (a restored source is
 // enlarged again). Lines with the same time are one write (the provenance backfill's new sha256).
-export function current(rows) {
+export function current(rows, resultKey = (r) => r.sha256) {
   const wrote = new Map(rows.filter((r) => r.status === "done").map((r) => [`${r.kind}/${r.id}`, r.at]));
-  const out = new Map(rows.map((r) => [r.sha256, r]));
+  const out = new Map(rows.map((r) => [resultKey(r), r]));
   for (const [sha, r] of out) if (r.status === "done" && wrote.get(`${r.kind}/${r.id}`) !== r.at) out.delete(sha);
   return out;
 }
@@ -78,9 +80,9 @@ export function current(rows) {
 // A source with a result is skipped, unless its uses now serve a width that result did not write.
 const settled = (e, r) => Boolean(r) && (r.status !== "done" || widthsFor(e, r.master).every((w) => r.widths.includes(w)));
 
-export function queue(entries, done) {
+export function queue(entries, done, resultKey = (e) => e.sha256) {
   return entries
-    .filter((e) => usesOf(e).length && needs(e) && !settled(e, done.get(e.sha256)))
+    .filter((e) => usesOf(e).length && needs(e) && !settled(e, done.get(resultKey(e))))
     .sort((a, b) => classOf(a) - classOf(b) || a.id.localeCompare(b.id));
 }
 
@@ -90,69 +92,126 @@ export function gateRunning() {
   const ino = statSync(GATE_LOCK).ino;
   return readFileSync("/proc/locks", "utf8").split("\n").some((l) => l.split(/\s+/)[5]?.endsWith(`:${ino}`));
 }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const engine = () => (process.env.UPSCALE_ENGINE ?? (existsSync(join(GPU_DIR, "realesrgan-ncnn-vulkan.exe")) ? "gpu" : "cpu"));
+function winPath(path) {
+  const { status, stdout } = spawnSync("wslpath", ["-w", path], { encoding: "utf8" });
+  if (status !== 0 || !stdout.trim()) throw new Error("Could not translate a path for the Windows upscaler.");
+  return stdout.trim();
+}
 
-const engine = () => (process.env.UPSCALE_ENGINE ?? (existsSync(join(GPU_DIR, "realesrgan-ncnn-vulkan.exe")) ? "gpu" : "cpu"));
-const winPath = (p) => spawnSync("wslpath", ["-w", p], { encoding: "utf8" }).stdout.trim();
-
-let child = null;
-for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"])
-  process.on(sig, () => {
-    if (child) {
-      child.kill("SIGCONT");
-      child.kill("SIGTERM");
+function windowsJob(src, dst, cancelFile) {
+  const args = ["-i", winPath(src), "-o", winPath(dst), "-n", "realesrgan-x4plus"];
+  if (!cancelFile) return ["./realesrgan-ncnn-vulkan.exe", args, { cwd: GPU_DIR }];
+  const literal = (text) => `'${text.replaceAll("'", "''")}'`;
+  // Stop the Windows process itself. A signal to its WSL proxy is not the cancellation mechanism.
+  const command = `
+    $ErrorActionPreference = 'Stop'
+    $cancel = ${literal(winPath(cancelFile))}
+    if ([IO.File]::Exists($cancel)) { exit 130 }
+    $info = New-Object Diagnostics.ProcessStartInfo
+    $info.FileName = ${literal(winPath(join(GPU_DIR, "realesrgan-ncnn-vulkan.exe")))}
+    $info.WorkingDirectory = ${literal(winPath(GPU_DIR))}
+    $info.Arguments = ${literal(args.map((arg) => `"${arg}"`).join(" "))}
+    $info.UseShellExecute = $false
+    $worker = [Diagnostics.Process]::Start($info)
+    try {
+      while (!$worker.WaitForExit(200)) {
+        if ([IO.File]::Exists($cancel)) { exit 130 }
+      }
+      exit $worker.ExitCode
+    } finally {
+      if (!$worker.HasExited) { $worker.Kill(); $worker.WaitForExit() }
+      $worker.Dispose()
     }
-    process.exit(130);
-  });
+  `;
+  return [POWERSHELL, ["-NoProfile", "-NonInteractive", "-EncodedCommand", Buffer.from(command, "utf16le").toString("base64")], {}];
+}
 
 // Runs Real-ESRGAN 4x from src to dst (a PNG); on the CPU route, paused while a gate runs.
-async function upscale4x(src, dst) {
+async function upscale4x(src, dst, { signal, gateHeld = false } = {}) {
+  signal?.throwIfAborted();
   const gpu = engine() === "gpu";
+  const cancelFile = gpu && gateHeld ? join(dirname(dst), "cancel") : null;
   const [cmd, args, opts] = gpu
-    ? ["./realesrgan-ncnn-vulkan.exe", ["-i", winPath(src), "-o", winPath(dst), "-n", "realesrgan-x4plus"], { cwd: GPU_DIR }]
+    ? windowsJob(src, dst, cancelFile)
     : ["nice", ["-n", "19", CPU_BIN, "-i", src, "-o", dst, "-n", "realesrgan-x4plus", "-m", join(dirname(CPU_BIN), "models"), "-j", "1:1:1"],
        { env: { ...process.env, LP_NUM_THREADS: "3" } }];
-  child = spawn(cmd, args, { ...opts, stdio: ["ignore", "ignore", "pipe"] });
+  const child = spawn(cmd, args, { ...opts, stdio: ["ignore", "ignore", "pipe"] });
   let err = "";
   child.stderr.on("data", (d) => (err = (err + d).slice(-2000)));
   let stopped = false;
-  const watch = gpu ? null : setInterval(() => {
+  const watch = gpu || gateHeld ? null : setInterval(() => {
     const g = gateRunning();
     if (g !== stopped) child.kill(g ? "SIGSTOP" : "SIGCONT");
     stopped = g;
   }, 5000);
-  const code = await new Promise((r) => child.on("close", r));
-  clearInterval(watch);
-  child = null;
+  let killTimer;
+  const stop = () => {
+    if (cancelFile) {
+      writeFileSync(cancelFile, "");
+      return;
+    }
+    child.kill("SIGCONT");
+    child.kill("SIGTERM");
+    killTimer = setTimeout(() => child.kill("SIGKILL"), 2000);
+  };
+  signal?.addEventListener("abort", stop, { once: true });
+  const code = await new Promise((resolve, reject) => {
+    child.once("error", reject);
+    child.once("close", resolve);
+  }).finally(() => {
+    clearInterval(watch);
+    clearTimeout(killTimer);
+    signal?.removeEventListener("abort", stop);
+  });
+  signal?.throwIfAborted();
   if (code !== 0 || !existsSync(dst)) throw new Error(`Real-ESRGAN exit ${code}: ${err.trim().split("\n").pop()}`);
 }
 
 // Writes buf to file by a temporary name and a rename, so a reader never sees half a picture.
 function put(file, buf) {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(`${file}.tmp`, buf);
-  renameSync(`${file}.tmp`, file);
+  const tmp = `${file}.${randomUUID()}.tmp`;
+  try {
+    writeFileSync(tmp, buf, { flag: "wx" });
+    renameSync(tmp, file);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
 }
 
-async function one(e, tmp) {
+export async function enlarge(e, out = OUT, options = {}) {
+  // The Windows build writes to the Windows drive. Each picture has its own temporary directory.
+  const base = engine() === "gpu" ? join(GPU_DIR, "..", "work") : join(out, ".work");
+  mkdirSync(base, { recursive: true, mode: 0o700 });
+  const tmp = mkdtempSync(join(base, "picture-"));
+  try {
+    return await one(e, tmp, out, options);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+async function one(e, tmp, out, options) {
   const t0 = Date.now();
-  const big = join(tmp, `${e.id}-4x.png`);
-  await upscale4x(e.file, big);
+  const big = join(tmp, "upscaled.png");
+  // Private drop originals are extensionless and their path stays in the private library.
+  const src = e.original ? join(tmp, "original.png") : e.file;
+  if (e.original) await sharp(e.file).png().toFile(src);
+  await upscale4x(src, big, options);
   const seconds = Math.round((Date.now() - t0) / 1000);
   // Check: scaled back to the source's size, how far is it from the source?
   const back = await sharp(big).resize(e.width, e.height, { kernel: "lanczos3" }).removeAlpha().raw().toBuffer();
-  const orig = await sharp(e.file).removeAlpha().raw().toBuffer();
+  const orig = await sharp(src).removeAlpha().raw().toBuffer();
   let sum = 0;
   for (let i = 0; i < orig.length; i++) sum += Math.abs(orig[i] - back[i]);
   const diff = +(sum / orig.length).toFixed(2);
   const row = { id: e.id, kind: e.kind, sha256: e.sha256, from: e.width, engine: engine(), seconds, diff, at: new Date().toISOString() };
-  if (diff > OUTLIER) {
-    rmSync(big);
-    return { ...row, status: "outlier" };
-  }
+  options.signal?.throwIfAborted();
+  if (diff > OUTLIER) return { ...row, status: "outlier" };
   const meta = await sharp(big).metadata();
   const master = Math.min(MASTER, meta.width);
-  const dir = join(OUT, e.kind);
+  const dir = join(out, e.kind);
   const masterFile = join(dir, `${e.id}.webp`);
   put(masterFile, await encodedPicture(sharp(big).resize(master).webp({ quality: 92, effort: 6 }), e.generated, masterFile));
   const widths = widthsFor(e, master);
@@ -161,7 +220,6 @@ async function one(e, tmp) {
     const output = sharp(big).resize(w, null, { kernel: "lanczos3" }).webp({ quality: 82, effort: 6 });
     put(file, await encodedPicture(output, e.generated, file));
   }
-  rmSync(big);
   return { ...row, status: "done", master, widths };
 }
 
@@ -170,10 +228,11 @@ export function readResults(file = RESULTS) {
 }
 
 // The library's entries with their files and sizes (index.json), joined with the manifest's marks.
-async function libraryEntries() {
+export async function libraryEntries(images = join(ROOT, "images"), includeMissing = false) {
   const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
   const marks = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.map((m) => [m.id, m]));
-  return index.map((x) => ({ ...x, uses: marks.get(x.id)?.uses, shape: marks.get(x.id)?.shape, file: join(ROOT, "images", x.kind, `${x.id}.webp`) })).filter((x) => existsSync(x.file));
+  return index.map((x) => ({ ...x, uses: marks.get(x.id)?.uses, shape: marks.get(x.id)?.shape, file: join(images, x.kind, `${x.id}.webp`) }))
+    .filter((x) => includeMissing || existsSync(x.file));
 }
 
 // Pictures outside the manifest (newly generated app pictures): a folder, or a file with one path a line.
@@ -253,16 +312,20 @@ async function main() {
   todo = todo.slice(0, Number(arg("--limit")) || Infinity);
   console.log(`${todo.length} to upscale on the ${engine().toUpperCase()}`);
   if (process.argv.includes("--dry-run")) return todo.forEach((e) => console.log(classOf(e), e.id, e.width));
-  // The Windows build cannot write into the Linux file system: its work folder is on the Windows drive.
-  const tmp = engine() === "gpu" ? join(GPU_DIR, "..", "work") : join(OUT, ".work");
-  mkdirSync(tmp, { recursive: true });
+  const shutdown = new AbortController();
+  for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"])
+    process.once(sig, () => shutdown.abort());
+  if (todo.length) mkdirSync(OUT, { recursive: true });
   for (const e of todo) {
-    while (gateRunning()) await sleep(30000);
+    while (gateRunning() && !shutdown.signal.aborted)
+      await sleep(30000, undefined, { signal: shutdown.signal }).catch(() => {});
+    if (shutdown.signal.aborted) { process.exitCode = 130; return; }
     try {
-      const row = await one(e, tmp);
+      const row = await enlarge(e, OUT, { signal: shutdown.signal });
       appendFileSync(RESULTS, `${JSON.stringify(row)}\n`);
       console.log(`${row.status} ${e.id} ${row.seconds}s diff ${row.diff}`);
     } catch (err) {
+      if (shutdown.signal.aborted) { process.exitCode = 130; return; }
       appendFileSync(RESULTS.replace(".jsonl", "-errors.jsonl"), `${JSON.stringify({ id: e.id, error: String(err.message ?? err), at: new Date().toISOString() })}\n`);
       console.log(`error ${e.id}: ${err.message ?? err}`);
     }
