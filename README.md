@@ -62,6 +62,34 @@ Every result is judged before it is served, in two steps:
 
 The first full run (2026-11-20, 439 sources): 353 enlarged, 16 outliers, 70 kept by eye.
 
+### Weekly queue
+
+Run the capped queue under the machine's heavy-job wrapper after its normal preflight.
+The wrapper waits its turn and holds the gate lock for the entire run. From the
+updated checkout, use the same local source and results directories on each run.
+
+```sh
+SESSION="$WORKER_ROLE" /path/to/heavy-job.sh node scripts/upscale-weekly.mjs --gate-held \
+  --public-root "$PUBLIC_PICTURE_CHECKOUT" --private-root "$PRIVATE_PICTURE_STAGE" --max-seconds 3600
+```
+
+The public index and use marks come from the updated checkout. `--public-root`
+points to the directory holding its local `images/` store and public journal.
+The private stage lives outside Git and holds `library.json` and originals at
+`<provider>/<sourceId>/original`. When the index has an `originals` array, the
+queue reads only the selected entry IDs. It uses each photo's optional `uses`
+or its `kind` (hero, filler, item, or sample). The private copies and journals go
+under `.upscaled/` in that stage.
+
+The command alternates libraries and records each completed picture as it goes.
+On the next run it skips settled pictures and retries failures. The time cap
+starts when the wrapper grants the turn. It stops the scaler and lets any
+copies already being written finish before releasing the gate. The summary
+reports found, enlarged, skipped, and failed. Skipped includes settled pictures,
+outliers, and work deferred by the cap. Use `--dry-run` for counts without
+starting the scaler or writing results. `--limit N` bounds a rehearsal.
+Uploads and visual review remain separate steps.
+
 ## Cut-outs
 
 `scripts/cutout.mjs` cuts the object out of each picture whose manifest entry says `cutout: true`, with a local model (BiRefNet lite, MIT), into `images/cutouts/`. A picture whose object runs off the frame is refused. The model's weights are a file you put on the machine (`~/.local/share/smithable/models/birefnet-lite.onnx`, or `CUTOUT_WEIGHTS`); nothing is downloaded. It runs on the optional `onnxruntime-node` package, takes up to half a minute a picture and about 7 GB of memory, so it is not run beside another heavy job. Cut-outs are not uploaded.
