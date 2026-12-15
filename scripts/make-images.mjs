@@ -110,6 +110,8 @@ const entries = manifest.images.map((e) => {
   if (e.wordpress !== undefined && !isPhotoId(e.wordpress)) throw new Error(`${e.id}: wordpress is the photo's id, the ten hex digits in its page address`);
   if (e.pixabay !== undefined && !(Number.isInteger(e.pixabay) && e.pixabay > 0)) throw new Error(`${e.id}: pixabay is the picture's id, a number`);
   if (photographed(e) && KINDS[e.kind].transparent) throw new Error(`${e.id}: a photo is a hero or a sample, not a ${e.kind}`);
+  if (e["photo-position"] !== undefined && (!photographed(e) || e["photo-position"] !== "centre"))
+    throw new Error(`${e.id}: photo-position can be centre on a real photograph`);
   if (!e.alt || !e.tags?.length) throw new Error(`${e.id}: alt and tags are required`);
   if (e["prompt-style"] && !defaults.style?.[e["prompt-style"]]) throw new Error(`${e.id}: no prompt style ${e["prompt-style"]} in defaults`);
   // A picture's style (Photographs, Lifelike …) and its subject: a style dresses an app by
@@ -232,7 +234,7 @@ async function clearHaze(input) {
 }
 
 // Scales to the kind's long side (never up), encodes WebP, and writes the file. A real photograph is
-// cut to 3:2 first, as the generated ones are, around its most detailed part. Sharp writes no
+// cut to 3:2 first, around its most detailed part or the centre when the manifest asks. Sharp writes no
 // metadata unless asked, so the camera's and the source's are left behind (credits.json keeps
 // what is owed).
 async function store(e, input) {
@@ -240,7 +242,7 @@ async function store(e, input) {
   mkdirSync(dirname(e.file), { recursive: true });
   if (kind.transparent) input = await clearHaze(input);
   const resize = photographed(e)
-    ? { width: kind.long, height: Math.round((kind.long * 2) / 3), fit: "cover", position: "attention", withoutEnlargement: true }
+    ? { width: kind.long, height: Math.round((kind.long * 2) / 3), fit: "cover", position: e["photo-position"] ?? "attention", withoutEnlargement: true }
     : { width: longOf(e), height: longOf(e), fit: e.shape === "square" ? "cover" : "inside", position: "attention", withoutEnlargement: true };
   const output = sharp(input)
     .rotate()

@@ -1,0 +1,24 @@
+{
+  "pixabayId": 635261,
+  "page": "https://pixabay.com/photos/fingernails-valentine-nail-polish-635261/",
+  "uploaded": "2015-02-13",
+  "uploadedFrom": "/photo/2015/02/13/14/39/fingernails-635261_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/fingernails-valentine-nail-polish-635261/",
+      "https://pixabay.com/en/fingernails-valentine-nail-polish-635261/"
+    ],
+    "snapshot": null
+  },
+  "author": "JillWellington",
+  "tags": "fingernails, valentine, nail polish, valentines day, painting, hearts, background",
+  "size": {
+    "original": [
+      5760,
+      3840
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}
