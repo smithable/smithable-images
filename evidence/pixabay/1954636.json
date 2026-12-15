@@ -1,0 +1,24 @@
+{
+  "pixabayId": 1954636,
+  "page": "https://pixabay.com/photos/auto-repair-shop-workshop-brake-disc-1954636/",
+  "uploaded": "2017-01-05",
+  "uploadedFrom": "/photo/2017/01/05/10/38/auto-repair-1954636_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/auto-repair-shop-workshop-brake-disc-1954636/",
+      "https://pixabay.com/en/auto-repair-shop-workshop-brake-disc-1954636/"
+    ],
+    "snapshot": null
+  },
+  "author": "pixel2013",
+  "tags": "auto repair shop, workshop, brake disc, brake, change, brake change, automobile, car mechanic, specialist, lifting platform, repair, check, professional, vehicle, tool, work, lamp, work lamp, exchange",
+  "size": {
+    "original": [
+      3817,
+      2468
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}

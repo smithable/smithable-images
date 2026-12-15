@@ -1,0 +1,24 @@
+{
+  "pixabayId": 733637,
+  "page": "https://pixabay.com/photos/dog-show-dog-animal-beauty-733637/",
+  "uploaded": "2015-04-21",
+  "uploadedFrom": "/photo/2015/04/21/19/09/dog-show-733637_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/dog-show-dog-animal-beauty-733637/",
+      "https://pixabay.com/en/dog-show-dog-animal-beauty-733637/"
+    ],
+    "snapshot": null
+  },
+  "author": "pohjakroon",
+  "tags": "dog show, dog, animal, beauty",
+  "size": {
+    "original": [
+      2592,
+      3872
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}

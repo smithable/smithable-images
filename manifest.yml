@@ -11879,3 +11879,118 @@ images:
     prompt: "Boxing gloves hanging beside a punching bag."
     alt: "Boxing gloves hanging beside a punching bag"
     tags: [sample, equipment, class, boxing]
+
+  # CC0 photographs from the December 14–15 selections.
+  - id: bowling-alley
+    kind: hero
+    style: photographs
+    subject: bowling-alley
+    wordpress: "48965646cd"
+    alt: "A wide row of empty bowling lanes under a low ceiling, with pins visible at the far end"
+    tags: [hero, bowling, bowling alley, lanes, pins, indoor sports, recreation]
+  - id: bowling-alley-2
+    kind: hero
+    style: photographs
+    subject: bowling-alley-2
+    pixabay: 2585600
+    alt: "A return rack with brightly coloured bowling balls beside empty lanes"
+    tags: [hero, bowling, bowling alley, bowling balls, ball return, lanes, indoor sports]
+  - id: bowling-balls
+    kind: sample
+    style: photographs
+    subject: bowling-balls
+    wordpress: "62565c605e"
+    alt: "Green and orange bowling balls on a return rack beside a softly blurred lane"
+    tags: [sample, bowling, bowling balls, ball return, sporting equipment, recreation]
+  - id: indoor-climbing-wall
+    kind: hero
+    style: photographs
+    subject: indoor-climbing-wall
+    wordpress: "159677adef"
+    alt: "Indoor climbing walls with geometric panels, colourful holds and ropes"
+    tags: [hero, climbing, indoor climbing, climbing gym, climbing wall, belay, sport]
+  - id: billiards-balls
+    kind: sample
+    style: photographs
+    subject: billiards-balls
+    pixabay: 1829883
+    alt: "Numbered pool balls scattered across blue felt, with the green six ball in focus"
+    tags: [sample, billiards, pool, pool balls, pool table, cue sports, recreation]
+  - id: sauna-interior
+    kind: hero
+    style: photographs
+    subject: sauna-interior
+    pixabay: 3001209
+    alt: "A wood-panelled sauna with two tiers of benches, rolled towels and a glass door"
+    tags: [hero, sauna, wellness, spa, timber, interior, steam room]
+  - id: sauna-bucket
+    kind: sample
+    style: photographs
+    subject: sauna-bucket
+    pixabay: 2886483
+    alt: "A wooden sauna bucket, ladle and yellow towel against timber walls"
+    tags: [sample, sauna, wellness, spa, bucket, ladle, towel]
+  - id: car-repair-brakes
+    kind: sample
+    style: photographs
+    subject: car-repair-brakes
+    pixabay: 1954636
+    alt: "A mechanic’s hands using tools beside an exposed brake disc"
+    tags: [sample, car repair, auto repair, mechanic, workshop, brakes, maintenance]
+  - id: car-repair-wheel-alignment
+    kind: sample
+    style: photographs
+    subject: car-repair-wheel-alignment
+    pixabay: 3758513
+    alt: "A car wheel mounted to alignment equipment in a workshop"
+    tags: [sample, car repair, auto repair, wheel alignment, workshop, tyre, maintenance]
+  - id: nail-salon-manicure
+    kind: sample
+    style: photographs
+    subject: nail-salon-manicure
+    pixabay: 635261
+    alt: "A brush applies nail polish to a hand with a pink manicure"
+    tags: [sample, nail salon, manicure, nail polish, beauty, nails, appointment]
+  - id: tattoo-studio-inking
+    kind: sample
+    style: photographs
+    subject: tattoo-studio-inking
+    pixabay: 3268988
+    alt: "Gloved hands guide a tattoo machine over an arm with an outlined design"
+    tags: [sample, tattoo, tattoo studio, tattoo machine, inking, studio, appointment]
+  - id: laundromat-yellow-washers
+    kind: hero
+    style: photographs
+    subject: laundromat-yellow-washers
+    pixabay: 1746862
+    alt: "A long row of yellow front-loading washers inside a laundromat"
+    tags: [hero, laundry, laundromat, self-service, washing machines, washer, interior]
+  - id: laundry-washer-doors
+    kind: sample
+    style: photographs
+    subject: laundry-washer-doors
+    pixabay: 315374
+    alt: "Open round washer doors frame one another down a row of machines"
+    tags: [sample, laundry, laundromat, washer doors, washing machine, laundry equipment]
+  - id: gardening-rake
+    kind: sample
+    style: photographs
+    subject: gardening-rake
+    pixabay: 2915742
+    alt: "A metal rake rests across freshly turned garden soil"
+    tags: [sample, gardening, garden, rake, soil, garden maintenance, landscaping]
+  - id: rooftop-container-garden
+    kind: hero
+    style: photographs
+    subject: rooftop-container-garden
+    wordpress: "6567a2f8c9"
+    alt: "Large pots and small planter boxes line a paved rooftop"
+    tags: [hero, gardening, rooftop garden, container gardening, potted plants, landscaping, urban]
+  - id: pet-grooming-dog
+    kind: sample
+    style: photographs
+    subject: pet-grooming-dog
+    pixabay: 733637
+    photo-position: centre
+    alt: "A small white dog with a topknot and grooming wraps, with a hand partly visible beside it"
+    tags: [sample, pet grooming, dog grooming, dogs, pets, coat styling, grooming salon]

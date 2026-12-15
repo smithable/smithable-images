@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2886483,
+  "page": "https://pixabay.com/photos/sauna-relax-wooden-sauna-wellness-2886483/",
+  "uploaded": "2017-10-24",
+  "uploadedFrom": "/photo/2017/10/24/23/02/sauna-2886483_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/sauna-relax-wooden-sauna-wellness-2886483/",
+      "https://pixabay.com/en/sauna-relax-wooden-sauna-wellness-2886483/"
+    ],
+    "snapshot": null
+  },
+  "author": "ulleo",
+  "tags": "sauna, relax, wooden sauna, wellness, enjoy, wood, take a sauna, leisure time, wooden bench, therapy, bath, clean, spa, heat, sweat, infusion, towel, vacations, winter, bucket, wood bucket",
+  "size": {
+    "original": [
+      6000,
+      4000
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}

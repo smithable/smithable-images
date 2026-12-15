@@ -2331,6 +2331,42 @@
     ]
   },
   {
+    "id": "billiards-balls",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/billiards-balls.webp",
+    "alt": "Numbered pool balls scattered across blue felt, with the green six ball in focus",
+    "tags": [
+      "sample",
+      "billiards",
+      "pool",
+      "pool balls",
+      "pool table",
+      "cue sports",
+      "recreation"
+    ],
+    "style": "photographs",
+    "subject": "billiards-balls",
+    "sha256": "220a8fd024bc0fe7805122c68e1c58e3afa04823e20397aa26b3705e9ec30cd8",
+    "width": 900,
+    "height": 600,
+    "bytes": 12540,
+    "orientation": "landscape",
+    "tone": "dark",
+    "temperature": "cool",
+    "color": "#080818",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/billiards-game-to-play-table-1829883/",
+      "author": "Sciffler",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-11-16",
+      "evidence": "evidence/pixabay/1829883.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
     "id": "boat-2-sq",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/boat-2-sq.webp",
@@ -3441,6 +3477,111 @@
     "source": "gpt-image-2",
     "photo": true,
     "generated": true
+  },
+  {
+    "id": "bowling-alley",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/bowling-alley.webp",
+    "alt": "A wide row of empty bowling lanes under a low ceiling, with pins visible at the far end",
+    "tags": [
+      "hero",
+      "bowling",
+      "bowling alley",
+      "lanes",
+      "pins",
+      "indoor sports",
+      "recreation"
+    ],
+    "style": "photographs",
+    "subject": "bowling-alley",
+    "sha256": "ac9a3343204d4bf4e5e9c5f04aa7233eb1b5c1f288b31610dc8a23c77f34ce66",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 130310,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#989898",
+    "source": "wordpress-photo-directory",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://wordpress.org/photos/photo/48965646cd/",
+      "author": "Nilo Velez",
+      "licence": "CC0 1.0 (WordPress Photo Directory)",
+      "evidence": "evidence/wordpress/48965646cd.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
+    "id": "bowling-alley-2",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/bowling-alley-2.webp",
+    "alt": "A return rack with brightly coloured bowling balls beside empty lanes",
+    "tags": [
+      "hero",
+      "bowling",
+      "bowling alley",
+      "bowling balls",
+      "ball return",
+      "lanes",
+      "indoor sports"
+    ],
+    "style": "photographs",
+    "subject": "bowling-alley-2",
+    "sha256": "ee86c345cf98a4bf55ae7790189b588252e5c63492a688059cb75503bdbe6f78",
+    "width": 1280,
+    "height": 720,
+    "bytes": 45458,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#282818",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/bowling-ball-sport-game-2585600/",
+      "author": "StockSnap",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2017-08-05",
+      "evidence": "evidence/pixabay/2585600.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
+    "id": "bowling-balls",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/bowling-balls.webp",
+    "alt": "Green and orange bowling balls on a return rack beside a softly blurred lane",
+    "tags": [
+      "sample",
+      "bowling",
+      "bowling balls",
+      "ball return",
+      "sporting equipment",
+      "recreation"
+    ],
+    "style": "photographs",
+    "subject": "bowling-balls",
+    "sha256": "3e8f1a4e830632c6ee71d16b996fe04d3a9ea717d8659caef789ad948c3ecdcc",
+    "width": 900,
+    "height": 600,
+    "bytes": 22864,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#080808",
+    "source": "wordpress-photo-directory",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://wordpress.org/photos/photo/62565c605e/",
+      "author": "Nilo Velez",
+      "licence": "CC0 1.0 (WordPress Photo Directory)",
+      "evidence": "evidence/wordpress/62565c605e.json",
+      "fetched": "2026-12-15"
+    }
   },
   {
     "id": "bread-2-sq",
@@ -5107,6 +5248,78 @@
         "sha256": "d4e2e995cd4956fb5b960f3578cb8e5165fc6c8f6b4ca755bb40a15617bfc295"
       }
     ]
+  },
+  {
+    "id": "car-repair-brakes",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/car-repair-brakes.webp",
+    "alt": "A mechanic’s hands using tools beside an exposed brake disc",
+    "tags": [
+      "sample",
+      "car repair",
+      "auto repair",
+      "mechanic",
+      "workshop",
+      "brakes",
+      "maintenance"
+    ],
+    "style": "photographs",
+    "subject": "car-repair-brakes",
+    "sha256": "2e66ef472c21f1507905c9a496c043bd5bf6b10cd2f747712bb239b0562419f3",
+    "width": 900,
+    "height": 600,
+    "bytes": 53742,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#080808",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/auto-repair-shop-workshop-brake-disc-1954636/",
+      "author": "pixel2013",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2017-01-05",
+      "evidence": "evidence/pixabay/1954636.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
+    "id": "car-repair-wheel-alignment",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/car-repair-wheel-alignment.webp",
+    "alt": "A car wheel mounted to alignment equipment in a workshop",
+    "tags": [
+      "sample",
+      "car repair",
+      "auto repair",
+      "wheel alignment",
+      "workshop",
+      "tyre",
+      "maintenance"
+    ],
+    "style": "photographs",
+    "subject": "car-repair-wheel-alignment",
+    "sha256": "4ac6a32e287058c88dc172876026e53f84057ac268cf91cc9e15133209959a32",
+    "width": 900,
+    "height": 600,
+    "bytes": 55374,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#685858",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/workshop-aks-measured-track-set-3758513/",
+      "author": "delphinmedia",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2018-10-19",
+      "evidence": "evidence/pixabay/3758513.json",
+      "fetched": "2026-12-15"
+    }
   },
   {
     "id": "car-sq",
@@ -17492,6 +17705,42 @@
     "generated": true
   },
   {
+    "id": "gardening-rake",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/gardening-rake.webp",
+    "alt": "A metal rake rests across freshly turned garden soil",
+    "tags": [
+      "sample",
+      "gardening",
+      "garden",
+      "rake",
+      "soil",
+      "garden maintenance",
+      "landscaping"
+    ],
+    "style": "photographs",
+    "subject": "gardening-rake",
+    "sha256": "ed2bec51da878195cc3d8fc47a9be49a9e713a02e08477030d00b4b54116e715",
+    "width": 900,
+    "height": 600,
+    "bytes": 207696,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#684838",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/rake-gardening-garden-agriculture-2915742/",
+      "author": "terimakasih0",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2017-11-03",
+      "evidence": "evidence/pixabay/2915742.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
     "id": "guinea-pig-sq",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/guinea-pig-sq.webp",
@@ -21240,6 +21489,41 @@
     ]
   },
   {
+    "id": "indoor-climbing-wall",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/indoor-climbing-wall.webp",
+    "alt": "Indoor climbing walls with geometric panels, colourful holds and ropes",
+    "tags": [
+      "hero",
+      "climbing",
+      "indoor climbing",
+      "climbing gym",
+      "climbing wall",
+      "belay",
+      "sport"
+    ],
+    "style": "photographs",
+    "subject": "indoor-climbing-wall",
+    "sha256": "bd2849020d1cbfadd67155edf43bc6ea53e13b1afdcd2d0e5b6fa15c65d12050",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 165594,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#080808",
+    "source": "wordpress-photo-directory",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://wordpress.org/photos/photo/159677adef/",
+      "author": "Nilo Velez",
+      "licence": "CC0 1.0 (WordPress Photo Directory)",
+      "evidence": "evidence/wordpress/159677adef.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
     "id": "instrument-drums-b",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/instrument-drums-b.webp",
@@ -22947,6 +23231,77 @@
     "source": "gpt-image-2",
     "photo": true,
     "generated": true
+  },
+  {
+    "id": "laundromat-yellow-washers",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/laundromat-yellow-washers.webp",
+    "alt": "A long row of yellow front-loading washers inside a laundromat",
+    "tags": [
+      "hero",
+      "laundry",
+      "laundromat",
+      "self-service",
+      "washing machines",
+      "washer",
+      "interior"
+    ],
+    "style": "photographs",
+    "subject": "laundromat-yellow-washers",
+    "sha256": "b8027687a48b408ca5534fa5dd092f154df89cfb676919eaa256f78f2b1b7307",
+    "width": 1280,
+    "height": 850,
+    "bytes": 87542,
+    "orientation": "landscape",
+    "tone": "light",
+    "temperature": "warm",
+    "color": "#f8b808",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/shop-laundry-washing-machine-big-1746862/",
+      "author": "Lina_cao",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2016-10-17",
+      "evidence": "evidence/pixabay/1746862.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
+    "id": "laundry-washer-doors",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/laundry-washer-doors.webp",
+    "alt": "Open round washer doors frame one another down a row of machines",
+    "tags": [
+      "sample",
+      "laundry",
+      "laundromat",
+      "washer doors",
+      "washing machine",
+      "laundry equipment"
+    ],
+    "style": "photographs",
+    "subject": "laundry-washer-doors",
+    "sha256": "efe59a655b88639d75911820ac0584764ca1fef9cfd30cd26f9270749c3eeef6",
+    "width": 900,
+    "height": 600,
+    "bytes": 46736,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#a8a8a8",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/laundromat-circles-laundry-machine-315374/",
+      "author": "PublicDomainPictures",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2014-04-05",
+      "evidence": "evidence/pixabay/315374.json",
+      "fetched": "2026-12-15"
+    }
   },
   {
     "id": "library-hall-p",
@@ -28785,6 +29140,42 @@
     }
   },
   {
+    "id": "nail-salon-manicure",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/nail-salon-manicure.webp",
+    "alt": "A brush applies nail polish to a hand with a pink manicure",
+    "tags": [
+      "sample",
+      "nail salon",
+      "manicure",
+      "nail polish",
+      "beauty",
+      "nails",
+      "appointment"
+    ],
+    "style": "photographs",
+    "subject": "nail-salon-manicure",
+    "sha256": "66dc981b55574bc8e088a078263f8667f0b0c6e1c89b4a8f247e307d3d619c64",
+    "width": 900,
+    "height": 600,
+    "bytes": 62198,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#e8a898",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/fingernails-valentine-nail-polish-635261/",
+      "author": "JillWellington",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2015-02-13",
+      "evidence": "evidence/pixabay/635261.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
     "id": "nails-2-sq",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/nails-2-sq.webp",
@@ -30325,6 +30716,42 @@
         "sha256": "e89e88b0fe6e709127eff2a9577876e6c46bbe06793738c44ac998dc04c98390"
       }
     ]
+  },
+  {
+    "id": "pet-grooming-dog",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/pet-grooming-dog.webp",
+    "alt": "A small white dog with a topknot and grooming wraps, with a hand partly visible beside it",
+    "tags": [
+      "sample",
+      "pet grooming",
+      "dog grooming",
+      "dogs",
+      "pets",
+      "coat styling",
+      "grooming salon"
+    ],
+    "style": "photographs",
+    "subject": "pet-grooming-dog",
+    "sha256": "0642e0c737438aa42bfca1c05c5ad6c16656ba3b8e73b3c2bfd7885d81535761",
+    "width": 857,
+    "height": 600,
+    "bytes": 61808,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "neutral",
+    "color": "#686868",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/dog-show-dog-animal-beauty-733637/",
+      "author": "pohjakroon",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2015-04-21",
+      "evidence": "evidence/pixabay/733637.json",
+      "fetched": "2026-12-15"
+    }
   },
   {
     "id": "phone-black-b",
@@ -32721,6 +33148,41 @@
     }
   },
   {
+    "id": "rooftop-container-garden",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/rooftop-container-garden.webp",
+    "alt": "Large pots and small planter boxes line a paved rooftop",
+    "tags": [
+      "hero",
+      "gardening",
+      "rooftop garden",
+      "container gardening",
+      "potted plants",
+      "landscaping",
+      "urban"
+    ],
+    "style": "photographs",
+    "subject": "rooftop-container-garden",
+    "sha256": "6886bbbdd4a67185871af450d82cf1febb33ad31526c53dcedbe17517a528eb8",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 165264,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#a8a898",
+    "source": "wordpress-photo-directory",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://wordpress.org/photos/photo/6567a2f8c9/",
+      "author": "Faisal Ahammad",
+      "licence": "CC0 1.0 (WordPress Photo Directory)",
+      "evidence": "evidence/wordpress/6567a2f8c9.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
     "id": "room-bathroom-b",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/room-bathroom-b.webp",
@@ -33445,6 +33907,78 @@
     "source": "gpt-image-2",
     "photo": true,
     "generated": true
+  },
+  {
+    "id": "sauna-bucket",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/sauna-bucket.webp",
+    "alt": "A wooden sauna bucket, ladle and yellow towel against timber walls",
+    "tags": [
+      "sample",
+      "sauna",
+      "wellness",
+      "spa",
+      "bucket",
+      "ladle",
+      "towel"
+    ],
+    "style": "photographs",
+    "subject": "sauna-bucket",
+    "sha256": "5aa5d26bcbb6a5f5449460589d6f6f90e8c5b5dc3f2c0551507eeb8d2fe9a7d8",
+    "width": 900,
+    "height": 600,
+    "bytes": 70336,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#c86818",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/sauna-relax-wooden-sauna-wellness-2886483/",
+      "author": "ulleo",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2017-10-24",
+      "evidence": "evidence/pixabay/2886483.json",
+      "fetched": "2026-12-15"
+    }
+  },
+  {
+    "id": "sauna-interior",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/sauna-interior.webp",
+    "alt": "A wood-panelled sauna with two tiers of benches, rolled towels and a glass door",
+    "tags": [
+      "hero",
+      "sauna",
+      "wellness",
+      "spa",
+      "timber",
+      "interior",
+      "steam room"
+    ],
+    "style": "photographs",
+    "subject": "sauna-interior",
+    "sha256": "93febc6598c747d88dc005c83b230f4acb1eb1bc8ad63e4fb02b25f9cb448c63",
+    "width": 1280,
+    "height": 854,
+    "bytes": 79628,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#c89868",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/pool-sauna-bath-vacation-3001209/",
+      "author": "nkaminetskyy",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2017-12-06",
+      "evidence": "evidence/pixabay/3001209.json",
+      "fetched": "2026-12-15"
+    }
   },
   {
     "id": "scarf-sq",
@@ -38637,6 +39171,42 @@
     "source": "gpt-image-2",
     "photo": true,
     "generated": true
+  },
+  {
+    "id": "tattoo-studio-inking",
+    "kind": "sample",
+    "url": "https://docs.smithable.ai/images/sample/tattoo-studio-inking.webp",
+    "alt": "Gloved hands guide a tattoo machine over an arm with an outlined design",
+    "tags": [
+      "sample",
+      "tattoo",
+      "tattoo studio",
+      "tattoo machine",
+      "inking",
+      "studio",
+      "appointment"
+    ],
+    "style": "photographs",
+    "subject": "tattoo-studio-inking",
+    "sha256": "01db8cd68a4ebbd0e87bd95c21fb24c29ee257ef398322e52542c4c95ec0907e",
+    "width": 900,
+    "height": 600,
+    "bytes": 36742,
+    "orientation": "landscape",
+    "tone": "mid",
+    "temperature": "warm",
+    "color": "#b88858",
+    "source": "pixabay",
+    "photo": true,
+    "generated": false,
+    "credit": {
+      "page": "https://pixabay.com/photos/tattoo-tattoo-artist-arm-3268988/",
+      "author": "ilovetattoos",
+      "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+      "uploaded": "2018-03-28",
+      "evidence": "evidence/pixabay/3268988.json",
+      "fetched": "2026-12-15"
+    }
   },
   {
     "id": "tea-sq",

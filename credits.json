@@ -91,6 +91,14 @@
     "evidence": "evidence/pixabay/687251.json",
     "fetched": "2026-11-21"
   },
+  "billiards-balls": {
+    "page": "https://pixabay.com/photos/billiards-game-to-play-table-1829883/",
+    "author": "Sciffler",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-11-16",
+    "evidence": "evidence/pixabay/1829883.json",
+    "fetched": "2026-12-15"
+  },
   "boat-rowing-p": {
     "page": "https://pixabay.com/photos/boats-lake-haze-water-duckling-564922/",
     "author": "cafepampas",
@@ -151,6 +159,28 @@
     "evidence": "evidence/wordpress/56633defe8.json",
     "fetched": "2026-11-18"
   },
+  "bowling-alley": {
+    "page": "https://wordpress.org/photos/photo/48965646cd/",
+    "author": "Nilo Velez",
+    "licence": "CC0 1.0 (WordPress Photo Directory)",
+    "evidence": "evidence/wordpress/48965646cd.json",
+    "fetched": "2026-12-15"
+  },
+  "bowling-alley-2": {
+    "page": "https://pixabay.com/photos/bowling-ball-sport-game-2585600/",
+    "author": "StockSnap",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-08-05",
+    "evidence": "evidence/pixabay/2585600.json",
+    "fetched": "2026-12-15"
+  },
+  "bowling-balls": {
+    "page": "https://wordpress.org/photos/photo/62565c605e/",
+    "author": "Nilo Velez",
+    "licence": "CC0 1.0 (WordPress Photo Directory)",
+    "evidence": "evidence/wordpress/62565c605e.json",
+    "fetched": "2026-12-15"
+  },
   "cabbage-field-p": {
     "page": "https://pixabay.com/photos/cabbage-herb-white-cabbage-3722517/",
     "author": "ulleo",
@@ -205,6 +235,22 @@
     "uploaded": "2015-04-22",
     "evidence": "evidence/pixabay/734573.json",
     "fetched": "2026-12-05"
+  },
+  "car-repair-brakes": {
+    "page": "https://pixabay.com/photos/auto-repair-shop-workshop-brake-disc-1954636/",
+    "author": "pixel2013",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-01-05",
+    "evidence": "evidence/pixabay/1954636.json",
+    "fetched": "2026-12-15"
+  },
+  "car-repair-wheel-alignment": {
+    "page": "https://pixabay.com/photos/workshop-aks-measured-track-set-3758513/",
+    "author": "delphinmedia",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2018-10-19",
+    "evidence": "evidence/pixabay/3758513.json",
+    "fetched": "2026-12-15"
   },
   "car-vintage-p": {
     "page": "https://pixabay.com/photos/antique-car-automobile-classic-775668/",
@@ -934,6 +980,14 @@
     "evidence": "evidence/pixabay/779386.json",
     "fetched": "2026-11-21"
   },
+  "gardening-rake": {
+    "page": "https://pixabay.com/photos/rake-gardening-garden-agriculture-2915742/",
+    "author": "terimakasih0",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-11-03",
+    "evidence": "evidence/pixabay/2915742.json",
+    "fetched": "2026-12-15"
+  },
   "hairdresser-cutting-p": {
     "page": "https://pixabay.com/photos/hairdressing-cutting-hair-haircut-1516352/",
     "author": "Jo_Johnston",
@@ -1018,6 +1072,13 @@
     "evidence": "evidence/pixabay/716579.json",
     "fetched": "2026-11-08"
   },
+  "indoor-climbing-wall": {
+    "page": "https://wordpress.org/photos/photo/159677adef/",
+    "author": "Nilo Velez",
+    "licence": "CC0 1.0 (WordPress Photo Directory)",
+    "evidence": "evidence/wordpress/159677adef.json",
+    "fetched": "2026-12-15"
+  },
   "island-town-p": {
     "page": "https://pixabay.com/photos/giglio-island-mediterranean-3389078/",
     "author": "Couleur",
@@ -1097,6 +1158,22 @@
     "uploaded": "2015-01-08",
     "evidence": "evidence/pixabay/593327.json",
     "fetched": "2026-11-21"
+  },
+  "laundromat-yellow-washers": {
+    "page": "https://pixabay.com/photos/shop-laundry-washing-machine-big-1746862/",
+    "author": "Lina_cao",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-10-17",
+    "evidence": "evidence/pixabay/1746862.json",
+    "fetched": "2026-12-15"
+  },
+  "laundry-washer-doors": {
+    "page": "https://pixabay.com/photos/laundromat-circles-laundry-machine-315374/",
+    "author": "PublicDomainPictures",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2014-04-05",
+    "evidence": "evidence/pixabay/315374.json",
+    "fetched": "2026-12-15"
   },
   "library-hall-p": {
     "page": "https://pixabay.com/photos/dublin-trinity-college-library-2344423/",
@@ -1348,6 +1425,14 @@
     "evidence": "evidence/wordpress/1926976fc8.json",
     "fetched": "2026-11-21"
   },
+  "nail-salon-manicure": {
+    "page": "https://pixabay.com/photos/fingernails-valentine-nail-polish-635261/",
+    "author": "JillWellington",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2015-02-13",
+    "evidence": "evidence/pixabay/635261.json",
+    "fetched": "2026-12-15"
+  },
   "notebook-pen-2-p": {
     "page": "https://pixabay.com/photos/notepad-coffee-pen-fountain-pen-1276779/",
     "author": "freephotocc",
@@ -1385,6 +1470,14 @@
     "licence": "CC0 1.0 (WordPress Photo Directory)",
     "evidence": "evidence/wordpress/56963d94ed.json",
     "fetched": "2026-11-18"
+  },
+  "pet-grooming-dog": {
+    "page": "https://pixabay.com/photos/dog-show-dog-animal-beauty-733637/",
+    "author": "pohjakroon",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2015-04-21",
+    "evidence": "evidence/pixabay/733637.json",
+    "fetched": "2026-12-15"
   },
   "poppy-field-p": {
     "page": "https://pixabay.com/photos/sunset-poppies-field-red-poppies-815270/",
@@ -1440,6 +1533,13 @@
     "evidence": "evidence/wordpress/95867dd383.json",
     "fetched": "2026-11-21"
   },
+  "rooftop-container-garden": {
+    "page": "https://wordpress.org/photos/photo/6567a2f8c9/",
+    "author": "Faisal Ahammad",
+    "licence": "CC0 1.0 (WordPress Photo Directory)",
+    "evidence": "evidence/wordpress/6567a2f8c9.json",
+    "fetched": "2026-12-15"
+  },
   "room-kitchen-p": {
     "page": "https://pixabay.com/photos/kitchen-dining-interior-home-room-2400367/",
     "author": "jessebridgewater",
@@ -1454,6 +1554,22 @@
     "licence": "CC0 1.0 (WordPress Photo Directory)",
     "evidence": "evidence/wordpress/7556441307.json",
     "fetched": "2026-11-18"
+  },
+  "sauna-bucket": {
+    "page": "https://pixabay.com/photos/sauna-relax-wooden-sauna-wellness-2886483/",
+    "author": "ulleo",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-10-24",
+    "evidence": "evidence/pixabay/2886483.json",
+    "fetched": "2026-12-15"
+  },
+  "sauna-interior": {
+    "page": "https://pixabay.com/photos/pool-sauna-bath-vacation-3001209/",
+    "author": "nkaminetskyy",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-12-06",
+    "evidence": "evidence/pixabay/3001209.json",
+    "fetched": "2026-12-15"
   },
   "sea-clouds-p": {
     "page": "https://pixabay.com/photos/landscape-islands-travel-2609171/",
@@ -1651,6 +1767,14 @@
     "uploaded": "2018-08-13",
     "evidence": "evidence/pixabay/3604064.json",
     "fetched": "2026-11-21"
+  },
+  "tattoo-studio-inking": {
+    "page": "https://pixabay.com/photos/tattoo-tattoo-artist-arm-3268988/",
+    "author": "ilovetattoos",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2018-03-28",
+    "evidence": "evidence/pixabay/3268988.json",
+    "fetched": "2026-12-15"
   },
   "tennis-court-p": {
     "page": "https://wordpress.org/photos/photo/494657ee66/",

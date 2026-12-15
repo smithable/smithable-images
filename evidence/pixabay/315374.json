@@ -1,0 +1,27 @@
+{
+  "pixabayId": 315374,
+  "page": "https://pixabay.com/photos/laundromat-circles-laundry-machine-315374/",
+  "uploaded": "2014-04-05",
+  "uploadedFrom": "/photo/2014/04/05/11/21/laundromat-315374_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/laundromat-circles-laundry-machine-315374/",
+      "https://pixabay.com/en/laundromat-circles-laundry-machine-315374/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20151101030540/https://pixabay.com/en/laundromat-circles-laundry-machine-315374/",
+      "timestamp": "20151101030540"
+    }
+  },
+  "author": "PublicDomainPictures",
+  "tags": "laundromat, circles, laundry machine, laundry, clean, wash, equipment, appliance, gray circle, gray clean",
+  "size": {
+    "original": [
+      1920,
+      1615
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}

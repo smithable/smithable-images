@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2585600,
+  "page": "https://pixabay.com/photos/bowling-ball-sport-game-2585600/",
+  "uploaded": "2017-08-05",
+  "uploadedFrom": "/photo/2017/08/05/21/05/bowling-2585600_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/bowling-ball-sport-game-2585600/",
+      "https://pixabay.com/en/bowling-ball-sport-game-2585600/"
+    ],
+    "snapshot": null
+  },
+  "author": "StockSnap",
+  "tags": "bowling, ball, sport, game",
+  "size": {
+    "original": [
+      4910,
+      2761
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}

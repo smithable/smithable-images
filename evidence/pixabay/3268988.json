@@ -1,0 +1,24 @@
+{
+  "pixabayId": 3268988,
+  "page": "https://pixabay.com/photos/tattoo-tattoo-artist-arm-3268988/",
+  "uploaded": "2018-03-28",
+  "uploadedFrom": "/photo/2018/03/28/11/51/tattoo-3268988_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/tattoo-tattoo-artist-arm-3268988/",
+      "https://pixabay.com/en/tattoo-tattoo-artist-arm-3268988/"
+    ],
+    "snapshot": null
+  },
+  "author": "ilovetattoos",
+  "tags": "tattoo, tattoo artist, arm",
+  "size": {
+    "original": [
+      4272,
+      2848
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}

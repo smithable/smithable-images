@@ -1,0 +1,27 @@
+{
+  "pixabayId": 2915742,
+  "page": "https://pixabay.com/photos/rake-gardening-garden-agriculture-2915742/",
+  "uploaded": "2017-11-03",
+  "uploadedFrom": "/photo/2017/11/03/21/22/rake-2915742_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/rake-gardening-garden-agriculture-2915742/",
+      "https://pixabay.com/en/rake-gardening-garden-agriculture-2915742/"
+    ],
+    "snapshot": {
+      "url": "http://web.archive.org/web/20180730035538/https://pixabay.com/en/rake-gardening-garden-agriculture-2915742/",
+      "timestamp": "20180730035538"
+    }
+  },
+  "author": "terimakasih0",
+  "tags": "rake, gardening, garden, agriculture, work, tool, gardener, equipment, outdoor, raking, rural, soil, cultivation, earth, surface, ground, texture, land, planting, nobody, brown, cultivated, dirt, farmland, weeding, brown earth, brown work, brown texture, brown garden, brown gardening, brown tools",
+  "size": {
+    "original": [
+      5184,
+      3456
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-15"
+}
