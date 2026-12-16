@@ -1,0 +1,165 @@
+import assert from "node:assert/strict";
+import { execFile, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { appendFileSync, chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import sharp from "sharp";
+import { card, enlarge4x, INPUT, PAD } from "./onnx.mjs";
+import { work } from "./picture-box.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const sha = (data) => createHash("sha256").update(data).digest("hex");
+
+function folder(t) {
+  const dir = mkdtempSync(join(tmpdir(), "picture-box-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+// A model that makes each pixel 4x4 pixels, and counts its runs.
+function repeat() {
+  const run = async (input) => {
+    run.times++;
+    const side = INPUT * 4, out = new Float32Array(3 * side * side);
+    for (let c = 0; c < 3; c++) for (let y = 0; y < side; y++) for (let x = 0; x < side; x++)
+      out[c * side * side + y * side + x] = input[c * INPUT * INPUT + (y >> 2) * INPUT + (x >> 2)];
+    return out;
+  };
+  run.times = 0;
+  return run;
+}
+
+test("the tiles join without a seam or a shift, also at the picture's far edges", async (t) => {
+  const dir = folder(t), width = 401, height = 197;
+  const raw = Buffer.alloc(width * height * 3);
+  for (let i = 0; i < raw.length; i++) raw[i] = (i * 7919) % 256;
+  const src = join(dir, "a.png"), dst = join(dir, "b.png");
+  await sharp(raw, { raw: { width, height, channels: 3 } }).png().toFile(src);
+  const run = repeat();
+  await enlarge4x(run, src, dst);
+  assert.equal(run.times, 6);
+  const { data, info } = await sharp(dst).raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height], [width * 4, height * 4]);
+  const want = await sharp(raw, { raw: { width, height, channels: 3 } }).resize(width * 4, height * 4, { kernel: "nearest" }).raw().toBuffer();
+  assert.ok(data.equals(want));
+  assert.ok(PAD > 0);
+});
+
+test("a stop is heard between tiles, and a broken value is no picture", async (t) => {
+  const dir = folder(t), src = join(dir, "a.png"), dst = join(dir, "b.png");
+  await sharp({ create: { width: 400, height: 10, channels: 3, background: "red" } }).png().toFile(src);
+  const stop = new AbortController(), run = repeat();
+  await assert.rejects(enlarge4x(async (i) => { stop.abort(); return run(i); }, src, dst, { signal: stop.signal }));
+  assert.equal(run.times, 1);
+  await assert.rejects(enlarge4x(async () => new Float32Array(3 * (INPUT * 4) ** 2).fill(NaN), src, dst), /no number/);
+  assert.equal(existsSync(dst), false);
+});
+
+test("a missing card or an old driver is said, never passed over", (t) => {
+  const smi = join(folder(t), "smi");
+  const says = (line, code = 0) => { writeFileSync(smi, `#!/bin/sh\necho "${line}"\nexit ${code}\n`); chmodSync(smi, 0o700); };
+  assert.throws(() => card(join(folder(t), "none")), /No NVIDIA card is visible/);
+  says("NVIDIA-SMI has failed", 9);
+  assert.throws(() => card(smi), /No NVIDIA card is visible/);
+  says("NVIDIA GeForce RTX 5050, 572.16, 8151 MiB");
+  assert.throws(() => card(smi), /580 or newer/);
+  says("NVIDIA GeForce RTX 5050, 581.42, 8151 MiB");
+  assert.match(card(smi), /RTX 5050/);
+});
+
+test("without a card the program ends with 3 and writes nothing", (t) => {
+  const dir = folder(t);
+  const { status, stderr } = spawnSync(process.execPath, [join(HERE, "picture-box.mjs"), "enlarge", "--library", "public", "--in", dir, "--out", join(dir, "out"), "--progress", join(dir, "progress")], { encoding: "utf8", env: { PATH: dir } });
+  assert.equal(status, 3);
+  assert.match(stderr, /No NVIDIA card is visible/);
+  assert.equal(existsSync(join(dir, "out")), false);
+});
+
+async function libraries(t) {
+  const root = folder(t);
+  const picture = (color) => sharp({ create: { width: 60, height: 40, channels: 3, background: color } }).webp({ lossless: true }).toBuffer();
+  const open = join(root, "open"), shut = join(root, "shut");
+  mkdirSync(join(open, "images", "hero"), { recursive: true });
+  const index = [];
+  for (const [id, color] of [["one", "red"], ["two", "blue"]]) {
+    const bytes = await picture(color);
+    writeFileSync(join(open, "images", "hero", `${id}.webp`), bytes);
+    index.push({ id, kind: "hero", width: 60, height: 40, sha256: sha(bytes) });
+  }
+  writeFileSync(join(open, "index.json"), JSON.stringify(index));
+  writeFileSync(join(open, "manifest.yml"), "images:\n  - { id: two, cutout: true }\n");
+  mkdirSync(join(shut, "pexels", "77"), { recursive: true });
+  writeFileSync(join(shut, "pexels", "77", "original"), await picture("green"));
+  writeFileSync(join(shut, "library.json"), JSON.stringify({ entries: [
+    { id: "a", provider: "pexels", sourceId: "77", media: "photo", kind: "hero", cutout: true },
+    { id: "b", provider: "pexels", sourceId: "78", media: "photo", kind: "hero" },
+  ] }));
+  const box = async (job, library, { fail, stopAfter, ...more } = {}) => {
+    const made = [], said = [], counts = { done: 0, refused: 0, outlier: 0, failed: 0 }, stop = new AbortController();
+    const make = async () => async (e, out) => {
+      made.push(`${e.kind}/${e.id}`);
+      if (fail?.includes(e.id)) throw new Error("no luck");
+      if (made.length === stopAfter) stop.abort();
+      return { id: e.id, kind: e.kind, sha256: e.sha256, status: "done", master: 2400, widths: [800, 1600, 2400], at: new Date().toISOString() };
+    };
+    const values = { library, device: "cpu", in: library === "public" ? open : shut, out: join(root, `out-${library}`), progress: join(root, `progress-${library}`), ...more };
+    for (const dir of [values.out, values.progress]) mkdirSync(dir, { recursive: true });
+    await work(job, values, stop.signal, counts, (line) => said.push(line), make);
+    return { made, said, counts, journal: join(values.progress, job, "results.jsonl") };
+  };
+  return { root, open, box };
+}
+
+test("a stopped run is continued: done pictures are skipped, failed and half-written ones come again", async (t) => {
+  const { box } = await libraries(t);
+  assert.deepEqual((await box("enlarge", "public", { stopAfter: 1 })).made, ["hero/one"]);
+  const second = await box("enlarge", "public", { fail: ["two"] });
+  assert.deepEqual([second.made, second.counts.failed], [["hero/two"], 1]);
+  appendFileSync(second.journal, '{"id":"two","kind":"he');
+  assert.deepEqual((await box("enlarge", "public")).made, ["hero/two"]);
+  assert.deepEqual((await box("enlarge", "public")).made, []);
+  assert.equal(readFileSync(second.journal, "utf8").trim().split("\n").length, 3);
+});
+
+test("each job takes its own library's marked pictures, and the private one's unread file fails alone", async (t) => {
+  const { box } = await libraries(t);
+  assert.deepEqual((await box("cutout", "public")).made, ["hero/two"]);
+  assert.deepEqual((await box("cutout", "private")).made, ["pexels/77"]);
+  const shut = await box("enlarge", "private");
+  assert.deepEqual([shut.made, shut.counts.failed, shut.counts.done], [["pexels/77"], 1, 1]);
+});
+
+test("a folder that holds one library's work refuses the other's", async (t) => {
+  const { root, box } = await libraries(t);
+  await box("cutout", "public");
+  await assert.rejects(box("cutout", "private", { out: join(root, "out-public") }), /holds the public library's work/);
+});
+
+test("a picture that is not the one in the index is not worked on", async (t) => {
+  const { open, box } = await libraries(t);
+  writeFileSync(join(open, "images", "hero", "one.webp"), readFileSync(join(open, "images", "hero", "two.webp")));
+  const run = await box("enlarge", "public");
+  assert.deepEqual([run.made, run.counts.failed], [["hero/two"], 1]);
+});
+
+test("the start script keeps the private library out of Git checkouts and the folders apart", async (t) => {
+  const root = folder(t), script = join(HERE, "..", "docker", "pictures", "run.sh");
+  const bin = join(root, "bin");
+  mkdirSync(bin);
+  writeFileSync(join(bin, "docker"), '#!/bin/sh\nprintf "%s\\n" "$@"\n');
+  chmodSync(join(bin, "docker"), 0o700);
+  for (const dir of ["lib", "repo/.git", "repo/out"]) mkdirSync(join(root, dir), { recursive: true });
+  const run = (...args) => new Promise((done) => execFile(script, args, { env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } }, (error, stdout, stderr) => done({ code: error?.code ?? 0, stdout, stderr })));
+  const at = (name) => join(root, name);
+  const good = await run("enlarge", "private", at("lib"), at("out"), at("progress"), "--limit", "2");
+  assert.equal(good.code, 0);
+  const lines = good.stdout.split("\n");
+  assert.ok(lines.includes(`${at("lib")}:/library:ro`) && lines.includes("--gpus") && lines.includes("none"));
+  assert.ok(!(await run("check", "--device", "cpu")).stdout.includes("--gpus"));
+  assert.match((await run("enlarge", "private", at("lib"), at("repo/out"), at("progress"))).stderr, /inside a Git checkout/);
+  assert.match((await run("enlarge", "public", at("lib"), at("lib/out"), at("progress"))).stderr, /may not hold each other/);
+  assert.equal((await run("upload", "public")).code, 2);
+});

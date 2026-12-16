@@ -16,6 +16,7 @@ import { dirname, join, resolve } from "node:path";
 import sharp from "sharp";
 import { parse } from "yaml";
 import { encodedPicture } from "./image-provenance.mjs";
+import { openModel } from "./onnx.mjs";
 import { gateRunning } from "./upscale.mjs";
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
@@ -25,7 +26,6 @@ export const SHA256 = "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d
 const SIZE = 1024;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
-const THREADS = 3;
 // A side of the picture counts as touched when more than this share of its pixels is more than half opaque.
 const FRAME_SHARE = 0.02;
 // Less than this share of the picture opaque is no object.
@@ -143,31 +143,32 @@ export function cutoutInput(root, entry, sourceHash) {
   return { ...entry, file, sha256: sourceHash };
 }
 
-function libraryEntries(only) {
-  const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
-  const marked = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.filter((m) => m.cutout === true).map((m) => [m.id, m]));
+export function libraryEntries(only, root = ROOT) {
+  const index = JSON.parse(readFileSync(join(root, "index.json"), "utf8"));
+  const marked = new Map(parse(readFileSync(join(root, "manifest.yml"), "utf8")).images.filter((m) => m.cutout === true).map((m) => [m.id, m]));
   return index.filter((x) => marked.has(x.id) && (!only || only.includes(x.id)))
-    .map((x) => cutoutInput(ROOT, { ...x, cutout: true }, marked.get(x.id)["cutout-source-sha256"]))
+    .map((x) => cutoutInput(root, { ...x, cutout: true }, marked.get(x.id)["cutout-source-sha256"]))
     .filter((x) => existsSync(x.file));
 }
 
-// The real model. The runtime is loaded here only, so the rest of the file works without it.
-async function localModel(path) {
-  const ort = await import("onnxruntime-node").catch((err) => {
-    throw new Error(`The package onnxruntime-node is not installed (${err.code ?? err.message}).`);
-  });
-  const { InferenceSession, Tensor } = ort.default ?? ort;
-  const session = await InferenceSession.create(path, {
-    intraOpNumThreads: THREADS,
-    interOpNumThreads: 1,
-    // With the arena and the memory pattern on, three pictures took the process to 13 GB; without them, 7 GB.
-    enableCpuMemArena: false,
-    enableMemPattern: false,
-  });
-  return async (data) => {
-    const out = await session.run({ [session.inputNames[0]]: new Tensor("float32", data, [1, 3, SIZE, SIZE]) });
-    return out[session.outputNames[0]].data;
-  };
+// The real model.
+export async function localModel(path, options) {
+  const run = await openModel(path, options);
+  return (data) => run(data, [1, 3, SIZE, SIZE]);
+}
+
+// Cuts one entry out into `out` and gives its result line. A changed source that is refused leaves no cut of the old one.
+export async function cutEntry(e, infer, out = OUT) {
+  const t0 = Date.now();
+  const { bytes, why } = await cutOut(e.file, infer, e.generated);
+  const file = join(out, e.kind, `${e.id}.webp`);
+  if (!bytes) rmSync(file, { force: true });
+  else {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(`${file}.tmp`, bytes);
+    renameSync(`${file}.tmp`, file);
+  }
+  return { id: e.id, kind: e.kind, sha256: e.sha256, status: why ? "refused" : "done", why, seconds: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
 }
 
 async function main() {
@@ -193,19 +194,9 @@ async function main() {
   for (const e of todo) {
     if (busy()) return;
     try {
-      const t0 = Date.now();
-      const { bytes, why } = await cutOut(e.file, infer, e.generated);
-      const file = join(OUT, e.kind, `${e.id}.webp`);
-      // A changed source that is refused leaves no cut of the old one.
-      if (!bytes) rmSync(file, { force: true });
-      else {
-        mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(`${file}.tmp`, bytes);
-        renameSync(`${file}.tmp`, file);
-      }
-      const row = { id: e.id, kind: e.kind, sha256: e.sha256, status: why ? "refused" : "done", why, seconds: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
+      const row = await cutEntry(e, infer);
       appendFileSync(RESULTS, `${JSON.stringify(row)}\n`);
-      console.log(`${row.status} ${e.id}${why ? `: ${why}` : ""}`);
+      console.log(`${row.status} ${e.id}${row.why ? `: ${row.why}` : ""}`);
     } catch (err) {
       console.log(`error ${e.id}: ${err.message ?? err}`);
       process.exitCode = 1;

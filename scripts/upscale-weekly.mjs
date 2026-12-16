@@ -34,7 +34,8 @@ function privatePath(root, ...parts) {
   return path;
 }
 
-async function privateEntries(root, signal) {
+// The private photos with a use or, for cut-outs, those marked `cutout: true`.
+export async function privateEntries(root, signal, cutouts = false) {
   const index = JSON.parse(readFileSync(privatePath(root, "library.json"), "utf8"));
   if (!Array.isArray(index.entries) || (index.originals !== undefined && !Array.isArray(index.originals)))
     throw new Error("The private library needs an entries array and an optional originals array.");
@@ -55,8 +56,8 @@ async function privateEntries(root, signal) {
     const uses = row.uses ?? (use ? [use] : []);
     if (!Array.isArray(uses) || uses.some((use) => !USES.has(use)))
       throw new Error("A private photo has invalid use marks.");
-    if (!uses.length) continue;
-    const photo = { id: sourceId, kind: provider, uses, original: true };
+    if (cutouts ? row.cutout !== true : !uses.length) continue;
+    const photo = { id: sourceId, kind: provider, uses, original: true, ...(cutouts && { cutout: true }) };
     try {
       photo.file = privatePath(root, provider, sourceId, "original");
       const data = readFileSync(photo.file);
@@ -135,7 +136,7 @@ async function run(values, signal, counts) {
   }
 }
 
-function positive(value, name, fallback) {
+export function positive(value, name, fallback) {
   if (value === undefined) return fallback;
   if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) throw new Error(`${name} needs a positive whole number.`);
   return Number(value);
