@@ -1,11 +1,11 @@
 // The heavy picture work in a container (docker/pictures): enlarging and cutting out, on an NVIDIA card.
 // docker/pictures/run.sh starts it with the folders mounted; README.md, "On the computer with the NVIDIA card".
 //
-// One run does one job for one library, and only that library's folders are mounted, so the two never mix. The library
-// is read-only. Pictures go to /results/<job>/, one line each to /progress/<job>/results.jsonl once they are
+// One run does one job for one source: a checkout of this repository, or a stage outside Git (README.md, "Weekly
+// queue"). Only that source's folders are mounted, so two sources never mix. The source is read-only. Pictures go to /results/<job>/, one line each to /progress/<job>/results.jsonl once they are
 // written: a stopped run is continued by the next, which skips what has a line.
 //
-// Usage: node scripts/picture-box.mjs enlarge|cutout --library public|private
+// Usage: node scripts/picture-box.mjs enlarge|cutout --source checkout|stage
 //          [--device cuda|cpu] [--max-seconds N] [--limit N] [--only id,id] [--dry-run]
 //        node scripts/picture-box.mjs check [--device cuda|cpu]   both models on a drawn picture, with times
 // Exit codes: 0 done or stopped at the time cap, 1 something failed, 3 no usable card, 130 interrupted.
@@ -25,17 +25,17 @@ const MODELS = process.env.PICTURE_MODELS ?? "/opt/models";
 const ENLARGE_MODEL = join(MODELS, "realesrgan-x4plus.onnx");
 const CUTOUT_MODEL = join(MODELS, "birefnet-lite.onnx");
 
-// A folder belongs to the library that first used it.
-function claim(dir, library) {
-  const file = join(dir, "LIBRARY");
-  if (!existsSync(file)) writeFileSync(file, `${library}\n`, { flag: "wx" });
+// A folder belongs to the kind of source that first used it.
+function claim(dir, source) {
+  const file = join(dir, "SOURCE");
+  if (!existsSync(file)) writeFileSync(file, `${source}\n`, { flag: "wx" });
   const owner = readFileSync(file, "utf8").trim();
-  if (owner !== library) throw new Error(`${dir} holds the ${owner} library's work. Give the ${library} library its own folder.`);
+  if (owner !== source) throw new Error(`${dir} holds a ${owner}'s work. Give the ${source} its own folder.`);
 }
 
 // What is left to do: { found, todo }. An entry that cannot be read is in todo with its error.
-async function plan(job, library, root, rows, signal) {
-  const open = library === "public";
+async function plan(job, source, root, rows, signal) {
+  const open = source === "checkout";
   if (job === "cutout") {
     const entries = open ? cutoutEntries(undefined, root) : await privateEntries(root, signal, true);
     return { found: entries.length, todo: [...entries.filter((e) => e.error), ...cutoutQueue(entries.filter((e) => !e.error), rows)] };
@@ -58,15 +58,15 @@ async function worker(job, device) {
 
 // `make` gives the function that does one entry; the tests give their own.
 export async function work(job, values, signal, counts, say, make = worker) {
-  const { library, device } = values;
+  const { source, device } = values;
   const progress = join(values.progress, job), journal = join(progress, "results.jsonl");
   const text = existsSync(journal) ? readFileSync(journal, "utf8") : "";
-  const { found, todo: all } = await plan(job, library, values.in, rowsOf(text), signal);
+  const { found, todo: all } = await plan(job, source, values.in, rowsOf(text), signal);
   const only = values.only?.split(",");
   const todo = all.filter((e) => !only || only.includes(e.id)).slice(0, positive(values.limit, "--limit", Infinity));
   Object.assign(counts, { found, todo: todo.length });
   if (values["dry-run"]) return todo.forEach((e) => say(`${e.kind}/${e.id}${e.error ? ": cannot be read" : ""}`));
-  for (const dir of [values.out, values.progress]) claim(dir, library);
+  for (const dir of [values.out, values.progress]) claim(dir, source);
   if (!todo.length) return;
   const one = await make(job, device);
   const out = join(values.out, job);
@@ -77,7 +77,7 @@ export async function work(job, values, signal, counts, say, make = worker) {
     if (signal.aborted) return;
     try {
       if (e.error) throw e.error;
-      if (library === "public" && createHash("sha256").update(readFileSync(e.file)).digest("hex") !== e.sha256)
+      if (source === "checkout" && createHash("sha256").update(readFileSync(e.file)).digest("hex") !== e.sha256)
         throw new Error("the file is not the one index.json names");
       const row = { ...(await one(e, out, signal)), ...(job === "cutout" && { engine: `onnx-${device}` }) };
       appendFileSync(journal, `${JSON.stringify(row)}\n`);
@@ -127,14 +127,14 @@ async function check(device) {
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-    library: { type: "string" }, device: { type: "string", default: "cuda" }, "max-seconds": { type: "string" }, limit: { type: "string" },
+    source: { type: "string" }, device: { type: "string", default: "cuda" }, "max-seconds": { type: "string" }, limit: { type: "string" },
     only: { type: "string" }, "dry-run": { type: "boolean" },
-    in: { type: "string", default: "/library" }, out: { type: "string", default: "/results" }, progress: { type: "string", default: "/progress" },
+    in: { type: "string", default: "/source" }, out: { type: "string", default: "/results" }, progress: { type: "string", default: "/progress" },
   } });
   const [job] = positionals;
   if (positionals.length !== 1 || !["enlarge", "cutout", "check"].includes(job)) throw new Error("Name one job: enlarge, cutout or check.");
   if (!["cuda", "cpu"].includes(values.device)) throw new Error("--device is cuda or cpu.");
-  if (job !== "check" && !["public", "private"].includes(values.library)) throw new Error("--library is public or private.");
+  if (job !== "check" && !["checkout", "stage"].includes(values.source)) throw new Error("--source is checkout or stage.");
   const seconds = positive(values["max-seconds"], "--max-seconds", 3600);
   if (seconds > 86400) throw new Error("--max-seconds is at most 86400.");
   if (!values["dry-run"]) {
@@ -154,15 +154,15 @@ async function main() {
   const timer = setTimeout(() => stop.abort(cap), seconds * 1000);
   for (const name of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(name, () => stop.abort(interrupted));
   const counts = { found: 0, todo: 0, done: 0, refused: 0, outlier: 0, failed: 0 };
-  // The private library's names stay in its own journal; what is printed has counts only.
-  const say = values.library === "public" ? console.log : () => {};
+  // A stage's names stay in its own journal; what is printed has counts only.
+  const say = values.source === "checkout" ? console.log : () => {};
   try {
     await work(job, values, stop.signal, counts, say);
   } finally {
     clearTimeout(timer);
   }
   const { found, todo, done, refused, outlier, failed } = counts;
-  console.log(`${job}, ${values.library}: found ${found} · to do ${todo} · done ${done} · refused ${refused} · outliers ${outlier} · failed ${failed} · left ${todo - done - refused - outlier}`);
+  console.log(`${job}, ${values.source}: found ${found} · to do ${todo} · done ${done} · refused ${refused} · outliers ${outlier} · failed ${failed} · left ${todo - done - refused - outlier}`);
   if (stop.signal.aborted) console.log(`Stopped: ${stop.signal.reason.message}. The next run goes on from here.`);
   if (failed) process.exitCode = 1;
   if (stop.signal.reason === interrupted) process.exitCode = 130;

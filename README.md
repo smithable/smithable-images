@@ -114,14 +114,14 @@ Enlarging and cutting out also run in a container (`docker/pictures`), for a Lin
 ```sh
 docker/pictures/build.sh                  # once, and after an update of this repository
 docker/pictures/run.sh check              # names the card, runs both models and compares them with the processor
-docker/pictures/run.sh enlarge public  "$LIBRARY" "$RESULTS" "$PROGRESS" --dry-run
-docker/pictures/run.sh enlarge public  "$LIBRARY" "$RESULTS" "$PROGRESS" --max-seconds 3600
-docker/pictures/run.sh cutout  private "$PRIVATE_LIBRARY" "$PRIVATE_RESULTS" "$PRIVATE_PROGRESS" --limit 12
+docker/pictures/run.sh enlarge checkout "$CHECKOUT" "$RESULTS" "$PROGRESS" --dry-run
+docker/pictures/run.sh enlarge checkout "$CHECKOUT" "$RESULTS" "$PROGRESS" --max-seconds 3600
+docker/pictures/run.sh cutout  stage "$STAGE" "$STAGE_RESULTS" "$STAGE_PROGRESS" --limit 12
 ```
 
-- **Folders.** The public library is a checkout of this repository with its `images/`; the private one is the stage described under "Weekly queue". The library is mounted read-only. Results and progress are two folders of your own for each library, kept between runs. The container has no network.
-- **The two libraries never mix.** A run mounts one library only, and a folder that holds one library's work refuses the other's. A result has its source's terms: what comes from a Pexels photo, cut-outs included, stays in the private library under its provider and photo id, is used only placed in a page and is never handed on by itself. The private library's folders may not be inside a Git checkout, and a run prints counts only for it.
-- **Which pictures.** Enlarging takes those below their uses' widths, as above. Cutting out takes those marked `cutout: true`, in `manifest.yml` or in the private `library.json`. Do not mark a picture with a recognisable person or a brand.
+- **Folders.** The source is a checkout of this repository with its `images/`, or a stage as described under "Weekly queue". It is mounted read-only. Results and progress are two folders of your own for each source, kept between runs. The container has no network.
+- **Two sources never mix.** A run mounts one source only, and a folder that holds one's work refuses the other's. A stage's folders may not be inside a Git checkout, and a run prints counts only for it.
+- **Which pictures.** Enlarging takes those below their uses' widths, as above. Cutting out takes those marked `cutout: true`, in `manifest.yml` or in the stage's `library.json`.
 - **Stopping and going on.** A run stops at `--max-seconds` (3600 unless you say otherwise), on Ctrl-C or with `docker stop`. Each finished picture is a line in `progress/<job>/results.jsonl`, written after its files, and the next run skips it. To keep what another computer has done, put its journal there first. Failures are in `errors.jsonl` and are tried again.
 - **No card, no run.** Without a usable card it says so and ends with exit code 3. `--device cpu` runs on the processor instead, about a quarter of an hour a picture, and only when you ask.
 - **Afterwards.** Nothing is uploaded and no original is replaced. Every enlarged picture is still judged by eye, as under "Enlarged copies": the model can change small digits and text.

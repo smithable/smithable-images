@@ -72,7 +72,7 @@ test("a missing card or an old driver is said, never passed over", (t) => {
 
 test("without a card the program ends with 3 and writes nothing", (t) => {
   const dir = folder(t);
-  const { status, stderr } = spawnSync(process.execPath, [join(HERE, "picture-box.mjs"), "enlarge", "--library", "public", "--in", dir, "--out", join(dir, "out"), "--progress", join(dir, "progress")], { encoding: "utf8", env: { PATH: dir } });
+  const { status, stderr } = spawnSync(process.execPath, [join(HERE, "picture-box.mjs"), "enlarge", "--source", "checkout", "--in", dir, "--out", join(dir, "out"), "--progress", join(dir, "progress")], { encoding: "utf8", env: { PATH: dir } });
   assert.equal(status, 3);
   assert.match(stderr, /No NVIDIA card is visible/);
   assert.equal(existsSync(join(dir, "out")), false);
@@ -91,13 +91,13 @@ async function libraries(t) {
   }
   writeFileSync(join(open, "index.json"), JSON.stringify(index));
   writeFileSync(join(open, "manifest.yml"), "images:\n  - { id: two, cutout: true }\n");
-  mkdirSync(join(shut, "pexels", "77"), { recursive: true });
-  writeFileSync(join(shut, "pexels", "77", "original"), await picture("green"));
+  mkdirSync(join(shut, "stock", "77"), { recursive: true });
+  writeFileSync(join(shut, "stock", "77", "original"), await picture("green"));
   writeFileSync(join(shut, "library.json"), JSON.stringify({ entries: [
-    { id: "a", provider: "pexels", sourceId: "77", media: "photo", kind: "hero", cutout: true },
-    { id: "b", provider: "pexels", sourceId: "78", media: "photo", kind: "hero" },
+    { id: "a", provider: "stock", sourceId: "77", media: "photo", kind: "hero", cutout: true },
+    { id: "b", provider: "stock", sourceId: "78", media: "photo", kind: "hero" },
   ] }));
-  const box = async (job, library, { fail, stopAfter, ...more } = {}) => {
+  const box = async (job, source, { fail, stopAfter, ...more } = {}) => {
     const made = [], said = [], counts = { done: 0, refused: 0, outlier: 0, failed: 0 }, stop = new AbortController();
     const make = async () => async (e, out) => {
       made.push(`${e.kind}/${e.id}`);
@@ -105,7 +105,7 @@ async function libraries(t) {
       if (made.length === stopAfter) stop.abort();
       return { id: e.id, kind: e.kind, sha256: e.sha256, status: "done", master: 2400, widths: [800, 1600, 2400], at: new Date().toISOString() };
     };
-    const values = { library, device: "cpu", in: library === "public" ? open : shut, out: join(root, `out-${library}`), progress: join(root, `progress-${library}`), ...more };
+    const values = { source, device: "cpu", in: source === "checkout" ? open : shut, out: join(root, `out-${source}`), progress: join(root, `progress-${source}`), ...more };
     for (const dir of [values.out, values.progress]) mkdirSync(dir, { recursive: true });
     await work(job, values, stop.signal, counts, (line) => said.push(line), make);
     return { made, said, counts, journal: join(values.progress, job, "results.jsonl") };
@@ -115,37 +115,37 @@ async function libraries(t) {
 
 test("a stopped run is continued: done pictures are skipped, failed and half-written ones come again", async (t) => {
   const { box } = await libraries(t);
-  assert.deepEqual((await box("enlarge", "public", { stopAfter: 1 })).made, ["hero/one"]);
-  const second = await box("enlarge", "public", { fail: ["two"] });
+  assert.deepEqual((await box("enlarge", "checkout", { stopAfter: 1 })).made, ["hero/one"]);
+  const second = await box("enlarge", "checkout", { fail: ["two"] });
   assert.deepEqual([second.made, second.counts.failed], [["hero/two"], 1]);
   appendFileSync(second.journal, '{"id":"two","kind":"he');
-  assert.deepEqual((await box("enlarge", "public")).made, ["hero/two"]);
-  assert.deepEqual((await box("enlarge", "public")).made, []);
+  assert.deepEqual((await box("enlarge", "checkout")).made, ["hero/two"]);
+  assert.deepEqual((await box("enlarge", "checkout")).made, []);
   assert.equal(readFileSync(second.journal, "utf8").trim().split("\n").length, 3);
 });
 
-test("each job takes its own library's marked pictures, and the private one's unread file fails alone", async (t) => {
+test("each job takes its own source's marked pictures, and a stage's unread file fails alone", async (t) => {
   const { box } = await libraries(t);
-  assert.deepEqual((await box("cutout", "public")).made, ["hero/two"]);
-  assert.deepEqual((await box("cutout", "private")).made, ["pexels/77"]);
-  const shut = await box("enlarge", "private");
-  assert.deepEqual([shut.made, shut.counts.failed, shut.counts.done], [["pexels/77"], 1, 1]);
+  assert.deepEqual((await box("cutout", "checkout")).made, ["hero/two"]);
+  assert.deepEqual((await box("cutout", "stage")).made, ["stock/77"]);
+  const shut = await box("enlarge", "stage");
+  assert.deepEqual([shut.made, shut.counts.failed, shut.counts.done], [["stock/77"], 1, 1]);
 });
 
-test("a folder that holds one library's work refuses the other's", async (t) => {
+test("a folder that holds one source's work refuses the other's", async (t) => {
   const { root, box } = await libraries(t);
-  await box("cutout", "public");
-  await assert.rejects(box("cutout", "private", { out: join(root, "out-public") }), /holds the public library's work/);
+  await box("cutout", "checkout");
+  await assert.rejects(box("cutout", "stage", { out: join(root, "out-checkout") }), /holds a checkout's work/);
 });
 
 test("a picture that is not the one in the index is not worked on", async (t) => {
   const { open, box } = await libraries(t);
   writeFileSync(join(open, "images", "hero", "one.webp"), readFileSync(join(open, "images", "hero", "two.webp")));
-  const run = await box("enlarge", "public");
+  const run = await box("enlarge", "checkout");
   assert.deepEqual([run.made, run.counts.failed], [["hero/two"], 1]);
 });
 
-test("the start script keeps the private library out of Git checkouts and the folders apart", async (t) => {
+test("the start script keeps a stage out of Git checkouts and the folders apart", async (t) => {
   const root = folder(t), script = join(HERE, "..", "docker", "pictures", "run.sh");
   const bin = join(root, "bin");
   mkdirSync(bin);
@@ -154,12 +154,12 @@ test("the start script keeps the private library out of Git checkouts and the fo
   for (const dir of ["lib", "repo/.git", "repo/out"]) mkdirSync(join(root, dir), { recursive: true });
   const run = (...args) => new Promise((done) => execFile(script, args, { env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } }, (error, stdout, stderr) => done({ code: error?.code ?? 0, stdout, stderr })));
   const at = (name) => join(root, name);
-  const good = await run("enlarge", "private", at("lib"), at("out"), at("progress"), "--limit", "2");
+  const good = await run("enlarge", "stage", at("lib"), at("out"), at("progress"), "--limit", "2");
   assert.equal(good.code, 0);
   const lines = good.stdout.split("\n");
-  assert.ok(lines.includes(`${at("lib")}:/library:ro`) && lines.includes("--gpus") && lines.includes("none"));
+  assert.ok(lines.includes(`${at("lib")}:/source:ro`) && lines.includes("--gpus") && lines.includes("none"));
   assert.ok(!(await run("check", "--device", "cpu")).stdout.includes("--gpus"));
-  assert.match((await run("enlarge", "private", at("lib"), at("repo/out"), at("progress"))).stderr, /inside a Git checkout/);
-  assert.match((await run("enlarge", "public", at("lib"), at("lib/out"), at("progress"))).stderr, /may not hold each other/);
-  assert.equal((await run("upload", "public")).code, 2);
+  assert.match((await run("enlarge", "stage", at("lib"), at("repo/out"), at("progress"))).stderr, /inside a Git checkout/);
+  assert.match((await run("enlarge", "checkout", at("lib"), at("lib/out"), at("progress"))).stderr, /may not hold each other/);
+  assert.equal((await run("upload", "checkout")).code, 2);
 });
