@@ -7,14 +7,19 @@ set -euo pipefail
 usage() { sed -n '3,4s/^# //p' "$0" >&2; exit 2; }
 image=${PICTURES_IMAGE:-smithable-pictures}
 job=${1:-}; shift || usage
+case $job in enlarge | cutout | check) ;; *) usage ;; esac
 gpu=(--gpus all)
 for arg in "$@"; do case $arg in cpu | --device=cpu | --dry-run) gpu=() ;; esac; done
 base=(docker run --rm --init --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 512
   --memory "${PICTURES_MEMORY:-12g}" --user "$(id -u):$(id -g)" --tmpfs /tmp:mode=1777,size=3g)
+if [ ${#gpu[@]} -gt 0 ] && ! why=$("${base[@]}" "${gpu[@]}" --entrypoint true "$image" 2>&1); then
+  echo "Docker could not start the image with the NVIDIA card. Nothing was run on the processor instead; --device cpu asks for that." >&2
+  echo "Is the image built (build.sh), and is the NVIDIA Container Toolkit installed? Docker said: $why" >&2
+  exit 3
+fi
 [ "$job" = check ] && exec "${base[@]}" "${gpu[@]}" "$image" check "$@"
-case $job in enlarge | cutout) ;; *) usage ;; esac
 [ $# -ge 4 ] || usage
-name=$1 source=$(realpath -e "$2"); mkdir -p "$3" "$4"; results=$(realpath -e "$3") progress=$(realpath -e "$4"); shift 4
+name=$1 source=$(realpath -e "$2"); results=$(realpath -m "$3") progress=$(realpath -m "$4"); shift 4
 case $name in checkout | stage) ;; *) usage ;; esac
 within() { case "$1/" in "$2"/*) return 0 ;; esac; return 1; }
 for dir in "$results" "$progress"; do
@@ -32,6 +37,7 @@ if [ "$name" = stage ]; then
     done
   done
 fi
+mkdir -p "$results" "$progress"
 # The name lets one run at a time work on a source.
 exec "${base[@]}" "${gpu[@]}" --name "smithable-pictures-$name" --stop-timeout 60 \
   -v "$source:/source:ro" -v "$results:/results" -v "$progress:/progress" "$image" "$job" --source "$name" "$@"

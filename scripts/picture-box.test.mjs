@@ -162,4 +162,8 @@ test("the start script keeps a stage out of Git checkouts and the folders apart"
   assert.match((await run("enlarge", "stage", at("lib"), at("repo/out"), at("progress"))).stderr, /inside a Git checkout/);
   assert.match((await run("enlarge", "checkout", at("lib"), at("lib/out"), at("progress"))).stderr, /may not hold each other/);
   assert.equal((await run("upload", "checkout")).code, 2);
+  writeFileSync(join(bin, "docker"), '#!/bin/sh\necho "could not select device driver" >&2\nexit 125\n');
+  const none = await run("check");
+  assert.equal(none.code, 3);
+  assert.match(none.stderr, /could not start the image with the NVIDIA card[^]*could not select device driver/);
 });

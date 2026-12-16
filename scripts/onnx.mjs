@@ -24,6 +24,8 @@ export function card(smi = "nvidia-smi") {
 
 // The model as a function from its input's values and shape to its output's values.
 export async function openModel(path, { device = "cpu", threads = 3 } = {}) {
+  // The official builds send usage data to Microsoft unless this is set before they load (ONNX Runtime's Privacy.md).
+  process.env.ORT_DISABLE_TELEMETRY = "1";
   const ort = await import("onnxruntime-node").catch((err) => {
     throw new Error(`The package onnxruntime-node is not installed (${err.code ?? err.message}).`);
   });
