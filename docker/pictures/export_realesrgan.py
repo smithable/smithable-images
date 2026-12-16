@@ -8,7 +8,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-INPUT = 224
+INPUT = 256
 
 
 class Dense(nn.Module):

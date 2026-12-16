@@ -35,5 +35,8 @@ COPY --from=cuda /cuda/ /opt/cuda/
 COPY --from=models /models/ /opt/models/
 COPY --from=packages /app/ ./
 COPY scripts/picture-box.mjs scripts/onnx.mjs scripts/upscale.mjs scripts/upscale-weekly.mjs scripts/cutout.mjs scripts/image-provenance.mjs scripts/
+# The commit the scripts are from; every result line carries it.
+ARG REVISION=unknown
+ENV PICTURES_REVISION=$REVISION
 USER node
 ENTRYPOINT ["node", "/app/scripts/picture-box.mjs"]

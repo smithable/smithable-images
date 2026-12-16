@@ -48,6 +48,11 @@ test("the tiles join without a seam or a shift, also at the picture's far edges"
   assert.ok(PAD > 0);
 });
 
+test("the exported model takes the tile the engine gives it", () => {
+  const script = readFileSync(join(HERE, "..", "docker", "pictures", "export_realesrgan.py"), "utf8");
+  assert.equal(Number(script.match(/^INPUT = (\d+)$/m)[1]), INPUT);
+});
+
 test("a stop is heard between tiles, and a broken value is no picture", async (t) => {
   const dir = folder(t), src = join(dir, "a.png"), dst = join(dir, "b.png");
   await sharp({ create: { width: 400, height: 10, channels: 3, background: "red" } }).png().toFile(src);
@@ -103,6 +108,8 @@ async function libraries(t) {
       made.push(`${e.kind}/${e.id}`);
       if (fail?.includes(e.id)) throw new Error("no luck");
       if (made.length === stopAfter) stop.abort();
+      mkdirSync(join(out, e.kind), { recursive: true });
+      for (const w of ["", "-800", "-1600", "-2400"]) writeFileSync(join(out, e.kind, `${e.id}${w}.webp`), `${e.id}${w}`);
       return { id: e.id, kind: e.kind, sha256: e.sha256, status: "done", master: 2400, widths: [800, 1600, 2400], at: new Date().toISOString() };
     };
     const values = { source, device: "cpu", in: source === "checkout" ? open : shut, out: join(root, `out-${source}`), progress: join(root, `progress-${source}`), ...more };
@@ -121,7 +128,11 @@ test("a stopped run is continued: done pictures are skipped, failed and half-wri
   appendFileSync(second.journal, '{"id":"two","kind":"he');
   assert.deepEqual((await box("enlarge", "checkout")).made, ["hero/two"]);
   assert.deepEqual((await box("enlarge", "checkout")).made, []);
-  assert.equal(readFileSync(second.journal, "utf8").trim().split("\n").length, 3);
+  const lines = readFileSync(second.journal, "utf8").trim().split("\n");
+  assert.equal(lines.length, 3);
+  const { files } = JSON.parse(lines[0]);
+  assert.deepEqual(Object.keys(files), ["hero/one.webp", "hero/one-800.webp", "hero/one-1600.webp", "hero/one-2400.webp"]);
+  assert.equal(files["hero/one-800.webp"], sha("one-800"));
 });
 
 test("each job takes its own source's marked pictures, and a stage's unread file fails alone", async (t) => {

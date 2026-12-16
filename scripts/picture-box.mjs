@@ -3,7 +3,8 @@
 //
 // One run does one job for one source: a checkout of this repository, or a stage outside Git (README.md, "Weekly
 // queue"). Only that source's folders are mounted, so two sources never mix. The source is read-only. Pictures go to /results/<job>/, one line each to /progress/<job>/results.jsonl once they are
-// written: a stopped run is continued by the next, which skips what has a line.
+// written: a stopped run is continued by the next, which skips what has a line. A line names its source (kind, id and
+// sha256), its files with their sha256, and how they were made (`made`: program, model, runtime and settings).
 //
 // Usage: node scripts/picture-box.mjs enlarge|cutout --source checkout|stage
 //          [--device cuda|cpu] [--max-seconds N] [--limit N] [--only id,id] [--dry-run]
@@ -17,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { checkWeights, cutEntry, cutOut, libraryEntries as cutoutEntries, localModel, queue as cutoutQueue, rowsOf } from "./cutout.mjs";
-import { card, enlarge4x, openModel } from "./onnx.mjs";
+import { card, enlarge4x, openModel, PAD, TILE } from "./onnx.mjs";
 import { current, enlarge, libraryEntries, needs, queue } from "./upscale.mjs";
 import { positive, privateEntries } from "./upscale-weekly.mjs";
 
@@ -46,14 +47,19 @@ async function plan(job, source, root, rows, signal) {
   return { found: wanted.length + broken.length, todo: [...broken, ...queue(wanted, current(rows, key), key)] };
 }
 
+const hashOf = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+
 async function worker(job, device) {
+  const made = (model, file, runtime, settings) => ({ program: `smithable-images ${process.env.PICTURES_REVISION || "unknown"}`, model, modelSha256: hashOf(file), runtime, settings });
   if (job === "cutout") {
     const infer = await localModel(await checkWeights(CUTOUT_MODEL), { device });
-    return (e, out) => cutEntry(e, infer, out);
+    const how = made("BiRefNet lite", CUTOUT_MODEL, infer.runtime, { input: 1024, edge: -1, quality: 92 });
+    return async (e, out) => ({ ...(await cutEntry(e, infer, out)), engine: `onnx-${device}`, made: how });
   }
   const run = await openModel(ENLARGE_MODEL, { device });
   const scaler = { name: `onnx-${device}`, work: join(tmpdir(), "enlarge"), run: (src, dst, options) => enlarge4x(run, src, dst, options) };
-  return (e, out, signal) => enlarge(e, out, { scaler, signal });
+  const how = made("Real-ESRGAN x4plus", ENLARGE_MODEL, run.runtime, { scale: 4, tile: TILE, pad: PAD, quality: 92, copiesQuality: 82 });
+  return async (e, out, signal) => ({ ...(await enlarge(e, out, { scaler, signal })), made: how });
 }
 
 // `make` gives the function that does one entry; the tests give their own.
@@ -77,9 +83,11 @@ export async function work(job, values, signal, counts, say, make = worker) {
     if (signal.aborted) return;
     try {
       if (e.error) throw e.error;
-      if (source === "checkout" && createHash("sha256").update(readFileSync(e.file)).digest("hex") !== e.sha256)
+      if (source === "checkout" && hashOf(e.file) !== e.sha256)
         throw new Error("the file is not the one index.json names");
-      const row = { ...(await one(e, out, signal)), ...(job === "cutout" && { engine: `onnx-${device}` }) };
+      const row = await one(e, out, signal);
+      const names = row.status === "done" ? ["", ...(row.widths ?? []).map((w) => `-${w}`)].map((w) => `${e.kind}/${e.id}${w}.webp`) : [];
+      row.files = Object.fromEntries(names.map((name) => [name, hashOf(join(out, name))]));
       appendFileSync(journal, `${JSON.stringify(row)}\n`);
       counts[row.status]++;
       say(`${row.status} ${e.kind}/${e.id} ${row.seconds}s${row.why ? `: ${row.why}` : ""}`);

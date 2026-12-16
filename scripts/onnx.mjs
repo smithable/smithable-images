@@ -7,7 +7,7 @@ import sharp from "sharp";
 const DRIVER = 580;
 // The enlargement model's fixed input: a tile and the surroundings it sees on each side, which are cut off again.
 export const TILE = 192;
-export const PAD = 16;
+export const PAD = 32;
 export const INPUT = TILE + 2 * PAD;
 const SCALE = 4;
 
@@ -39,10 +39,11 @@ export async function openModel(path, { device = "cpu", threads = 3 } = {}) {
     enableCpuMemArena: false,
     enableMemPattern: false,
   });
-  return async (data, shape) => {
+  const run = async (data, shape) => {
     const out = await session.run({ [session.inputNames[0]]: new Tensor("float32", data, shape) });
     return out[session.outputNames[0]].data;
   };
+  return Object.assign(run, { runtime: `onnxruntime ${ort.env?.versions?.node ?? "unknown"} ${device}` });
 }
 
 // Real-ESRGAN 4x from src to dst (a PNG), tile by tile. Outside the picture a tile sees the nearest edge pixel.

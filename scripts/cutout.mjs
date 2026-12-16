@@ -154,7 +154,7 @@ export function libraryEntries(only, root = ROOT) {
 // The real model.
 export async function localModel(path, options) {
   const run = await openModel(path, options);
-  return (data) => run(data, [1, 3, SIZE, SIZE]);
+  return Object.assign((data) => run(data, [1, 3, SIZE, SIZE]), { runtime: run.runtime });
 }
 
 // Cuts one entry out into `out` and gives its result line. A changed source that is refused leaves no cut of the old one.
