@@ -131,10 +131,24 @@ export function limitOf(argv) {
   return n;
 }
 
-function libraryEntries() {
+export function cutoutInput(root, entry, sourceHash) {
+  if (sourceHash === undefined)
+    return { ...entry, file: join(root, "images", entry.kind, `${entry.id}.webp`) };
+  if (typeof sourceHash !== "string" || !/^[a-f0-9]{64}$/.test(sourceHash))
+    throw new Error(`${entry.id}: cutout-source-sha256 must be a SHA-256 hash`);
+  const file = join(root, "images", "cutout-inputs", `${sourceHash}.webp`);
+  if (!existsSync(file)) throw new Error(`${entry.id}: put the full-frame cut-out input at ${file}`);
+  if (createHash("sha256").update(readFileSync(file)).digest("hex") !== sourceHash)
+    throw new Error(`${entry.id}: cut-out input does not match its SHA-256 hash`);
+  return { ...entry, file, sha256: sourceHash };
+}
+
+function libraryEntries(only) {
   const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
-  const marked = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.map((m) => [m.id, m.cutout]));
-  return index.map((x) => ({ ...x, cutout: marked.get(x.id), file: join(ROOT, "images", x.kind, `${x.id}.webp`) })).filter((x) => existsSync(x.file));
+  const marked = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.filter((m) => m.cutout === true).map((m) => [m.id, m]));
+  return index.filter((x) => marked.has(x.id) && (!only || only.includes(x.id)))
+    .map((x) => cutoutInput(ROOT, { ...x, cutout: true }, marked.get(x.id)["cutout-source-sha256"]))
+    .filter((x) => existsSync(x.file));
 }
 
 // The real model. The runtime is loaded here only, so the rest of the file works without it.
@@ -161,7 +175,7 @@ async function main() {
   const text = existsSync(RESULTS) ? readFileSync(RESULTS, "utf8") : "";
   const rows = rowsOf(text);
   const only = arg("--only")?.split(",");
-  const todo = queue(libraryEntries(), rows).filter((e) => !only || only.includes(e.id)).slice(0, limitOf(process.argv));
+  const todo = queue(libraryEntries(only), rows).slice(0, limitOf(process.argv));
   console.log(`${todo.length} to cut out`);
   if (process.argv.includes("--dry-run")) return todo.forEach((e) => console.log(e.kind, e.id));
   if (!todo.length) return;
