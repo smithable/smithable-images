@@ -105,6 +105,27 @@ node scripts/cutout.mjs --dry-run    # what is still to cut
 node scripts/cutout.mjs --limit 12   # the next 12, one at a time; a rerun skips what is done
 ```
 
+## On the computer with the NVIDIA card
+
+Enlarging and cutting out also run in a container (`docker/pictures`), for a Linux or WSL 2 computer with an NVIDIA card. Both models run on CUDA there: NVIDIA supports CUDA inside WSL, and not Vulkan, which the Windows enlargement program uses. The models are the same two, Real-ESRGAN x4plus and BiRefNet lite.
+
+**What the computer needs.** In Windows, NVIDIA's display driver, version 580 or newer, and no driver inside WSL. In WSL 2, Docker (its command line or Docker Desktop) with the NVIDIA Container Toolkit, about 15 GB of free disk for the build, and 12 GB of memory for WSL (`PICTURES_MEMORY` sets the container's limit). Cards from the RTX 20 series to the 50 series have their own code in the runtime.
+
+```sh
+docker/pictures/build.sh                  # once, and after an update of this repository
+docker/pictures/run.sh check              # names the card, runs both models and compares them with the processor
+docker/pictures/run.sh enlarge checkout "$CHECKOUT" "$RESULTS" "$PROGRESS" --dry-run
+docker/pictures/run.sh enlarge checkout "$CHECKOUT" "$RESULTS" "$PROGRESS" --max-seconds 3600
+docker/pictures/run.sh cutout  stage "$STAGE" "$STAGE_RESULTS" "$STAGE_PROGRESS" --limit 12
+```
+
+- **Folders.** The source is a checkout of this repository with its `images/`, or a stage as described under "Weekly queue". It is mounted read-only. Results and progress are two folders of your own for each source, kept between runs. The container has no network.
+- **Two sources never mix.** A run mounts one source only, and a folder that holds one's work refuses the other's. A stage's folders may not be inside a Git checkout, and a run prints counts only for it.
+- **Which pictures.** Enlarging takes those below their uses' widths, as above. Cutting out takes those marked `cutout: true`, in `manifest.yml` or in the stage's `library.json`.
+- **Stopping and going on.** A run stops at `--max-seconds` (3600 unless you say otherwise), on Ctrl-C or with `docker stop`. Each finished picture is a line in `progress/<job>/results.jsonl`, written after its files, and the next run skips it. The line names the source, the files with their checksums, and the program, model and settings that made them. To keep what another computer has done, put its journal there first. Failures are in `errors.jsonl` and are tried again.
+- **No card, no run.** Without a usable card it says so and ends with exit code 3. `--device cpu` runs on the processor instead, about a quarter of an hour a picture, and only when you ask.
+- **Afterwards.** Nothing is uploaded and no original is replaced. Every enlarged picture is still judged by eye, as under "Enlarged copies": the model can change small digits and text.
+
 ## Real photographs
 
 Only CC0 or public domain, from Wikimedia Commons (whose volunteers review licences), Pixabay's pictures from before its licence changed, or the WordPress Photo Directory (whose every photo is CC0 1.0), never under a stock site's own licence (a CC0 mark on Flickr or another stock site is the uploader's own word, and copies of Pixabay's, Unsplash's or Pexels' pictures elsewhere are not taken). That holds on Commons too: a Commons file whose credit points to Unsplash, Flickr, Pixel.la, Pexels, Pixabay or another stock site is a copy, and `make-images.mjs` refuses it (`STOCK` in `commons.mjs`).

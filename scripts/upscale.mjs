@@ -180,9 +180,10 @@ function put(file, buf) {
   }
 }
 
+// Another engine than the two above is given as options.scaler: { name, run(src, dst, options), work (a scratch folder) }.
 export async function enlarge(e, out = OUT, options = {}) {
   // The Windows build writes to the Windows drive. Each picture has its own temporary directory.
-  const base = engine() === "gpu" ? join(GPU_DIR, "..", "work") : join(out, ".work");
+  const base = options.scaler?.work ?? (engine() === "gpu" ? join(GPU_DIR, "..", "work") : join(out, ".work"));
   mkdirSync(base, { recursive: true, mode: 0o700 });
   const tmp = mkdtempSync(join(base, "picture-"));
   try {
@@ -198,7 +199,7 @@ async function one(e, tmp, out, options) {
   // Private drop originals are extensionless and their path stays in the private library.
   const src = e.original ? join(tmp, "original.png") : e.file;
   if (e.original) await sharp(e.file).png().toFile(src);
-  await upscale4x(src, big, options);
+  await (options.scaler?.run ?? upscale4x)(src, big, options);
   const seconds = Math.round((Date.now() - t0) / 1000);
   // Check: scaled back to the source's size, how far is it from the source?
   const back = await sharp(big).resize(e.width, e.height, { kernel: "lanczos3" }).removeAlpha().raw().toBuffer();
@@ -206,7 +207,7 @@ async function one(e, tmp, out, options) {
   let sum = 0;
   for (let i = 0; i < orig.length; i++) sum += Math.abs(orig[i] - back[i]);
   const diff = +(sum / orig.length).toFixed(2);
-  const row = { id: e.id, kind: e.kind, sha256: e.sha256, from: e.width, engine: engine(), seconds, diff, at: new Date().toISOString() };
+  const row = { id: e.id, kind: e.kind, sha256: e.sha256, from: e.width, engine: options.scaler?.name ?? engine(), seconds, diff, at: new Date().toISOString() };
   options.signal?.throwIfAborted();
   if (diff > OUTLIER) return { ...row, status: "outlier" };
   const meta = await sharp(big).metadata();
@@ -228,9 +229,9 @@ export function readResults(file = RESULTS) {
 }
 
 // The library's entries with their files and sizes (index.json), joined with the manifest's marks.
-export async function libraryEntries(images = join(ROOT, "images"), includeMissing = false) {
-  const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
-  const marks = new Map(parse(readFileSync(join(ROOT, "manifest.yml"), "utf8")).images.map((m) => [m.id, m]));
+export async function libraryEntries(images = join(ROOT, "images"), includeMissing = false, root = ROOT) {
+  const index = JSON.parse(readFileSync(join(root, "index.json"), "utf8"));
+  const marks = new Map(parse(readFileSync(join(root, "manifest.yml"), "utf8")).images.map((m) => [m.id, m]));
   return index.map((x) => ({ ...x, uses: marks.get(x.id)?.uses, shape: marks.get(x.id)?.shape, file: join(images, x.kind, `${x.id}.webp`) }))
     .filter((x) => includeMissing || existsSync(x.file));
 }

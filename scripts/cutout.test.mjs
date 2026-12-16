@@ -95,8 +95,8 @@ test("a pinned full-frame input is used instead of the library crop and tracked 
   writeFileSync(file, input);
   const selected = cutoutInput(root, entry, sha256);
   assert.deepEqual(selected, { ...entry, file, sha256 });
-  assert.deepEqual(queue([selected], [{ id: "red", sha256: entry.sha256 }]), [selected]);
-  assert.deepEqual(queue([selected], [{ id: "red", sha256 }]), []);
+  assert.deepEqual(queue([selected], [{ id: "red", kind: "sample", sha256: entry.sha256 }]), [selected]);
+  assert.deepEqual(queue([selected], [{ id: "red", kind: "sample", sha256 }]), []);
 });
 
 test("a cut-short result line is left out, and a bad limit refused", () => {
