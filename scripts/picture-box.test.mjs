@@ -97,7 +97,7 @@ async function libraries(t) {
     { id: "a", provider: "stock", sourceId: "77", media: "photo", kind: "hero", cutout: true },
     { id: "b", provider: "stock", sourceId: "78", media: "photo", kind: "hero" },
   ] }));
-  const box = async (job, source, { fail, stopAfter, ...more } = {}) => {
+  const box = async (job, source, { fail, stopAfter, status = "done", ...more } = {}) => {
     const made = [], said = [], counts = { done: 0, refused: 0, outlier: 0, failed: 0 }, stop = new AbortController();
     const make = async () => async (e, out) => {
       made.push(`${e.kind}/${e.id}`);
@@ -105,14 +105,22 @@ async function libraries(t) {
       if (made.length === stopAfter) stop.abort();
       mkdirSync(join(out, e.kind), { recursive: true });
       for (const w of ["", "-800", "-1600", "-2400"]) writeFileSync(join(out, e.kind, `${e.id}${w}.webp`), `${e.id}${w}`);
-      return { id: e.id, kind: e.kind, sha256: e.sha256, status: "done", master: 2400, widths: [800, 1600, 2400], at: new Date().toISOString() };
+      return { id: e.id, kind: e.kind, sha256: e.sha256, status, master: 2400, widths: [800, 1600, 2400], at: new Date().toISOString() };
     };
     const values = { source, device: "cpu", in: source === "checkout" ? open : shut, out: join(root, `out-${source}`), progress: join(root, `progress-${source}`), ...more };
     for (const dir of [values.out, values.progress]) mkdirSync(dir, { recursive: true });
     await work(job, values, stop.signal, counts, (line) => said.push(line), make);
     return { made, said, counts, journal: join(values.progress, job, "results.jsonl") };
   };
-  return { root, open, box };
+  // Another picture under the same id; gives the way back.
+  const swap = async (id, color) => {
+    const file = join(open, "images", "hero", `${id}.webp`), index = join(open, "index.json"), before = [readFileSync(file), readFileSync(index)];
+    const bytes = await picture(color);
+    writeFileSync(file, bytes);
+    writeFileSync(index, JSON.stringify(JSON.parse(before[1]).map((x) => (x.id === id ? { ...x, sha256: sha(bytes) } : x))));
+    return () => { writeFileSync(file, before[0]); writeFileSync(index, before[1]); };
+  };
+  return { root, open, box, swap };
 }
 
 test("a stopped run is continued: done pictures are skipped, failed and half-written ones come again", async (t) => {
@@ -129,6 +137,18 @@ test("a stopped run is continued: done pictures are skipped, failed and half-wri
   assert.deepEqual(Object.keys(files), ["hero/one.webp", "hero/one-800.webp", "hero/one-1600.webp", "hero/one-2400.webp"]);
   assert.equal(files["hero/one-800.webp"], sha("one-800"));
 });
+
+for (const second of ["done", "refused"])
+  test(`a source that is changed and put back is cut again, after a change that was ${second}`, async (t) => {
+    const { box, swap } = await libraries(t);
+    assert.deepEqual((await box("cutout", "checkout")).made, ["hero/two"]);
+    const back = await swap("two", "yellow");
+    assert.deepEqual((await box("cutout", "checkout", { status: second })).made, ["hero/two"]);
+    assert.deepEqual((await box("cutout", "checkout")).made, []);
+    back();
+    assert.deepEqual((await box("cutout", "checkout")).made, ["hero/two"]);
+    assert.deepEqual((await box("cutout", "checkout")).made, []);
+  });
 
 test("each job takes its own source's marked pictures, and a stage's unread file fails alone", async (t) => {
   const { box } = await libraries(t);

@@ -2,7 +2,7 @@
 //
 // Only manifest entries marked `cutout: true` are cut. A cut-out is written to images/cutouts/<kind>/<id>.webp
 // with its alpha, and one line per picture goes to images/cutouts/results.jsonl as it goes; a rerun skips a source
-// (by its id and sha256) that has a line there. A picture whose object runs off the frame is refused, as the cut-out would
+// whose last line there (by kind and id) has its sha256. A picture whose object runs off the frame is refused, as the cut-out would
 // have a flat side there, and so is one where nothing is found.
 //
 // Nothing is downloaded: the model's weights are a file on the machine, CUTOUT_WEIGHTS or the path below, checked
@@ -106,10 +106,11 @@ export async function cutOut(file, infer, generated = false) {
   return { bytes: await encodedPicture(output, generated, file) };
 }
 
-// The entries marked for a cut-out whose source has no result yet.
+// The entries marked for a cut-out whose source has no result yet. Only a picture's last line counts: its file is named
+// by its id, so a later source's cut, or its refusal, has replaced an earlier one's.
 export function queue(entries, rows) {
-  const done = new Set(rows.map((r) => `${r.id} ${r.sha256}`));
-  return entries.filter((e) => e.cutout === true && !done.has(`${e.id} ${e.sha256}`)).sort((a, b) => a.id.localeCompare(b.id));
+  const last = new Map(rows.map((r) => [`${r.kind}/${r.id}`, r.sha256]));
+  return entries.filter((e) => e.cutout === true && last.get(`${e.kind}/${e.id}`) !== e.sha256).sort((a, b) => a.id.localeCompare(b.id));
 }
 
 // The result lines; one cut short by a stopped run is no result, and its picture is cut again.
