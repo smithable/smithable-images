@@ -2879,7 +2879,7 @@ images:
     style: lifelike
     subject: market-sideboard-3
     model: gpt-image-2
-    prompt: "A used mid-century teak sideboard with a door at each end and four drawers in the middle, on short tapered legs, against a white wall on a wooden floor, photographed straight on and close by its seller. The whole piece fills most of the picture with a little room on every side; nothing stands on it or beside it."
+    prompt: "A used mid-century teak sideboard with a door at each end and four drawers in the middle, on short tapered legs, against a white wall on a wooden floor, photographed straight on and close by its seller. The whole piece fills about eight tenths of the picture width, with an even strip of empty wall and floor, a tenth of the width, to the left and to the right of it; nothing stands on it or beside it."
     prompt-style: product
     alt: "A teak sideboard with two doors and four drawers against a white wall"
     tags: [sample, furniture, sideboard, second-hand, indoor]
