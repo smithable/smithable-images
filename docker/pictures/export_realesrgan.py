@@ -1,4 +1,4 @@
-"""Real-ESRGAN's published x4plus weights as ONNX, for one tile of a fixed size (scripts/onnx.mjs, INPUT).
+"""Real-ESRGAN's published x4plus weights as ONNX, for a tile of any size (scripts/onnx.mjs gives it its tiles).
 
 The network is RRDBNet as Real-ESRGAN defines it (BSD-3-Clause): 23 blocks of three dense blocks.
 """
@@ -7,8 +7,6 @@ import sys
 import torch
 from torch import nn
 from torch.nn import functional as F
-
-INPUT = 256
 
 
 class Dense(nn.Module):
@@ -54,4 +52,10 @@ source, target = sys.argv[1:]
 model = RRDBNet()
 model.load_state_dict(torch.load(source, map_location="cpu", weights_only=True)["params_ema"], strict=True)
 model.eval()
-torch.onnx.export(model, (torch.zeros(1, 3, INPUT, INPUT),), target, input_names=["image"], output_names=["enlarged"], opset_version=17, dynamo=False)
+# Traced on a small tile, which keeps the export within a few GB of memory.
+sides = {2: "height", 3: "width"}
+with torch.no_grad():
+    torch.onnx.export(
+        model, (torch.zeros(1, 3, 64, 64),), target, input_names=["image"], output_names=["enlarged"],
+        dynamic_axes={"image": sides, "enlarged": sides}, opset_version=17, dynamo=False,
+    )

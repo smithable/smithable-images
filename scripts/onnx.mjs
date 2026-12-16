@@ -5,7 +5,7 @@ import sharp from "sharp";
 
 // CUDA 13 needs this driver or a newer one (NVIDIA's CUDA 13.0 release notes).
 const DRIVER = 580;
-// The enlargement model's fixed input: a tile and the surroundings it sees on each side, which are cut off again.
+// The enlargement model's input: a tile and the surroundings it sees on each side, which are cut off again.
 export const TILE = 192;
 export const PAD = 32;
 export const INPUT = TILE + 2 * PAD;

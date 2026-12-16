@@ -48,11 +48,6 @@ test("the tiles join without a seam or a shift, also at the picture's far edges"
   assert.ok(PAD > 0);
 });
 
-test("the exported model takes the tile the engine gives it", () => {
-  const script = readFileSync(join(HERE, "..", "docker", "pictures", "export_realesrgan.py"), "utf8");
-  assert.equal(Number(script.match(/^INPUT = (\d+)$/m)[1]), INPUT);
-});
-
 test("a stop is heard between tiles, and a broken value is no picture", async (t) => {
   const dir = folder(t), src = join(dir, "a.png"), dst = join(dir, "b.png");
   await sharp({ create: { width: 400, height: 10, channels: 3, background: "red" } }).png().toFile(src);
