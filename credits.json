@@ -68,6 +68,22 @@
     "evidence": "evidence/pixabay/1868925.json",
     "fetched": "2026-12-04"
   },
+  "ballet-dancers-en-pointe": {
+    "page": "https://pixabay.com/photos/ballet-shoes-ballerina-dance-999807/",
+    "author": "lynnea",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2015-10-21",
+    "evidence": "evidence/pixabay/999807.json",
+    "fetched": "2026-12-16"
+  },
+  "ballet-shoes-and-roses": {
+    "page": "https://pixabay.com/photos/ballet-shoes-to-dance-roses-2326987/",
+    "author": "anncapictures",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-05-19",
+    "evidence": "evidence/pixabay/2326987.json",
+    "fetched": "2026-12-16"
+  },
   "beach-sunset-p": {
     "page": "https://wordpress.org/photos/photo/2816a780a2/",
     "author": "Ariana Nuñez",
@@ -98,6 +114,29 @@
     "uploaded": "2016-11-16",
     "evidence": "evidence/pixabay/1829883.json",
     "fetched": "2026-12-15"
+  },
+  "billiards-eight-ball": {
+    "page": "https://pixabay.com/photos/pool-billiards-game-balls-colored-1274749/",
+    "author": "Gadini",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2016-03-23",
+    "evidence": "evidence/pixabay/1274749.json",
+    "fetched": "2026-12-16"
+  },
+  "billiards-green-table": {
+    "page": "https://commons.wikimedia.org/wiki/File:Billiards_table_1.JPG",
+    "author": "MarkBuckawicki",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fetched": "2026-12-16"
+  },
+  "billiards-red-felt-shot": {
+    "page": "https://pixabay.com/photos/billiards-bullet-meet-queue-449708/",
+    "author": "Thomas_C_Rosenthal",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2014-09-17",
+    "evidence": "evidence/pixabay/449708.json",
+    "fetched": "2026-12-16"
   },
   "boat-rowing-p": {
     "page": "https://pixabay.com/photos/boats-lake-haze-water-duckling-564922/",
@@ -1554,6 +1593,14 @@
     "licence": "CC0 1.0 (WordPress Photo Directory)",
     "evidence": "evidence/wordpress/7556441307.json",
     "fetched": "2026-11-18"
+  },
+  "sauna-amber-benches": {
+    "page": "https://pixabay.com/photos/sauna-leisure-time-finnish-sauna-2844863/",
+    "author": "KSchlott",
+    "licence": "CC0 1.0 (Pixabay, published before 2019-01-09)",
+    "uploaded": "2017-10-12",
+    "evidence": "evidence/pixabay/2844863.json",
+    "fetched": "2026-12-16"
   },
   "sauna-bucket": {
     "page": "https://pixabay.com/photos/sauna-relax-wooden-sauna-wellness-2886483/",

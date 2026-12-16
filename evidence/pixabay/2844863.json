@@ -1,0 +1,24 @@
+{
+  "pixabayId": 2844863,
+  "page": "https://pixabay.com/photos/sauna-leisure-time-finnish-sauna-2844863/",
+  "uploaded": "2017-10-12",
+  "uploadedFrom": "/photo/2017/10/12/15/26/sauna-2844863_150.jpg",
+  "rule": "uploaded before 2018-12-26 and id at most 3895010 (the licence changed 2019-01-09; README, Pixabay)",
+  "wayback": {
+    "asked": [
+      "https://pixabay.com/photos/sauna-leisure-time-finnish-sauna-2844863/",
+      "https://pixabay.com/en/sauna-leisure-time-finnish-sauna-2844863/"
+    ],
+    "snapshot": null
+  },
+  "author": "KSchlott",
+  "tags": "sauna, leisure time, finnish sauna, relax, wooden sauna, heat",
+  "size": {
+    "original": [
+      5690,
+      3400
+    ],
+    "fetched": "1280 px long side (largeImageURL)"
+  },
+  "fetched": "2026-12-16"
+}

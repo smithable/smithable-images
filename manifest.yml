@@ -4849,7 +4849,7 @@ images:
     style: photographs
     subject: boat-rowing
     pixabay: 564922
-    alt: "Three wooden rowing boats moored on a misty, mirror-still lake with a duck swimming by"
+    alt: "Four wooden rowing boats moored on a misty, mirror-still lake with a duck swimming by"
     tags: [hero, photo-real, boat, rowing, lake, mist, calm, water, fishing, nature]
   - id: misty-lake-marina-p
     kind: hero
@@ -11994,3 +11994,46 @@ images:
     photo-position: centre
     alt: "A small white dog with a topknot and grooming wraps, with a hand partly visible beside it"
     tags: [sample, pet grooming, dog grooming, dogs, pets, coat styling, grooming salon]
+  - id: sauna-amber-benches
+    kind: hero
+    style: photographs
+    subject: sauna-amber-benches
+    pixabay: 2844863
+    alt: "Tiered wooden sauna benches and a slatted heater guard in amber light"
+    tags: [hero, sauna, wellness, spa, Finnish sauna, sauna benches, timber interior]
+  - id: billiards-green-table
+    kind: hero
+    style: photographs
+    subject: billiards-green-table
+    photo: "https://commons.wikimedia.org/wiki/File:Billiards_table_1.JPG"
+    alt: "A cue and scattered pool balls on a green billiards table"
+    tags: [hero, billiards, pool, pool table, cue sports, recreation, billiards hall]
+  - id: billiards-red-felt-shot
+    kind: sample
+    style: photographs
+    subject: billiards-red-felt-shot
+    pixabay: 449708
+    alt: "A hand guiding a pool cue toward the white ball on red felt"
+    tags: [sample, billiards, pool, pool cue, red felt, cue sports, pool lesson]
+  - id: billiards-eight-ball
+    kind: sample
+    style: photographs
+    subject: billiards-eight-ball
+    pixabay: 1274749
+    alt: "A black eight ball with coloured pool balls behind it on green felt"
+    tags: [sample, billiards, pool, eight ball, pool balls, cue sports, recreation]
+  - id: ballet-shoes-and-roses
+    kind: sample
+    style: photographs
+    subject: ballet-shoes-and-roses
+    pixabay: 2326987
+    photo-position: centre
+    alt: "Pale satin ballet shoes beside orange and pink roses"
+    tags: [sample, ballet, dance, ballet shoes, pointe shoes, roses, dance recital]
+  - id: ballet-dancers-en-pointe
+    kind: hero
+    style: photographs
+    subject: ballet-dancers-en-pointe
+    pixabay: 999807
+    alt: "Ballet dancers' feet balanced en pointe on a parquet floor"
+    tags: [hero, ballet, dance, pointe shoes, ballet class, dance studio, parquet]
