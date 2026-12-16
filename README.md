@@ -94,6 +94,12 @@ Uploads and visual review remain separate steps.
 
 `scripts/cutout.mjs` cuts the object out of each picture whose manifest entry says `cutout: true`, with a local model (BiRefNet lite, MIT), into `images/cutouts/`. A picture whose object runs off the frame is refused. The model's weights are a file you put on the machine (`~/.local/share/smithable/models/birefnet-lite.onnx`, or `CUTOUT_WEIGHTS`); nothing is downloaded. It runs on the optional `onnxruntime-node` package, takes up to half a minute a picture and about 7 GB of memory, so it is not run beside another heavy job. Cut-outs are not uploaded.
 
+When the library crop clips the subject, the manifest can pin a wider local
+input with `cutout-source-sha256`. Put that WebP in
+`images/cutout-inputs/<sha256>.webp`. The cut-out tool verifies the hash and
+tracks the result against those bytes as a separate asset associated with the
+library photograph.
+
 ```sh
 node scripts/cutout.mjs --dry-run    # what is still to cut
 node scripts/cutout.mjs --limit 12   # the next 12, one at a time; a rerun skips what is done

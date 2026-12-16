@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import sharp from "sharp";
-import { checkWeights, cutOut, limitOf, maskOf, queue, rowsOf, refusal, shrink, weightsPath } from "./cutout.mjs";
+import { checkWeights, cutOut, cutoutInput, limitOf, maskOf, queue, rowsOf, refusal, shrink, weightsPath } from "./cutout.mjs";
 
 const SIZE = 1024;
 // A model that marks a box (in shares of the frame) as the object, as logits.
@@ -78,6 +78,25 @@ test("the weights are a named file with the expected sha256, never fetched", asy
 test("only marked entries without a result are cut", () => {
   const entries = [{ id: "b", sha256: "2", cutout: true }, { id: "a", sha256: "1", cutout: true }, { id: "plain", sha256: "3" }, { id: "done", sha256: "4", cutout: true }];
   assert.deepEqual(queue(entries, [{ id: "done", sha256: "4", status: "refused" }, { id: "other", sha256: "1" }]).map((e) => e.id), ["a", "b"]);
+});
+
+test("a pinned full-frame input is used instead of the library crop and tracked by its own hash", async (t) => {
+  const root = folder(t), input = readFileSync(await picture(t));
+  const entry = { id: "red", kind: "sample", sha256: "library-crop", cutout: true };
+  assert.equal(cutoutInput(root, entry).file, join(root, "images", "sample", "red.webp"));
+  const sha256 = createHash("sha256").update(input).digest("hex");
+  assert.throws(() => cutoutInput(root, entry, "../other.webp"), /must be a SHA-256 hash/);
+  assert.throws(() => cutoutInput(root, entry, sha256), /put the full-frame cut-out input/);
+  const dir = join(root, "images", "cutout-inputs");
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `${sha256}.webp`);
+  writeFileSync(file, "wrong picture");
+  assert.throws(() => cutoutInput(root, entry, sha256), /does not match/);
+  writeFileSync(file, input);
+  const selected = cutoutInput(root, entry, sha256);
+  assert.deepEqual(selected, { ...entry, file, sha256 });
+  assert.deepEqual(queue([selected], [{ id: "red", sha256: entry.sha256 }]), [selected]);
+  assert.deepEqual(queue([selected], [{ id: "red", sha256 }]), []);
 });
 
 test("a cut-short result line is left out, and a bad limit refused", () => {
