@@ -12046,8 +12046,6 @@ images:
     style: photographs
     subject: ballet-shoes-and-roses
     pixabay: 2326987
-    cutout: true
-    cutout-source-sha256: a81e012c29aa0f8ac7506c1f422fc08092cb6a249f5acc661372dd08d40a96fc
     photo-position: centre
     alt: "Pale satin ballet shoes beside orange and pink roses"
     tags: [sample, ballet, dance, ballet shoes, pointe shoes, roses, dance recital]
