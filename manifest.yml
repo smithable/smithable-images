@@ -2883,6 +2883,62 @@ images:
     prompt-style: product
     alt: "A teak sideboard with two doors and four drawers against a white wall"
     tags: [sample, furniture, sideboard, second-hand, indoor]
+  # The marketplace starter's pictures, redone as an ordinary seller would take them (T4019, Johan's
+  # notes of 2026-12-17): the item the subject, some wear, ordinary things lying around.
+  - id: market-books-3
+    kind: sample
+    style: lifelike
+    subject: market-books-3
+    model: gpt-image-2
+    prompt: "Three old cloth-bound books, a little faded and worn at the corners, lying in a slightly crooked stack on a scratched wooden coffee table in a living room, photographed from above and close by their seller with a phone. A coffee mug, a pair of reading glasses and a TV remote lie beside them. The covers and spines are plain and worn smooth, with no lettering that can be read. The books fill most of the picture."
+    prompt-style: listing
+    alt: "Three old cloth-bound books in a stack on a worn coffee table"
+    tags: [sample, books, second-hand, indoor, old]
+  - id: market-rowboat-3
+    kind: sample
+    style: lifelike
+    subject: market-rowboat-3
+    model: gpt-image-2
+    prompt: "A used wooden rowing boat with three thwarts, its varnish worn and flaking, moored at a weathered wooden jetty on an overcast day, photographed slightly crooked by its seller with a phone. A coil of rope, a plastic bucket and a pair of oars lie on the planks beside it, and a bit of green weed clings to the waterline. The whole boat is in the frame and is the subject."
+    prompt-style: listing
+    alt: "A worn wooden rowing boat moored at a jetty with a rope and a bucket beside it"
+    tags: [sample, boat, rowing, sea, lake, outdoor, second-hand]
+  - id: market-laptop-4
+    kind: sample
+    style: lifelike
+    subject: market-laptop-4
+    model: gpt-image-2
+    prompt: "A used silver laptop, open and switched on, on a wooden kitchen table in a home, photographed close and straight on by its seller with a phone. Its screen shows a plain blue desktop with a column of seven generic rounded-square icons in different colors on the left and a plain dark bar along the bottom; the icons have no pictures of any known program, no logos and no readable text. A charger cable and a coffee mug lie beside it. The whole laptop fills most of the picture."
+    prompt-style: listing
+    alt: "A silver laptop open on a kitchen table, its screen showing a blue desktop with a few icons"
+    tags: [sample, laptop, computer, electronics, second-hand, indoor]
+  - id: market-toys-3
+    kind: sample
+    style: lifelike
+    subject: market-toys-3
+    model: gpt-image-2
+    prompt: "Three small oiled-wood pull-along toys on wheels, a car, a star and a duck, standing in a row on a wooden floor in a child's room, photographed close from slightly above by their seller with a phone. A stuffed rabbit and a few wooden blocks lie scattered on the floor behind them. The three toys are the sharp subject and fill most of the picture."
+    prompt-style: listing
+    alt: "A wooden pull-along car, star and duck in a row on a floor"
+    tags: [sample, toys, kids, wood, second-hand, indoor]
+  - id: market-city-bike-3
+    kind: sample
+    style: lifelike
+    subject: market-city-bike-3
+    model: gpt-image-2
+    prompt: "A used black city bicycle with mudguards, a chain guard and a kickstand, standing on a gravel drive against a house wall, photographed from the side by its seller with a phone, the whole bike in the frame and filling most of it. A watering can, a garden hose and a few flowerpots stand near the wall. Overcast daylight, no sunset."
+    prompt-style: listing
+    alt: "A black city bike with mudguards on a gravel drive by a house wall"
+    tags: [sample, bike, bicycle, vehicle, second-hand, outdoor]
+  - id: market-lamp-3
+    kind: sample
+    style: lifelike
+    subject: market-lamp-3
+    model: gpt-image-2
+    prompt: "A used green metal floor lamp with a tilting shade, switched off, standing in the corner of a living room next to an armchair and a bookshelf, photographed by its seller with a phone from a few steps back so that the whole lamp, from its foot to the shade, is in the frame and is the clear subject. A throw blanket and a stack of magazines lie on the armchair."
+    prompt-style: listing
+    alt: "A green metal floor lamp in a living room corner next to an armchair"
+    tags: [sample, lamp, lighting, furniture, second-hand, indoor]
   # The marketplace starter (Torget): second-hand things staged as a seller's photos, one or two each.
   - id: market-sideboard-1-b
     kind: sample
