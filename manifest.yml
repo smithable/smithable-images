@@ -46,6 +46,13 @@ defaults:
       surroundings (a home, a garage, a garden, a street). People in the background, a hand or a foot at
       the edge are fine and look natural. Everything physically plausible and of today. No text, no signs,
       no logos, no brands, no watermark.
+    # As listing, for a picture whose prompt names a text that must be readable (a book's title).
+    listing-titled: >-
+      Photograph of a second-hand item for sale, as a person takes it for a listing: natural daylight,
+      warm and lively colors, the item the clear subject, shown in full and in focus, in everyday
+      surroundings. Everything physically plausible and of today. The only text in the picture is the
+      text the prompt names, spelled exactly as given and sharp; no other text, no signs, no logos, no
+      brands, no watermark.
     # Marks are drawn as is, with no tile behind them, on a white page and in a dark shell alike.
     logo: >-
       A professional brand mark as a design studio would draw it for a real company: geometric
@@ -2939,6 +2946,35 @@ images:
     prompt-style: listing
     alt: "A green metal floor lamp in a living room corner next to an armchair"
     tags: [sample, lamp, lighting, furniture, second-hand, indoor]
+  # Round three of T4019 (Johan's notes of 2026-12-18): one book with a made-up title, a sideboard that
+  # is lived in; the laptop's screen was made first and given to the second request (see evidence/t4019).
+  - id: market-books-4
+    kind: sample
+    style: lifelike
+    subject: market-books-4
+    model: gpt-image-2
+    prompt: "One old cloth-bound book, faded and worn at the corners and spine, lying on a scratched wooden coffee table in a living room, photographed from above and close by its seller with a phone, a little crooked. The dark green cloth cover has its title in worn gilt capital letters on the front: A BOATMAN'S YEAR, spelled exactly so, with no other lettering. A coffee mug, a pair of reading glasses and a TV remote lie beside it. The book fills most of the picture."
+    prompt-style: listing-titled
+    alt: "An old green cloth-bound book titled A Boatman's Year on a worn coffee table"
+    tags: [sample, books, second-hand, indoor, old]
+  - id: market-sideboard-4
+    kind: sample
+    style: lifelike
+    subject: market-sideboard-4
+    model: gpt-image-2
+    prompt: "A used mid-century teak sideboard with a door at each end and four drawers in the middle, on short tapered legs, against a slightly scuffed wall in a living room, photographed straight on by its seller with a phone, a little crooked. Its top is scratched with a pale ring from a mug, and ordinary things stand on it: a houseplant, a stack of post, a small lamp and two framed landscape photographs with no people in them. A basket and the edge of a rug are on the floor beside it. The whole piece is in the frame."
+    prompt-style: listing
+    alt: "A worn teak sideboard in a living room with a plant, a lamp and photographs on top"
+    tags: [sample, furniture, sideboard, second-hand, indoor]
+  - id: market-laptop-5
+    kind: sample
+    style: lifelike
+    subject: market-laptop-5
+    model: gpt-image-2
+    prompt: "A used silver laptop, open and switched on, on a wooden kitchen table in a home, photographed close and straight on by its seller with a phone. Its screen shows the desktop picture given with this request, unchanged. A charger cable and a coffee mug lie beside it. The whole laptop fills most of the picture."
+    prompt-style: listing
+    alt: "A silver laptop open on a kitchen table, its screen showing a desktop with a few icons"
+    tags: [sample, laptop, computer, electronics, second-hand, indoor]
   # The marketplace starter (Torget): second-hand things staged as a seller's photos, one or two each.
   - id: market-sideboard-1-b
     kind: sample
