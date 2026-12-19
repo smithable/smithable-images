@@ -138,7 +138,7 @@ export function cutoutInput(root, entry, sourceHash) {
   if (typeof sourceHash !== "string" || !/^[a-f0-9]{64}$/.test(sourceHash))
     throw new Error(`${entry.id}: cutout-source-sha256 must be a SHA-256 hash`);
   const file = join(root, "images", "cutout-inputs", `${sourceHash}.webp`);
-  if (!existsSync(file)) throw new Error(`${entry.id}: put the full-frame cut-out input at ${file}`);
+  if (!existsSync(file)) return { ...entry, error: "missing pinned cut-out input" };
   if (createHash("sha256").update(readFileSync(file)).digest("hex") !== sourceHash)
     throw new Error(`${entry.id}: cut-out input does not match its SHA-256 hash`);
   return { ...entry, file, sha256: sourceHash };
@@ -149,7 +149,7 @@ export function libraryEntries(only, root = ROOT) {
   const marked = new Map(parse(readFileSync(join(root, "manifest.yml"), "utf8")).images.filter((m) => m.cutout === true).map((m) => [m.id, m]));
   return index.filter((x) => marked.has(x.id) && (!only || only.includes(x.id)))
     .map((x) => cutoutInput(root, { ...x, cutout: true }, marked.get(x.id)["cutout-source-sha256"]))
-    .filter((x) => existsSync(x.file));
+    .filter((x) => x.error || existsSync(x.file));
 }
 
 // The real model.
@@ -177,7 +177,14 @@ async function main() {
   const text = existsSync(RESULTS) ? readFileSync(RESULTS, "utf8") : "";
   const rows = rowsOf(text);
   const only = arg("--only")?.split(",");
-  const todo = queue(libraryEntries(only), rows).slice(0, limitOf(process.argv));
+  const entries = libraryEntries(only);
+  const missing = entries.filter((e) => e.error);
+  for (const e of missing) console.error(`error ${JSON.stringify([e.kind, e.id])}: ${e.error}`);
+  if (missing.length) {
+    console.error(`${missing.length} pinned cut-out input(s) missing; work is incomplete.`);
+    process.exitCode = 1;
+  }
+  const todo = queue(entries.filter((e) => !e.error), rows).slice(0, limitOf(process.argv));
   console.log(`${todo.length} to cut out`);
   if (process.argv.includes("--dry-run")) return todo.forEach((e) => console.log(e.kind, e.id));
   if (!todo.length) return;

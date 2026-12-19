@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
 import test from "node:test";
 import sharp from "sharp";
-import { checkWeights, cutOut, cutoutInput, limitOf, maskOf, queue, rowsOf, refusal, shrink, weightsPath } from "./cutout.mjs";
+import { checkWeights, cutEntry, cutOut, cutoutInput, libraryEntries, limitOf, maskOf, queue, rowsOf, refusal, shrink, weightsPath } from "./cutout.mjs";
 
 const SIZE = 1024;
 // A model that marks a box (in shares of the frame) as the object, as logits.
@@ -86,7 +87,7 @@ test("a pinned full-frame input is used instead of the library crop and tracked 
   assert.equal(cutoutInput(root, entry).file, join(root, "images", "sample", "red.webp"));
   const sha256 = createHash("sha256").update(input).digest("hex");
   assert.throws(() => cutoutInput(root, entry, "../other.webp"), /must be a SHA-256 hash/);
-  assert.throws(() => cutoutInput(root, entry, sha256), /put the full-frame cut-out input/);
+  assert.deepEqual(cutoutInput(root, entry, sha256), { ...entry, error: "missing pinned cut-out input" });
   const dir = join(root, "images", "cutout-inputs");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, `${sha256}.webp`);
@@ -97,6 +98,35 @@ test("a pinned full-frame input is used instead of the library crop and tracked 
   assert.deepEqual(selected, { ...entry, file, sha256 });
   assert.deepEqual(queue([selected], [{ id: "red", kind: "sample", sha256: entry.sha256 }]), [selected]);
   assert.deepEqual(queue([selected], [{ id: "red", kind: "sample", sha256 }]), []);
+});
+
+test("missing pinned input is reported while a later verified input remains usable", async (t) => {
+  const root = folder(t), input = readFileSync(await picture(t));
+  const good = createHash("sha256").update(input).digest("hex"), absent = "a".repeat(64);
+  const file = join(root, "images", "cutout-inputs", `${good}.webp`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, input);
+  writeFileSync(join(root, "index.json"), JSON.stringify([{ id: "first", kind: "sample" }, { id: "later", kind: "sample" }]));
+  writeFileSync(join(root, "manifest.yml"), `images:\n  - id: first\n    cutout: true\n    cutout-source-sha256: ${absent}\n  - id: later\n    cutout: true\n    cutout-source-sha256: ${good}\n`);
+  const entries = libraryEntries(undefined, root);
+  assert.equal(entries[0].error, "missing pinned cut-out input");
+  assert.equal(entries[1].sha256, good);
+  const out = join(root, "output");
+  assert.equal((await cutEntry(entries[1], box(0.25, 0.25, 0.75, 0.75), out)).status, "done");
+  assert.ok(existsSync(join(out, "sample", "later.webp")));
+  cpSync(resolve("scripts"), join(root, "scripts"), { recursive: true });
+  symlinkSync(resolve("node_modules"), join(root, "node_modules"), "dir");
+  const run = spawnSync(process.execPath, [join(root, "scripts", "cutout.mjs"), "--dry-run"], { encoding: "utf8" });
+  assert.equal(run.status, 1, run.stderr);
+  assert.match(run.stderr, /first.*missing pinned cut-out input/);
+  assert.match(run.stderr, /1 pinned cut-out input\(s\) missing; work is incomplete/);
+  assert.match(run.stdout, /sample later/);
+  writeFileSync(join(root, "images", "cutout-inputs", `${absent}.webp`), "wrong");
+  assert.throws(() => libraryEntries(undefined, root), /does not match its SHA-256 hash/);
+  writeFileSync(join(root, "manifest.yml"), `images:\n  - id: first\n    cutout: true\n    cutout-source-sha256: ${good}\n  - id: later\n    cutout: true\n    cutout-source-sha256: ${good}\n`);
+  assert.deepEqual(libraryEntries(undefined, root).map((e) => e.sha256), [good, good]);
+  const complete = spawnSync(process.execPath, [join(root, "scripts", "cutout.mjs"), "--dry-run"], { encoding: "utf8" });
+  assert.equal(complete.status, 0, complete.stderr);
 });
 
 test("a cut-short result line is left out, and a bad limit refused", () => {
