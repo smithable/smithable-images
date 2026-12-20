@@ -26,7 +26,7 @@ import { Readable } from "node:stream";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { parse } from "yaml";
-import { commonsFile, UA } from "./commons.mjs";
+import { commonsFile, UA, validCommonsPhoto } from "./commons.mjs";
 import { assertGeneratedWebp, backfillGeneratedWebp, encodedPicture } from "./image-provenance.mjs";
 import { CUTOFF, LICENCE_CHANGE, refusal, THRESHOLD_ID, uploadDate, wayback } from "./pixabay.mjs";
 import { isPhotoId, pageOf, readPhotoPage } from "./wordpress.mjs";
@@ -102,18 +102,6 @@ const withdrawn = new Map((manifest.withdrawn ?? []).map((w) => [w.id, w]));
 for (const w of manifest.withdrawn ?? []) {
   if (typeof w.id !== "string" || typeof w.reason !== "string" || !w.reason) throw new Error(`withdrawn: each needs an id and a reason`);
   if (manifest.images.some((e) => e.id === w.id)) throw new Error(`withdrawn: ${w.id} is still among the images`);
-}
-
-// commonsFile accepts a File: title or a Commons /wiki/ page, not a bare title or another URL. MediaWiki forbids # < > [ ] { | } in a title
-// (and ? starts a query in a page address), so such a title is refused here, before any network access.
-function validCommonsPhoto(photo) {
-  if (typeof photo !== "string") return false;
-  try {
-    const title = decodeURIComponent(photo.replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\//, ""));
-    return /^File:[^\s?#<>[\]{|}][^?#<>[\]{|}]*$/i.test(title) && !/[\x00-\x1f\x7f]/.test(title);
-  } catch {
-    return false;
-  }
 }
 
 const entries = manifest.images.map((e) => {
