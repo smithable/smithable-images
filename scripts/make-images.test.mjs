@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { validCommonsPhoto } from "./commons.mjs";
 
 function fixture(t, photo, kind = "sample") {
   const root = mkdtempSync(join(tmpdir(), "make-images-photo-"));
@@ -25,38 +26,31 @@ globalThis.fetch = async (url) => {
   return { root, run };
 }
 
-test("Commons title validation is identical offline for dry runs and imports", async (t) => {
-  for (const photo of ["File:Test.jpg", "https://commons.wikimedia.org/wiki/File:Test.jpg", "https://commons.wikimedia.org/wiki/File%3ATest.jpg"]) {
-    const { root, run } = fixture(t, photo);
-    await sharp({ create: { width: 30, height: 20, channels: 3, background: "#789" } }).png().toFile(join(root, "source.png"));
-    assert.equal(run("--dry-run").status, 0, photo);
-    const imported = run("--index");
-    assert.equal(imported.status, 0, `${photo}: ${imported.stderr}`);
-  }
-  for (const photo of ["Test.jpg", "https://example.org/wiki/File:Test.jpg", "https://commons.wikimedia.org/wiki/Test.jpg", "File:%zz"]) {
-    const { run } = fixture(t, photo);
-    for (const mode of ["--dry-run", "--index"]) {
-      const result = run(mode);
-      assert.notEqual(result.status, 0, photo);
-      assert.match(result.stderr, /photo must be a Commons File: title/);
-      assert.doesNotMatch(result.stderr, /unexpected network request/);
-    }
-  }
+test("which Commons titles are accepted, without starting anything", () => {
+  for (const photo of ["File:Test.jpg", "https://commons.wikimedia.org/wiki/File:Test.jpg", "https://commons.wikimedia.org/wiki/File%3ATest.jpg", "File:Cafe (interior), 2019 - 1.jpg", "File:A_B-C.d.jpg"])
+    assert.equal(validCommonsPhoto(photo), true, photo);
+  for (const photo of [
+    "Test.jpg", "https://example.org/wiki/File:Test.jpg", "https://commons.wikimedia.org/wiki/Test.jpg", "File:%zz", "File:", "File: A.jpg", undefined, 3,
+    // Characters MediaWiki prohibits in a title (T4385), also percent-encoded in a page address, and a query or fragment.
+    "File:A|B.jpg", "File:A<B.jpg", "File:A>B.jpg", "File:A[B].jpg", "File:A{B}.jpg", "File:A#B.jpg", "File:A?B.jpg", "File:|A.jpg",
+    "https://commons.wikimedia.org/wiki/File:A%7CB.jpg", "https://commons.wikimedia.org/wiki/File:A%5BB%5D.jpg",
+  ])
+    assert.equal(validCommonsPhoto(photo), false, String(photo));
 });
 
-test("titles with characters MediaWiki prohibits are refused offline, also when percent-encoded", async (t) => {
-  // One dry run each: the check is the same entries map as the import's (the test above).
-  for (const photo of ["File:A|B.jpg", "File:A<B.jpg", "File:A>B.jpg", "File:A[B].jpg", "File:A{B}.jpg", "File:A#B.jpg", "File:A?B.jpg", "https://commons.wikimedia.org/wiki/File:A%7CB.jpg", "https://commons.wikimedia.org/wiki/File:A%5BB%5D.jpg", "File:|A.jpg"]) {
-    const { run } = fixture(t, photo);
-    const result = run("--dry-run");
-    assert.notEqual(result.status, 0, photo);
-    assert.match(result.stderr, /photo must be a Commons File: title/, photo);
-    assert.doesNotMatch(result.stderr, /unexpected network request/, photo);
-  }
-  // Ordinary punctuation in a real title is still fine.
-  for (const photo of ["File:Cafe (interior), 2019 - 1.jpg", "File:A_B-C.d.jpg"]) {
-    const { run } = fixture(t, photo);
-    assert.equal(run("--dry-run").status, 0, photo);
+test("make-images applies that check to dry runs and imports alike, before any network access", async (t) => {
+  // Two subprocess pairs only: the table above is the rule, this is that both modes call it.
+  const good = fixture(t, "File:Test.jpg");
+  await sharp({ create: { width: 30, height: 20, channels: 3, background: "#789" } }).png().toFile(join(good.root, "source.png"));
+  assert.equal(good.run("--dry-run").status, 0);
+  const imported = good.run("--index");
+  assert.equal(imported.status, 0, imported.stderr);
+  const { run } = fixture(t, "File:A|B.jpg");
+  for (const mode of ["--dry-run", "--index"]) {
+    const result = run(mode);
+    assert.notEqual(result.status, 0, mode);
+    assert.match(result.stderr, /photo must be a Commons File: title/);
+    assert.doesNotMatch(result.stderr, /unexpected network request/);
   }
 });
 

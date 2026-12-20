@@ -31,6 +31,18 @@ export function commonsLicence(meta = {}) {
   return { ok: free && !restricted && !copiedFrom, name, author, restricted, copiedFrom, url: value("LicenseUrl") };
 }
 
+// commonsFile accepts a File: title or a Commons /wiki/ page, not a bare title or another URL. MediaWiki forbids # < > [ ] { | } in a title
+// (and ? starts a query in a page address), so such a title is refused here, before any network access.
+export function validCommonsPhoto(photo) {
+  if (typeof photo !== "string") return false;
+  try {
+    const title = decodeURIComponent(photo.replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\//, ""));
+    return /^File:[^\s?#<>[\]{|}][^?#<>[\]{|}]*$/i.test(title) && !/[\x00-\x1f\x7f]/.test(title);
+  } catch {
+    return false;
+  }
+}
+
 /** One file's page, URL (scaled by Commons to `width` when given), size and licence, from its
  * Commons page URL or "File:…" title. */
 export async function commonsFile(page, width) {
