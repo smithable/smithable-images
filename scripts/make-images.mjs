@@ -104,9 +104,21 @@ for (const w of manifest.withdrawn ?? []) {
   if (manifest.images.some((e) => e.id === w.id)) throw new Error(`withdrawn: ${w.id} is still among the images`);
 }
 
+// commonsFile accepts a File: title or a Commons /wiki/ page, not a bare title or another URL.
+function validCommonsPhoto(photo) {
+  if (typeof photo !== "string") return false;
+  try {
+    const title = decodeURIComponent(photo.replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\//, ""));
+    return /^File:[^\s?#][^?#]*$/i.test(title) && !/[\x00-\x1f\x7f]/.test(title);
+  } catch {
+    return false;
+  }
+}
+
 const entries = manifest.images.map((e) => {
   if (!KINDS[e.kind]) throw new Error(`${e.id}: unknown kind ${e.kind}`);
   if ([e.prompt, e.from, e.photo, e.pixabay, e.wordpress].filter(Boolean).length !== 1) throw new Error(`${e.id}: give one of prompt, from, photo, pixabay or wordpress`);
+  if (e.photo !== undefined && !validCommonsPhoto(e.photo)) throw new Error(`${e.id}: photo must be a Commons File: title or https://commons.wikimedia.org/wiki/File: page URL`);
   if (e.wordpress !== undefined && !isPhotoId(e.wordpress)) throw new Error(`${e.id}: wordpress is the photo's id, the ten hex digits in its page address`);
   if (e.pixabay !== undefined && !(Number.isInteger(e.pixabay) && e.pixabay > 0)) throw new Error(`${e.id}: pixabay is the picture's id, a number`);
   if (photographed(e) && KINDS[e.kind].transparent) throw new Error(`${e.id}: a photo is a hero or a sample, not a ${e.kind}`);
@@ -241,8 +253,13 @@ async function store(e, input) {
   const kind = KINDS[e.kind];
   mkdirSync(dirname(e.file), { recursive: true });
   if (kind.transparent) input = await clearHaze(input);
+  const meta = photographed(e) ? await sharp(input).metadata() : null;
+  const turned = meta && meta.orientation >= 5 && meta.orientation <= 8;
+  const width = turned ? meta.height : meta?.width, height = turned ? meta.width : meta?.height;
+  const units = meta && Math.floor(Math.min(width / 3, height / 2, kind.long / 3));
+  if (meta && (!Number.isFinite(units) || units < 1)) throw new Error(`${e.id}: photo is too small to crop to 3:2`);
   const resize = photographed(e)
-    ? { width: kind.long, height: Math.round((kind.long * 2) / 3), fit: "cover", position: e["photo-position"] ?? "attention", withoutEnlargement: true }
+    ? { width: units * 3, height: units * 2, fit: "cover", position: e["photo-position"] ?? "attention", withoutEnlargement: true }
     : { width: longOf(e), height: longOf(e), fit: e.shape === "square" ? "cover" : "inside", position: "attention", withoutEnlargement: true };
   const output = sharp(input)
     .rotate()
