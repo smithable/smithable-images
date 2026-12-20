@@ -44,6 +44,22 @@ test("Commons title validation is identical offline for dry runs and imports", a
   }
 });
 
+test("titles with characters MediaWiki prohibits are refused offline, also when percent-encoded", async (t) => {
+  // One dry run each: the check is the same entries map as the import's (the test above).
+  for (const photo of ["File:A|B.jpg", "File:A<B.jpg", "File:A>B.jpg", "File:A[B].jpg", "File:A{B}.jpg", "File:A#B.jpg", "File:A?B.jpg", "https://commons.wikimedia.org/wiki/File:A%7CB.jpg", "https://commons.wikimedia.org/wiki/File:A%5BB%5D.jpg", "File:|A.jpg"]) {
+    const { run } = fixture(t, photo);
+    const result = run("--dry-run");
+    assert.notEqual(result.status, 0, photo);
+    assert.match(result.stderr, /photo must be a Commons File: title/, photo);
+    assert.doesNotMatch(result.stderr, /unexpected network request/, photo);
+  }
+  // Ordinary punctuation in a real title is still fine.
+  for (const photo of ["File:Cafe (interior), 2019 - 1.jpg", "File:A_B-C.d.jpg"]) {
+    const { run } = fixture(t, photo);
+    assert.equal(run("--dry-run").status, 0, photo);
+  }
+});
+
 test("photo crops are 3:2 and bounded by the source and kind limit", async (t) => {
   for (const [width, height, kind, expected] of [
     [900, 488, "sample", [732, 488]], [1280, 765, "hero", [1146, 764]],

@@ -104,12 +104,13 @@ for (const w of manifest.withdrawn ?? []) {
   if (manifest.images.some((e) => e.id === w.id)) throw new Error(`withdrawn: ${w.id} is still among the images`);
 }
 
-// commonsFile accepts a File: title or a Commons /wiki/ page, not a bare title or another URL.
+// commonsFile accepts a File: title or a Commons /wiki/ page, not a bare title or another URL. MediaWiki forbids # < > [ ] { | } in a title
+// (and ? starts a query in a page address), so such a title is refused here, before any network access.
 function validCommonsPhoto(photo) {
   if (typeof photo !== "string") return false;
   try {
     const title = decodeURIComponent(photo.replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\//, ""));
-    return /^File:[^\s?#][^?#]*$/i.test(title) && !/[\x00-\x1f\x7f]/.test(title);
+    return /^File:[^\s?#<>[\]{|}][^?#<>[\]{|}]*$/i.test(title) && !/[\x00-\x1f\x7f]/.test(title);
   } catch {
     return false;
   }
