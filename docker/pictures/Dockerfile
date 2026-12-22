@@ -22,7 +22,7 @@ RUN python fetch.py cfb5315b87f812d8d91194075eb4aab3cbfd97a932f2b56c9bfa41e36087
 
 FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS packages
 WORKDIR /app
-RUN npm install --global pnpm@12.6.0
+RUN npm install --global pnpm@12.30.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --config.node-linker=hoisted \
   && cd node_modules/onnxruntime-node/bin/napi-v6 && rm -rf darwin win32 linux/arm64
