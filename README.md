@@ -153,6 +153,10 @@ Pictures taken out of the library. They are gone from the index and from every v
 withdrawal, so no new app gets them. Apps already made keep their copies, and the served files stay
 in the bucket: `--upload` never deletes an id listed under `withdrawn:` in the manifest.
 
+The engine's starters carry pictures of this library, so the engine keeps its own list of withdrawn
+files. `scripts/withdrawn-starters.test.mjs` compares it with `withdrawn:` here: a withdrawal's
+pull request stays red, with the lines to add, until the engine's main has them.
+
 | Id | Reason | Withdrawn |
 | - | - | - |
 | market-table-chairs-p | a Commons copy of an Unsplash picture: its CC0 rests on that site's word | 2026-11-18 (T933) |
