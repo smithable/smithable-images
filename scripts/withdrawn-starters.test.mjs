@@ -22,7 +22,7 @@ function withdrawnFiles(ids, versions) {
 
 /** The hashes on the engine's list: the keys of its WITHDRAWN alone, one a line, no comment. */
 function listed(source) {
-  const block = /^const WITHDRAWN\b[^=]*= \{$([\s\S]*?)^\};$/m.exec(source)?.[1];
+  const block = /^const WITHDRAWN\b[^=]*= \{$([\s\S]*?)^\};$/m.exec(source.replace(/\/\*[\s\S]*?\*\//g, ""))?.[1];
   assert.ok(block !== undefined, `the engine's ${FILE} has its WITHDRAWN list; if it moved, name the new place here`);
   return new Set([...block.matchAll(/^\s*["']?([0-9a-f]{64})["']?\s*:/gm)].map((m) => m[1]));
 }
@@ -61,6 +61,9 @@ test("a withdrawn picture is known by every file it was served as, a present one
 const WITHDRAWN: Record<string, string> = {
   ${hash("a")}: "gone",
   // "${hash("d")}": "gone",
+  /*
+  "${hash("d")}": "gone",
+  */
   '${hash("b")}' : 'another name for the same file',
 };
 `);
