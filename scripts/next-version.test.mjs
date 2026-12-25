@@ -63,6 +63,7 @@ function library(t, live, { meanwhile } = {}) {
   json("index.json", index);
   json("uploaded.json", {});
   json("site/images/latest.json", { version: live, index: `versions/${live}.json` });
+  json("site/images/index.json", live === "2026-01-02.2" ? index : [old]);
   if (existsSync(join(root, `versions/${live}.json`))) cpSync(join(root, `versions/${live}.json`), join(root, `site/images/versions/${live}.json`));
   writeFileSync(join(root, "manifest.yml"), `images:\n${index.map((p) => `  - {id: ${p.id}, kind: hero, from: ${p.id}.png, alt: ${p.id}, tags: [hero]}\n`).join("")}`);
   writeFileSync(join(root, "fetch.mjs"), `import { readFileSync } from "node:fs";
@@ -72,7 +73,8 @@ globalThis.fetch = async (url) => new Response(readFileSync(${JSON.stringify(joi
   writeFileSync(join(root, "bin/aws"), `#!/bin/sh
 for last; do :; done
 if [ "$1 $2 $last" = "s3 cp -" ]; then cat "${root}/site/\${3#s3://a-bucket/}"; exit; fi
-mark=$(cksum < "${root}/site/images/latest.json" | tr -d ' ')
+case "$*" in *images/index.json*) file=index.json;; *) file=latest.json;; esac
+mark=$(cksum < "${root}/site/images/$file" | tr -d ' ')
 if [ "$2" = head-object ]; then echo "$mark"; exit; fi
 case "$*" in *--if-match*) case "$*" in *"--if-match $mark "*) ;; *) echo PreconditionFailed >&2; exit 1;; esac;; esac
 echo "$@" >> "${root}/sent.txt"
@@ -134,4 +136,14 @@ test("--publish never moves the pointer of someone who published meanwhile", (t)
   const { run, sent } = library(t, "2026-01-01.1", { meanwhile: "2026-01-04.1" });
   assert.match(run().stderr, /latest\.json is left as it is \(PreconditionFailed\)/);
   assert.ok(!sent().some((s) => /latest|index\.json/.test(s.key)));
+});
+
+test("--publish puts an index right that an interrupted run left behind", (t) => {
+  const { root, run, sent } = library(t, "2026-01-02.2");
+  writeFileSync(join(root, "site/images/index.json"), "[]");
+  assert.match(run("--dry-run").stdout, /another images\/index\.json/);
+  assert.deepEqual(sent(), []);
+  const real = run();
+  assert.equal(real.status, 0, real.stderr);
+  assert.deepEqual(sent().map((s) => s.key), ["images/index.json"]);
 });

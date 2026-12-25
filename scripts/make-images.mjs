@@ -917,14 +917,31 @@ async function publish(dry) {
     if (got.status !== 0) throw new Error(`${key}: ${String(got.stderr).trim()}`);
     return Buffer.from(got.stdout);
   };
-  // The pointer's own mark, taken before it is read: it is replaced only while it still has it.
-  const mark = dry ? undefined : spawnSync("aws", ["s3api", "head-object", "--bucket", bucket, "--key", "images/latest.json", "--query", "ETag", "--output", "text"], { env, encoding: "utf8" });
-  if (mark && (mark.status !== 0 || !mark.stdout.trim())) throw new Error(`images/latest.json: ${mark.stderr.trim() || "no ETag"}`);
+  // The marks (ETags) of the two files that are replaced, taken before they are read: each is put only
+  // while it still has its mark, which the bucket itself checks, so two publishing at once cannot mix.
+  const markOf = (key) => {
+    if (dry) return undefined;
+    const head = spawnSync("aws", ["s3api", "head-object", "--bucket", bucket, "--key", key, "--query", "ETag", "--output", "text"], { env, encoding: "utf8" });
+    if (head.status !== 0 || !head.stdout.trim()) throw new Error(`${key}: ${head.stderr.trim() || "no ETag"}`);
+    return head.stdout.trim();
+  };
+  const marks = { "latest.json": markOf("images/latest.json"), "index.json": markOf("images/index.json") };
+  const replace = (file, seconds) => {
+    const put = spawnSync("aws", ["s3api", "put-object", "--bucket", bucket, "--key", `images/${file}`, "--body", join(ROOT, file), "--if-match", marks[file], "--content-type", "application/json", "--cache-control", `public, max-age=${seconds}`], { env, encoding: "utf8" });
+    if (put.status !== 0) throw new Error(`${file} is left as it is (${put.stderr.trim()}): run --publish --dry-run again, it says what is still to do`);
+  };
   const { version: live, index: liveIndex } = JSON.parse(await read("images/latest.json"));
   if (liveIndex !== `versions/${live}.json`) throw new Error(`the site's latest.json says ${live} and names ${liveIndex}: put that right first`);
   const serves = async (v) => readFileSync(join(VERSIONS, `${v}.json`)).equals(await read(`images/versions/${v}.json`));
   if (live === version.version && !(await serves(live))) throw new Error(`versions/${live}.json is not what the site serves under that name`);
-  if (live === version.version) return console.log(`${live} is what the site serves already; nothing to send`);
+  if (live === version.version) {
+    // A run that ended between the two files left the old index: the next one puts it right.
+    if (readFileSync(join(ROOT, "index.json")).equals(await read("images/index.json"))) return console.log(`${live} is what the site serves already; nothing to send`);
+    console.log(`the site serves ${live}, but another images/index.json\n  replaced: images/index.json`);
+    if (dry) return console.log("dry run: nothing sent");
+    replace("index.json", 86400);
+    return refresh(env);
+  }
   if (!knownVersions().includes(`${live}.json`) || byVersion(`${live}.json`, `${version.version}.json`) > 0) throw new Error(`the site serves ${live}, which this checkout does not have before ${version.version}: bring it to main first`);
   // What that version names is up: it was published after its files. So it must be the one known here.
   if (!(await serves(live))) throw new Error(`versions/${live}.json is not what the site serves under that name`);
@@ -956,11 +973,8 @@ async function publish(dry) {
   };
   for (const f of [...byId, ...byHash]) await once(f.key, f.src, "image/webp");
   await once(key, `versions/${version.version}.json`, "application/json");
-  // The pointer moves only if it is still the one read above, which the bucket itself checks: of two
-  // publishing at once the second is refused, and leaves index.json alone too.
-  const moved = spawnSync("aws", ["s3api", "put-object", "--bucket", bucket, "--key", "images/latest.json", "--body", join(ROOT, "latest.json"), "--if-match", mark.stdout.trim(), "--content-type", "application/json", "--cache-control", "public, max-age=300"], { env, encoding: "utf8" });
-  if (moved.status !== 0) throw new Error(`latest.json is left as it is (${moved.stderr.trim()}). If somebody published meanwhile, run --publish --dry-run again`);
-  run("aws", ["s3", "cp", "index.json", `s3://${bucket}/images/index.json`, "--content-type", "application/json", "--cache-control", "public, max-age=86400"], env);
+  replace("latest.json", 300);
+  replace("index.json", 86400);
   console.log(`latest.json: ${version.version}`);
   refresh(env);
 }
