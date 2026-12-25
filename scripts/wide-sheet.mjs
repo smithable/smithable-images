@@ -12,7 +12,7 @@ export async function wideSheet(src, W) {
   const px = Buffer.alloc(W * h * 3), left = W - w;
   // The bare wall: 260 by 330 from (10, 80), clear of the plant and the ceiling; each pixel's own grain against a blurred copy, on that copy's mean.
   const pw = 260, ph = 330, x0 = 10, y0 = 80;
-  const patch = await sharp(src).removeAlpha().extract({ left: x0, top: y0, width: pw, height: ph }).toBuffer();
+  const patch = await sharp(src).removeAlpha().extract({ left: x0, top: y0, width: pw, height: ph }).png().toBuffer();
   const fine = await sharp(patch).raw().toBuffer(), soft = await sharp(patch).blur(12).raw().toBuffer();
   const mean = [0, 1, 2].map((c) => { let s = 0; for (let i = c; i < soft.length; i += 3) s += soft[i]; return s / (soft.length / 3); });
   const mirror = (v, n) => { const m = v % (2 * n); return m < n ? m : 2 * n - 1 - m; };
