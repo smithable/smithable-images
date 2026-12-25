@@ -14,6 +14,8 @@
 //   node scripts/make-images.mjs --backfill-provenance [--only <id|kind|tag>]  stamps local generated files without re-encoding
 //   node scripts/make-images.mjs --check-provenance [--only <id|kind|tag>] [--complete]  checks local generated files, read-only; --complete also names every selected generated entry whose file is missing
 //   node scripts/make-images.mjs --version                       writes versions/<id>.json when the library changed (--upload does it too)
+//   node scripts/make-images.mjs --add <id,id>                   the next version from the last: these entries added or changed, every other as it is
+//   node scripts/make-images.mjs --publish [--dry-run]           the last version to the docs bucket: the pictures the site lacks, the version, index.json, latest.json
 //
 // The key is read from OPENAI_API_KEY or ~/.config/smithable/openai.env and never printed.
 import { spawnSync } from "node:child_process";
@@ -30,7 +32,8 @@ import { commonsFile, UA, validCommonsPhoto } from "./commons.mjs";
 import { assertGeneratedWebp, backfillGeneratedWebp, encodedPicture } from "./image-provenance.mjs";
 import { CUTOFF, LICENCE_CHANGE, refusal, THRESHOLD_ID, uploadDate, wayback } from "./pixabay.mjs";
 import { isPhotoId, pageOf, readPhotoPage } from "./wordpress.mjs";
-import { planUpload } from "./upload-plan.mjs";
+import { asVersioned, assertKept, newPictures, nextEntries } from "./next-version.mjs";
+import { NEVER_PUBLISHED, planUpload } from "./upload-plan.mjs";
 import { wideSheet } from "./wide-sheet.mjs";
 import { current, readResults, widthsFor } from "./upscale.mjs";
 
@@ -48,6 +51,8 @@ const { values: args } = parseArgs({
     tar: { type: "boolean" },
     index: { type: "boolean" },
     version: { type: "boolean" },
+    add: { type: "string" },
+    publish: { type: "boolean" },
     "check-provenance": { type: "boolean" },
     complete: { type: "boolean" },
     "backfill-provenance": { type: "boolean" },
@@ -163,7 +168,7 @@ const UPLOADED = join(ROOT, "uploaded.json");
 const uploaded = existsSync(UPLOADED) ? JSON.parse(readFileSync(UPLOADED, "utf8")) : {};
 const missing = selected.filter((e) => !existsSync(e.file));
 const reused = missing.filter((e) => uploaded[e.id]);
-if (reused.length && !args.upload && !args["dry-run"])
+if (reused.length && !args.upload && !args.add && !args.publish && !args["dry-run"])
   throw new Error(
     `${reused.map((e) => e.id).join(", ")}: already uploaded and cached for a year; give the new picture a new id (e.g. ${reused[0].id}-b)`,
   );
@@ -340,6 +345,8 @@ async function writeIndex() {
   const index = [];
   for (const e of present) index.push(await describe(e));
   index.sort((a, b) => a.id.localeCompare(b.id));
+  const last = lastVersion();
+  if (last) assertKept(last.entries, index.map(asVersioned), named, (id) => !entries.some((e) => e.id === id));
   writeFileSync(join(ROOT, "index.json"), `${JSON.stringify(index, null, 2)}\n`);
   console.log(`index.json: ${index.length} of ${entries.length} pictures`);
   return index;
@@ -415,19 +422,30 @@ async function backfillProvenance(pictures) {
 // images/files/, so a version once published never changes (look picker, step 1). index.json
 // stays as it was for the CLI that reads it; latest.json names the latest version.
 const VERSIONS = join(ROOT, "versions");
+const knownVersions = () =>
+  existsSync(VERSIONS) ? readdirSync(VERSIONS).filter((n) => /^\d{4}-\d{2}-\d{2}\.\d+\.json$/.test(n)).sort(byVersion) : [];
+
+/** The last version, those never published aside. */
+function lastVersion() {
+  const name = knownVersions().filter((n) => !NEVER_PUBLISHED.includes(n.replace(/\.json$/, ""))).at(-1);
+  return name && JSON.parse(readFileSync(join(VERSIONS, name), "utf8"));
+}
+
+// The ids --add names: what may differ from the last version.
+const named = (args.add ?? "").split(",").map((id) => id.trim()).filter(Boolean);
 async function writeVersion(index) {
   await checkProvenance(entries);
   index ??= await writeIndex();
   const body = {
     styles,
-    entries: index.map((x) => ({
-      ...x,
-      url: `${IMAGES_URL}/files/${x.sha256}.webp`,
-      ...(x.widths ? { widths: x.widths.map((w) => ({ ...w, url: `${IMAGES_URL}/files/${w.sha256}.webp` })) } : {}),
-    })),
+    entries: index.map(asVersioned),
   };
+  return saveVersion(body);
+}
+
+function saveVersion(body) {
   mkdirSync(VERSIONS, { recursive: true });
-  const known = readdirSync(VERSIONS).filter((n) => /^\d{4}-\d{2}-\d{2}\.\d+\.json$/.test(n)).sort(byVersion);
+  const known = knownVersions();
   const latest = known.at(-1);
   if (latest) {
     const { version, ...was } = JSON.parse(readFileSync(join(VERSIONS, latest), "utf8"));
@@ -738,8 +756,7 @@ function run(command, commandArgs, env = process.env) {
   if (result.status !== 0) throw new Error(`${command} ${commandArgs.join(" ")} failed`);
 }
 
-// The pictures to the docs site's bucket, cached for a year: a picture's id never changes what it shows.
-async function upload() {
+function docsBucket() {
   const bucket = process.env.SMITHABLE_DOCS_BUCKET;
   if (!bucket) throw new Error("set SMITHABLE_DOCS_BUCKET to the docs site's bucket name");
   // A key limited to images/ in ~/.config/smithable/images.env when there is one (KEY=value lines),
@@ -756,6 +773,22 @@ async function upload() {
     : {};
   console.log(existsSync(file) ? `using the key in ${file}` : "using the default AWS profile");
   const env = { ...process.env, ...scoped };
+  return { bucket, env };
+}
+
+// index.json, then last the pointer to the latest version.
+function pointers(bucket, env, version) {
+  run("aws", ["s3", "cp", "index.json", `s3://${bucket}/images/index.json`, "--content-type", "application/json", "--cache-control", "public, max-age=86400"], env);
+  run("aws", ["s3", "cp", "latest.json", `s3://${bucket}/images/latest.json`, "--content-type", "application/json", "--cache-control", "public, max-age=300"], env);
+  console.log(`latest.json: ${version}`);
+  const distribution = process.env.SMITHABLE_DOCS_DISTRIBUTION;
+  if (distribution) run("aws", ["cloudfront", "create-invalidation", "--distribution-id", distribution, "--paths", "/images/index.json", "/images/latest.json", "--query", "Invalidation.Id", "--output", "text"], env);
+  else console.log("set SMITHABLE_DOCS_DISTRIBUTION to refresh the cached index at once; otherwise it updates within a day");
+}
+
+// The pictures to the docs site's bucket, cached for a year: a picture's id never changes what it shows.
+async function upload() {
+  const { bucket, env } = docsBucket();
   // What goes up is decided by the version being published (upload-plan.mjs): only its entries' files,
   // never another picture lying in images/, and never a version listed as never published.
   const index = await writeIndex();
@@ -822,12 +855,7 @@ async function upload() {
     if (remote.status !== 0 || !Buffer.from(remote.stdout).equals(readFileSync(join(VERSIONS, n))))
       throw new Error(`${key} is already in the bucket with other content; a version is never changed, make a new one`);
   }
-  run("aws", ["s3", "cp", "index.json", `s3://${bucket}/images/index.json`, "--content-type", "application/json", "--cache-control", "public, max-age=86400"], env);
-  run("aws", ["s3", "cp", "latest.json", `s3://${bucket}/images/latest.json`, "--content-type", "application/json", "--cache-control", "public, max-age=300"], env);
-  console.log(`latest.json: ${version}`);
-  const distribution = process.env.SMITHABLE_DOCS_DISTRIBUTION;
-  if (distribution) run("aws", ["cloudfront", "create-invalidation", "--distribution-id", distribution, "--paths", "/images/index.json", "/images/latest.json", "--query", "Invalidation.Id", "--output", "text"], env);
-  else console.log("set SMITHABLE_DOCS_DISTRIBUTION to refresh the cached index at once; otherwise it updates within a day");
+  pointers(bucket, env, version);
 }
 
 // Every picture and the index in one tarball, to attach to a GitHub release for offline use.
@@ -837,15 +865,85 @@ function tar() {
   console.log(`${name}: gh release create images-${name.slice(7, 17)} ${name}`);
 }
 
+// The next version from the last one, whatever pictures lie here: the named entries added, or changed as
+// index.json has them, and every other entry as it was published. Commit what it writes, then --publish.
+async function add() {
+  const last = lastVersion();
+  if (!last) throw new Error("there is no version to add to: --version writes the first");
+  const file = join(ROOT, "index.json");
+  const index = JSON.parse(readFileSync(file, "utf8"));
+  for (const id of named) {
+    if (index.some((x) => x.id === id)) continue;
+    const e = entries.find((x) => x.id === id);
+    if (!e) throw new Error(`${id} is not in manifest.yml`);
+    if (!existsSync(e.file)) throw new Error(`${id} has no picture in images/ yet: make it first (--only ${id})`);
+    index.push(await describe(e));
+  }
+  index.sort((a, b) => a.id.localeCompare(b.id));
+  const next = nextEntries(last.entries, index, named);
+  writeFileSync(file, `${JSON.stringify(index, null, 2)}\n`);
+  const version = saveVersion({ styles: last.styles, entries: next });
+  for (const e of newPictures(last.entries, next)) uploaded[e.id] = e.kind;
+  writeFileSync(UPLOADED, `${JSON.stringify(Object.fromEntries(Object.entries(uploaded).sort(([a], [b]) => a.localeCompare(b))), null, 2)}\n`);
+  console.log(`${version}: ${last.entries.length} entries of ${last.version} kept, ${next.length - last.entries.length} added`);
+}
+
+// Sends the last version as it is committed, and decides nothing: the pictures that the version the
+// site serves did not have, each of which must lie here with the very bytes the version names, then
+// the version, index.json and latest.json. No picture and no version already in the bucket is ever overwritten.
+async function publish(dry) {
+  const version = lastVersion();
+  if (!version) throw new Error("there is no version to publish");
+  if (JSON.parse(readFileSync(join(ROOT, "latest.json"), "utf8")).version !== version.version) throw new Error(`latest.json does not name ${version.version}`);
+  const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
+  if (JSON.stringify(index.map(asVersioned)) !== JSON.stringify(version.entries)) throw new Error(`index.json does not say what ${version.version} says`);
+  const served = await fetch(`${IMAGES_URL}/latest.json`);
+  if (!served.ok) throw new Error(`${IMAGES_URL}/latest.json answers ${served.status}`);
+  const live = (await served.json()).version;
+  if (live === version.version) return console.log(`${live} is what the site serves already; nothing to send`);
+  if (!knownVersions().includes(`${live}.json`) || byVersion(`${live}.json`, `${version.version}.json`) > 0) throw new Error(`the site serves ${live}, which this checkout does not have before ${version.version}: bring it to main first`);
+  const before = JSON.parse(readFileSync(join(VERSIONS, `${live}.json`), "utf8"));
+  // What left the manifest since leaves on purpose; anything else missing, or another picture, stops it.
+  assertKept(before.entries, version.entries, before.entries.map((e) => e.id), (id) => !entries.some((e) => e.id === id));
+  const pictures = newPictures(before.entries, version.entries);
+  const { byId, byHash } = planUpload(pictures, []);
+  const wrong = [];
+  for (const e of pictures)
+    for (const [src, hash] of [[`images/${e.kind}/${e.id}.webp`, e.sha256], ...(e.widths ?? []).map((w) => [`images/upscaled/${e.kind}/${e.id}-${w.width}.webp`, w.sha256])])
+      if (!existsSync(join(ROOT, src)) || sha256(join(ROOT, src)) !== hash) wrong.push(src);
+  if (wrong.length) throw new Error(`Nothing sent: ${wrong.length} files ${version.version} names are not here with the bytes it names (${wrong.slice(0, 5).join(", ")}${wrong.length > 5 ? ", …" : ""})`);
+  const texts = version.entries.filter((e) => before.entries.some((x) => x.id === e.id && JSON.stringify(x) !== JSON.stringify(e)));
+  const key = `images/versions/${version.version}.json`;
+  const kept = before.entries.filter((e) => version.entries.some((x) => x.id === e.id)).length;
+  console.log(`${version.version}, where the site serves ${live}: ${kept} of its ${before.entries.length} entries kept, ${pictures.length} added, ${before.entries.length - kept} withdrawn`);
+  for (const e of texts) console.log(`  its text changed: ${e.id}`);
+  for (const f of [...byId, ...byHash]) console.log(`  new: ${f.key}`);
+  console.log(`  new: ${key}\n  replaced: images/index.json, images/latest.json`);
+  if (dry) return console.log("dry run: nothing sent");
+  const { bucket, env } = docsBucket();
+  const once = (to, src, type) => {
+    const put = spawnSync("aws", ["s3api", "put-object", "--bucket", bucket, "--key", to, "--body", join(ROOT, src), "--if-none-match", "*", "--content-type", type, "--cache-control", "public, max-age=31536000, immutable"], { env, encoding: "utf8" });
+    if (put.status === 0) return;
+    if (!/PreconditionFailed|412/.test(put.stderr)) throw new Error(`${to}: ${put.stderr.trim()}`);
+    const there = spawnSync("aws", ["s3", "cp", `s3://${bucket}/${to}`, "-"], { env, maxBuffer: 64 * 1024 * 1024 });
+    if (there.status !== 0 || !Buffer.from(there.stdout).equals(readFileSync(join(ROOT, src)))) throw new Error(`${to} is already in the bucket with other content; nothing more sent`);
+  };
+  for (const f of [...byId, ...byHash]) once(f.key, f.src, "image/webp");
+  once(key, `versions/${version.version}.json`, "application/json");
+  pointers(bucket, env, version.version);
+}
+
 if (args.complete && (!args["check-provenance"] || ["dry-run", "upload", "tar", "sheet", "backfill-provenance", "version", "index"].some((k) => args[k])))
   throw new Error("--complete goes with --check-provenance alone");
-if (args["dry-run"]) dryRun();
+if (args.publish) await publish(args["dry-run"]);
+else if (args["dry-run"]) dryRun();
 else if (args.upload) await upload();
 else if (args.tar) tar();
 else if (args.sheet) await sheets();
 else if (args["backfill-provenance"]) await backfillProvenance(selected);
 else if (args["check-provenance"]) await checkProvenance(selected, { complete: args.complete });
 else if (args.version) await writeVersion();
+else if (args.add) await add();
 else if (args.index) {
   await copyFiles();
   await writeIndex();
