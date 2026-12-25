@@ -10,22 +10,32 @@ export const asVersioned = (x) => ({
   ...(x.widths ? { widths: x.widths.map((w) => ({ ...w, url: `${FILES}/${w.sha256}.webp` })) } : {}),
 });
 
+/** Every file entries name, by its place in images/: the picture and its enlarged copies. */
+export const filesOf = (entries) =>
+  new Map(entries.flatMap((e) => [[`${e.kind}/${e.id}.webp`, e.sha256], ...(e.widths ?? []).map((w) => [`${e.kind}/${e.id}-${w.width}.webp`, w.sha256])]));
+
+// An entry without its enlarged copies: upscale.mjs adds them to a picture that stays the same.
+const plain = ({ widths, upscaled, credit, ...e }) => JSON.stringify({ ...e, ...(credit ? { credit: { ...credit, enlarged: undefined } } : {}) });
+const keepsCopies = (was, is) => (was.widths ?? []).every((w) => is.widths?.some((x) => JSON.stringify(x) === JSON.stringify(w)));
+
 const byId = (entries) => new Map(entries.map((e) => [e.id, e]));
 
 /**
- * Refuses entries that would lose or change one of the last version without its id being named.
+ * Refuses entries that would lose or change one of the last version without its id being named;
+ * enlarged copies that come beside a picture need no naming.
  * `gone` are the ids taken out of the manifest, which leave on purpose. A published id never gets
  * another picture, named or not.
  */
 export function assertKept(last, entries, named = [], gone = () => false) {
   const now = byId(entries);
+  const files = filesOf(entries);
   const lost = [], changed = [], replaced = [];
   for (const was of last) {
     const is = now.get(was.id);
     if (!is) {
       if (!gone(was.id)) lost.push(was.id);
-    } else if (is.sha256 !== was.sha256) replaced.push(was.id);
-    else if (!named.includes(was.id) && JSON.stringify(is) !== JSON.stringify(was)) changed.push(was.id);
+    } else if ([...filesOf([was])].some(([place, hash]) => files.has(place) && files.get(place) !== hash) || is.sha256 !== was.sha256) replaced.push(was.id);
+    else if (!named.includes(was.id) && (plain(is) !== plain(was) || !keepsCopies(was, is))) changed.push(was.id);
   }
   const say = (ids) => `${ids.length} (${ids.slice(0, 5).join(", ")}${ids.length > 5 ? ", …" : ""})`;
   const wrong = [
@@ -51,7 +61,7 @@ export function nextEntries(last, index, named) {
   return next;
 }
 
-/** The entries whose picture the version before did not have: only their files are sent. */
+/** The entries the version before did not have. */
 export function newPictures(last, entries) {
   const was = byId(last);
   return entries.filter((e) => !was.has(e.id));

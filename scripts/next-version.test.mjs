@@ -30,31 +30,50 @@ test("a change nobody named, an entry lost and another picture under a published
   assert.throws(() => assertKept(last, changed.map(asVersioned)), /changes 1 \(b\) without naming/);
   assert.throws(() => assertKept(last, last.slice(1)), /loses 1 \(a\)/);
   assert.throws(() => assertKept(last, [entry("a", "9"), ...index.slice(1)].map(asVersioned), ["a"]), /another picture to 1 \(a\)/);
+  // Enlarged copies come without a word, but one that is there keeps its bytes.
+  const copy = (sha256) => ({ ...index[0], upscaled: true, widths: [{ width: 2400, height: 1600, url: "u", sha256 }] });
+  const wide = [copy("7"), ...index.slice(1)].map(asVersioned);
+  assertKept(last, wide);
+  assert.throws(() => assertKept(wide, last), /changes 1 \(a\)/);
+  assert.throws(() => assertKept(wide, [copy("8"), ...index.slice(1)].map(asVersioned), ["a"]), /another picture to 1 \(a\)/);
   // One taken out of the manifest leaves on purpose.
   assertKept(last, last.slice(1), [], (id) => id === "a");
 });
 
-// A library of its own, a site that serves `live`, and an aws that only writes down what it is asked.
-function library(t, live) {
+// A library of its own whose last version adds two pictures and an enlarged copy of an old one, a site
+// that serves `live`, and an aws that answers for the same site and writes down what it is sent.
+function library(t, live, { meanwhile } = {}) {
   const root = mkdtempSync(join(tmpdir(), "make-images-publish-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   cpSync(fileURLToPath(new URL(".", import.meta.url)), join(root, "scripts"), { recursive: true });
   symlinkSync(fileURLToPath(new URL("../node_modules", import.meta.url)), join(root, "node_modules"), "dir");
-  for (const d of ["versions", "images/hero", "bin"]) mkdirSync(join(root, d), { recursive: true });
+  for (const d of ["versions", "images/hero", "images/upscaled/hero", "bin", "site/images/versions"]) mkdirSync(join(root, d), { recursive: true });
   const json = (file, value) => writeFileSync(join(root, file), JSON.stringify(value));
-  const pictures = ["old", "new", "newer"].map((id) => {
-    const bytes = Buffer.from(`picture ${id}`);
-    if (id !== "old") writeFileSync(join(root, `images/hero/${id}.webp`), bytes);
-    return entry(id, createHash("sha256").update(bytes).digest("hex"));
-  });
-  const versions = [["2026-01-01.1", 1], ["2026-01-02.1", 2], ["2026-01-02.2", 3]];
-  for (const [version, n] of versions) json(`versions/${version}.json`, { version, styles: [], entries: pictures.slice(0, n).map(asVersioned) });
-  json("latest.json", { version: "2026-01-02.2" });
-  json("index.json", pictures);
+  const file = (path, text) => {
+    writeFileSync(join(root, path), text);
+    return createHash("sha256").update(text).digest("hex");
+  };
+  const [old, ...added] = ["old", "new", "newer"].map((id) => entry(id, file(`images/hero/${id}.webp`, `picture ${id}`)));
+  rmSync(join(root, "images/hero/old.webp"));
+  const wide = { ...old, upscaled: true, widths: [{ width: 2400, height: 1600, url: "https://docs.smithable.ai/images/hero/old-2400.webp", sha256: file("images/upscaled/hero/old-2400.webp", "enlarged") }] };
+  const index = [wide, ...added];
+  for (const [version, entries] of [["2026-01-01.1", [old]], ["2026-01-02.1", [old, added[0]]], ["2026-01-02.2", index]])
+    json(`versions/${version}.json`, { version, styles: [], entries: entries.map(asVersioned) });
+  json("latest.json", { version: "2026-01-02.2", index: "versions/2026-01-02.2.json" });
+  json("index.json", index);
   json("uploaded.json", {});
-  writeFileSync(join(root, "manifest.yml"), `images:\n${pictures.map((p) => `  - {id: ${p.id}, kind: hero, from: ${p.id}.png, alt: ${p.id}, tags: [hero]}\n`).join("")}`);
-  writeFileSync(join(root, "fetch.mjs"), `globalThis.fetch = async () => new Response(JSON.stringify({ version: ${JSON.stringify(live)} }));`);
-  writeFileSync(join(root, "bin/aws"), `#!/bin/sh\necho "$@" >> "${join(root, "sent.txt")}"\n`);
+  json("site/images/latest.json", { version: live });
+  if (existsSync(join(root, `versions/${live}.json`))) cpSync(join(root, `versions/${live}.json`), join(root, `site/images/versions/${live}.json`));
+  writeFileSync(join(root, "manifest.yml"), `images:\n${index.map((p) => `  - {id: ${p.id}, kind: hero, from: ${p.id}.png, alt: ${p.id}, tags: [hero]}\n`).join("")}`);
+  writeFileSync(join(root, "fetch.mjs"), `import { readFileSync } from "node:fs";
+globalThis.fetch = async (url) => new Response(readFileSync(${JSON.stringify(join(root, "site"))} + new URL(url).pathname));`);
+  // Reading (s3 cp … -) answers from the site and is not written down; all else is, and does nothing.
+  writeFileSync(join(root, "bin/aws"), `#!/bin/sh
+for last; do :; done
+if [ "$1 $2 $last" = "s3 cp -" ]; then cat "${root}/site/\${3#s3://a-bucket/}"; exit; fi
+echo "$@" >> "${root}/sent.txt"
+${meanwhile ? `echo '{"version":"${meanwhile}"}' > "${root}/site/images/latest.json"` : ""}
+`);
   chmodSync(join(root, "bin/aws"), 0o755);
   const run = (...args) =>
     spawnSync(process.execPath, ["--import", join(root, "fetch.mjs"), join(root, "scripts/make-images.mjs"), "--publish", ...args], {
@@ -62,7 +81,8 @@ function library(t, live) {
       encoding: "utf8",
       env: { PATH: `${join(root, "bin")}${delimiter}${process.env.PATH}`, HOME: root, SMITHABLE_DOCS_BUCKET: "a-bucket" },
     });
-  const sent = () => (existsSync(join(root, "sent.txt")) ? readFileSync(join(root, "sent.txt"), "utf8").trim().split("\n") : []);
+  const sent = () =>
+    existsSync(join(root, "sent.txt")) ? readFileSync(join(root, "sent.txt"), "utf8").trim().split("\n").map((l) => ({ line: l, key: l.match(/images\/\S+/)[0].replace(/[0-9a-f]{64}/, "<hash>") })) : [];
   return { root, run, sent };
 }
 
@@ -74,28 +94,38 @@ test("--publish sends what the site lacks, also when versions were skipped, and 
   assert.deepEqual(sent(), []);
   const real = run();
   assert.equal(real.status, 0, real.stderr);
-  const keys = sent().map((l) => l.match(/images\/\S+/)[0]);
-  assert.deepEqual(keys.map((k) => k.replace(/[0-9a-f]{64}/, "<hash>")), [
+  assert.deepEqual(sent().map((s) => s.key), [
+    "images/hero/old-2400.webp",
     "images/hero/new.webp",
     "images/hero/newer.webp",
+    "images/files/<hash>.webp",
     "images/files/<hash>.webp",
     "images/files/<hash>.webp",
     "images/versions/2026-01-02.2.json",
     "images/index.json",
     "images/latest.json",
   ]);
-  for (const line of sent().slice(0, 5)) assert.match(line, /--if-none-match \*/);
+  for (const { line } of sent().slice(0, 7)) assert.match(line, /--if-none-match \*/);
 });
 
 test("--publish sends nothing without the very files, or to a site this checkout does not know", (t) => {
-  const { root, run, sent } = library(t, "2026-01-01.1");
-  writeFileSync(join(root, "images/hero/new.webp"), "another picture");
-  const other = run();
-  assert.notEqual(other.status, 0);
-  assert.match(other.stderr, /Nothing sent: 1 files .*images\/hero\/new\.webp/);
-  assert.deepEqual(sent(), []);
-  const ahead = library(t, "2026-01-03.1");
-  assert.match(ahead.run().stderr, /the site serves 2026-01-03\.1, which this checkout does not have/);
-  assert.deepEqual(ahead.sent(), []);
+  for (const [path, live, said] of [
+    ["images/upscaled/hero/old-2400.webp", "2026-01-01.1", /Nothing sent: 1 files .*old-2400\.webp/],
+    ["site/images/versions/2026-01-01.1.json", "2026-01-01.1", /is not what the site serves under that name/],
+    [undefined, "2026-01-03.1", /the site serves 2026-01-03\.1, which this checkout does not have/],
+  ]) {
+    const { root, run, sent } = library(t, live);
+    if (path) writeFileSync(join(root, path), "something else");
+    const result = run();
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, said);
+    assert.deepEqual(sent(), []);
+  }
   assert.match(library(t, "2026-01-02.2").run().stdout, /nothing to send/);
+});
+
+test("--publish never moves the pointer of someone who published meanwhile", (t) => {
+  const { run, sent } = library(t, "2026-01-01.1", { meanwhile: "2026-01-04.1" });
+  assert.match(run().stderr, /went from 2026-01-01\.1 to 2026-01-04\.1 meanwhile/);
+  assert.ok(!sent().some((s) => /latest|index\.json/.test(s.key)));
 });

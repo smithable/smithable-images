@@ -32,7 +32,7 @@ import { commonsFile, UA, validCommonsPhoto } from "./commons.mjs";
 import { assertGeneratedWebp, backfillGeneratedWebp, encodedPicture } from "./image-provenance.mjs";
 import { CUTOFF, LICENCE_CHANGE, refusal, THRESHOLD_ID, uploadDate, wayback } from "./pixabay.mjs";
 import { isPhotoId, pageOf, readPhotoPage } from "./wordpress.mjs";
-import { asVersioned, assertKept, newPictures, nextEntries } from "./next-version.mjs";
+import { asVersioned, assertKept, filesOf, newPictures, nextEntries } from "./next-version.mjs";
 import { NEVER_PUBLISHED, planUpload } from "./upload-plan.mjs";
 import { wideSheet } from "./wide-sheet.mjs";
 import { current, readResults, widthsFor } from "./upscale.mjs";
@@ -432,7 +432,7 @@ function lastVersion() {
 }
 
 // The ids --add names: what may differ from the last version.
-const named = (args.add ?? "").split(",").map((id) => id.trim()).filter(Boolean);
+const named = [...new Set((args.add ?? "").split(",").map((id) => id.trim()).filter(Boolean))];
 async function writeVersion(index) {
   await checkProvenance(entries);
   index ??= await writeIndex();
@@ -873,11 +873,13 @@ async function add() {
   const file = join(ROOT, "index.json");
   const index = JSON.parse(readFileSync(file, "utf8"));
   for (const id of named) {
-    if (index.some((x) => x.id === id)) continue;
+    if (last.entries.some((x) => x.id === id)) continue;
+    // A new one is described from its file here, also when index.json has it already.
     const e = entries.find((x) => x.id === id);
     if (!e) throw new Error(`${id} is not in manifest.yml`);
     if (!existsSync(e.file)) throw new Error(`${id} has no picture in images/ yet: make it first (--only ${id})`);
-    index.push(await describe(e));
+    const at = index.findIndex((x) => x.id === id);
+    index.splice(at < 0 ? index.length : at, at < 0 ? 0 : 1, await describe(e));
   }
   index.sort((a, b) => a.id.localeCompare(b.id));
   const next = nextEntries(last.entries, index, named);
@@ -894,42 +896,60 @@ async function add() {
 async function publish(dry) {
   const version = lastVersion();
   if (!version) throw new Error("there is no version to publish");
-  if (JSON.parse(readFileSync(join(ROOT, "latest.json"), "utf8")).version !== version.version) throw new Error(`latest.json does not name ${version.version}`);
+  const pointer = JSON.parse(readFileSync(join(ROOT, "latest.json"), "utf8"));
+  if (pointer.version !== version.version || pointer.index !== `versions/${version.version}.json`) throw new Error(`latest.json does not name ${version.version}`);
   const index = JSON.parse(readFileSync(join(ROOT, "index.json"), "utf8"));
   if (JSON.stringify(index.map(asVersioned)) !== JSON.stringify(version.entries)) throw new Error(`index.json does not say what ${version.version} says`);
-  const served = await fetch(`${IMAGES_URL}/latest.json`);
-  if (!served.ok) throw new Error(`${IMAGES_URL}/latest.json answers ${served.status}`);
-  const live = (await served.json()).version;
+  // The dry run asks the site and needs no key; the real one asks the bucket itself, past every cache.
+  const { bucket, env } = dry ? {} : docsBucket();
+  const read = async (key) => {
+    if (dry) {
+      const answer = await fetch(`${IMAGES_URL.replace(/images$/, "")}${key}`, { cache: "no-store" });
+      if (!answer.ok) throw new Error(`${key} answers ${answer.status}`);
+      return Buffer.from(await answer.arrayBuffer());
+    }
+    const got = spawnSync("aws", ["s3", "cp", `s3://${bucket}/${key}`, "-"], { env, maxBuffer: 64 * 1024 * 1024 });
+    if (got.status !== 0) throw new Error(`${key}: ${String(got.stderr).trim()}`);
+    return Buffer.from(got.stdout);
+  };
+  const servedVersion = async () => JSON.parse(await read("images/latest.json")).version;
+  const live = await servedVersion();
   if (live === version.version) return console.log(`${live} is what the site serves already; nothing to send`);
   if (!knownVersions().includes(`${live}.json`) || byVersion(`${live}.json`, `${version.version}.json`) > 0) throw new Error(`the site serves ${live}, which this checkout does not have before ${version.version}: bring it to main first`);
-  const before = JSON.parse(readFileSync(join(VERSIONS, `${live}.json`), "utf8"));
+  // What that version names is up: it was published after its files. So it must be the one known here.
+  const known = readFileSync(join(VERSIONS, `${live}.json`));
+  if (!known.equals(await read(`images/versions/${live}.json`))) throw new Error(`versions/${live}.json is not what the site serves under that name`);
+  const before = JSON.parse(known);
   // What left the manifest since leaves on purpose; anything else missing, or another picture, stops it.
   assertKept(before.entries, version.entries, before.entries.map((e) => e.id), (id) => !entries.some((e) => e.id === id));
   const pictures = newPictures(before.entries, version.entries);
-  const { byId, byHash } = planUpload(pictures, []);
-  const wrong = [];
-  for (const e of pictures)
-    for (const [src, hash] of [[`images/${e.kind}/${e.id}.webp`, e.sha256], ...(e.widths ?? []).map((w) => [`images/upscaled/${e.kind}/${e.id}-${w.width}.webp`, w.sha256])])
-      if (!existsSync(join(ROOT, src)) || sha256(join(ROOT, src)) !== hash) wrong.push(src);
+  // File by file, enlarged copies too: what the served version does not have in that place, or by that hash.
+  const has = filesOf(before.entries), hashes = new Set(has.values());
+  const all = planUpload(version.entries, []);
+  const byId = all.byId.filter((f) => !has.has(f.key.replace(/^images\//, "")));
+  const byHash = all.byHash.filter((f) => !hashes.has(f.key.replace(/^images\/files\/|\.webp$/g, "")));
+  const names = filesOf(version.entries);
+  const wrong = byId.filter((f) => !existsSync(join(ROOT, f.src)) || sha256(join(ROOT, f.src)) !== names.get(f.key.replace(/^images\//, ""))).map((f) => f.src);
   if (wrong.length) throw new Error(`Nothing sent: ${wrong.length} files ${version.version} names are not here with the bytes it names (${wrong.slice(0, 5).join(", ")}${wrong.length > 5 ? ", …" : ""})`);
   const texts = version.entries.filter((e) => before.entries.some((x) => x.id === e.id && JSON.stringify(x) !== JSON.stringify(e)));
   const key = `images/versions/${version.version}.json`;
   const kept = before.entries.filter((e) => version.entries.some((x) => x.id === e.id)).length;
   console.log(`${version.version}, where the site serves ${live}: ${kept} of its ${before.entries.length} entries kept, ${pictures.length} added, ${before.entries.length - kept} withdrawn`);
-  for (const e of texts) console.log(`  its text changed: ${e.id}`);
+  for (const e of texts) console.log(`  its entry changed: ${e.id}`);
   for (const f of [...byId, ...byHash]) console.log(`  new: ${f.key}`);
   console.log(`  new: ${key}\n  replaced: images/index.json, images/latest.json`);
   if (dry) return console.log("dry run: nothing sent");
-  const { bucket, env } = docsBucket();
-  const once = (to, src, type) => {
+  const once = async (to, src, type) => {
     const put = spawnSync("aws", ["s3api", "put-object", "--bucket", bucket, "--key", to, "--body", join(ROOT, src), "--if-none-match", "*", "--content-type", type, "--cache-control", "public, max-age=31536000, immutable"], { env, encoding: "utf8" });
     if (put.status === 0) return;
     if (!/PreconditionFailed|412/.test(put.stderr)) throw new Error(`${to}: ${put.stderr.trim()}`);
-    const there = spawnSync("aws", ["s3", "cp", `s3://${bucket}/${to}`, "-"], { env, maxBuffer: 64 * 1024 * 1024 });
-    if (there.status !== 0 || !Buffer.from(there.stdout).equals(readFileSync(join(ROOT, src)))) throw new Error(`${to} is already in the bucket with other content; nothing more sent`);
+    if (!(await read(to)).equals(readFileSync(join(ROOT, src)))) throw new Error(`${to} is already in the bucket with other content; nothing more sent`);
   };
-  for (const f of [...byId, ...byHash]) once(f.key, f.src, "image/webp");
-  once(key, `versions/${version.version}.json`, "application/json");
+  for (const f of [...byId, ...byHash]) await once(f.key, f.src, "image/webp");
+  await once(key, `versions/${version.version}.json`, "application/json");
+  // Somebody else may have published meanwhile: their pointer is never moved back.
+  const now = await servedVersion();
+  if (now !== live) throw new Error(`the site went from ${live} to ${now} meanwhile; the pictures are up, latest.json is left as it is`);
   pointers(bucket, env, version.version);
 }
 
