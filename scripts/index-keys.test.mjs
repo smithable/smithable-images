@@ -39,6 +39,8 @@ const ENTRY = {
   credit: (v, where) => checkRecord(v, CREDIT, where, ["page", "author", "licence", "fetched"]),
   // A sample marked for the landing page or as filler, and the enlarged copies served beside it.
   uses: leaf((v) => texts(v) && v.length > 0 && v.every((u) => u === "hero" || u === "filler")),
+  // A hero whose left side is quiet, for a headline over it.
+  quiet: leaf((v) => v === "left"),
   upscaled: leaf(flag),
   widths: (v, where) => list(WIDTH, Object.keys(WIDTH))(v, where),
 };

@@ -31,6 +31,7 @@ import { assertGeneratedWebp, backfillGeneratedWebp, encodedPicture } from "./im
 import { CUTOFF, LICENCE_CHANGE, refusal, THRESHOLD_ID, uploadDate, wayback } from "./pixabay.mjs";
 import { isPhotoId, pageOf, readPhotoPage } from "./wordpress.mjs";
 import { planUpload } from "./upload-plan.mjs";
+import { wideSheet } from "./wide-sheet.mjs";
 import { current, readResults, widthsFor } from "./upscale.mjs";
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
@@ -131,6 +132,10 @@ const entries = manifest.images.map((e) => {
   // What else a sample may serve as besides an item's picture (T1040): a hero under a title, a filler beside text.
   if (e.uses !== undefined && (e.kind !== "sample" || !Array.isArray(e.uses) || !e.uses.length || e.uses.some((u) => !["hero", "filler"].includes(u))))
     throw new Error(`${e.id}: uses is a list of hero and filler, on a sample`);
+  // A hero whose left side is quiet, judged by a person: a headline may stand there on the page's own paper (T5638).
+  if (e.quiet !== undefined && (e.kind !== "hero" || e.quiet !== "left")) throw new Error(`${e.id}: quiet is left, on a hero`);
+  // A drawing set at the right of a wider sheet of its own paper (wide-sheet.mjs), `wide` pixels across.
+  if (e.wide !== undefined && !(Number.isInteger(e.wide) && e.wide > 0 && e.from && e.kind === "hero")) throw new Error(`${e.id}: wide is a width in pixels, on a hero with a from`);
   // A small square picture for a record's card and page (T2342): made by an image model from a prompt.
   if (e.shape !== undefined && (e.shape !== "square" || e.kind !== "sample" || !(e.prompt || (e.from && e.model)) || e.uses))
     throw new Error(`${e.id}: shape is square, on a sample made from a prompt or copied with its model, with no uses`);
@@ -314,6 +319,7 @@ async function describe(e) {
     // An enlarged real photograph stays generated: false (no AI badge); its credit says how it was enlarged.
     ...(photographed(e) ? { credit: widths.length ? { ...credits[e.id], enlarged: "with an AI model (Real-ESRGAN)" } : credits[e.id] } : {}),
     ...(e.uses ? { uses: e.uses } : {}),
+    ...(e.quiet ? { quiet: e.quiet } : {}),
     ...(widths.length ? { upscaled: true, widths } : {}),
   };
 }
@@ -594,7 +600,7 @@ async function copyFiles() {
   await fetchWordPress();
   for (const e of missing.filter((m) => m.from)) {
     const source = resolve(ROOT, e.from.replace(/^~(?=\/)/, homedir()));
-    await store(e, source);
+    await store(e, e.wide ? await wideSheet(source, e.wide) : source);
     console.log(`✓ ${e.kind}/${e.id} (from ${e.from})`);
   }
 }

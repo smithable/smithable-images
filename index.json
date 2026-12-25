@@ -14061,6 +14061,34 @@
     ]
   },
   {
+    "id": "fitness-yoga-class-wide-ink",
+    "kind": "hero",
+    "url": "https://docs.smithable.ai/images/hero/fitness-yoga-class-wide-ink.webp",
+    "alt": "Three adults doing a seated side stretch on yoga mats at the right of a wide illustrated studio",
+    "tags": [
+      "hero",
+      "booking",
+      "ink-wash",
+      "illustration",
+      "yoga",
+      "class"
+    ],
+    "style": "ink-wash",
+    "subject": "fitness-yoga-class-wide",
+    "sha256": "fc411ee08338d9339a9e0b1266a8c4c8aedf5d91122c741d082c502dad32a305",
+    "width": 1600,
+    "height": 854,
+    "bytes": 111156,
+    "orientation": "landscape",
+    "tone": "light",
+    "temperature": "warm",
+    "color": "#f8f8e8",
+    "source": "gpt-image-2",
+    "photo": false,
+    "generated": true,
+    "quiet": "left"
+  },
+  {
     "id": "fitness-yoga-mat-b",
     "kind": "sample",
     "url": "https://docs.smithable.ai/images/sample/fitness-yoga-mat-b.webp",

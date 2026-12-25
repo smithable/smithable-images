@@ -3995,6 +3995,16 @@ images:
     model: gpt-image-2
     alt: "Three adults doing a seated side stretch on yoga mats in a bright illustrated studio"
     tags: [hero, booking, ink-wash, illustration, yoga, class]
+  - id: fitness-yoga-class-wide-ink
+    kind: hero
+    style: ink-wash
+    subject: fitness-yoga-class-wide
+    from: "images/hero/fitness-yoga-class-ink.webp"   # the library's own drawing
+    wide: 2000
+    model: gpt-image-2
+    quiet: left
+    alt: "Three adults doing a seated side stretch on yoga mats at the right of a wide illustrated studio"
+    tags: [hero, booking, ink-wash, illustration, yoga, class]
   - id: fitness-stretching-ink
     kind: sample
     uses: [filler]
