@@ -776,14 +776,19 @@ function docsBucket() {
   return { bucket, env };
 }
 
+// The two files the site caches, asked for again.
+function refresh(env) {
+  const distribution = process.env.SMITHABLE_DOCS_DISTRIBUTION;
+  if (distribution) run("aws", ["cloudfront", "create-invalidation", "--distribution-id", distribution, "--paths", "/images/index.json", "/images/latest.json", "--query", "Invalidation.Id", "--output", "text"], env);
+  else console.log("set SMITHABLE_DOCS_DISTRIBUTION to refresh the cached index at once; otherwise it updates within a day");
+}
+
 // index.json, then last the pointer to the latest version.
 function pointers(bucket, env, version) {
   run("aws", ["s3", "cp", "index.json", `s3://${bucket}/images/index.json`, "--content-type", "application/json", "--cache-control", "public, max-age=86400"], env);
   run("aws", ["s3", "cp", "latest.json", `s3://${bucket}/images/latest.json`, "--content-type", "application/json", "--cache-control", "public, max-age=300"], env);
   console.log(`latest.json: ${version}`);
-  const distribution = process.env.SMITHABLE_DOCS_DISTRIBUTION;
-  if (distribution) run("aws", ["cloudfront", "create-invalidation", "--distribution-id", distribution, "--paths", "/images/index.json", "/images/latest.json", "--query", "Invalidation.Id", "--output", "text"], env);
-  else console.log("set SMITHABLE_DOCS_DISTRIBUTION to refresh the cached index at once; otherwise it updates within a day");
+  refresh(env);
 }
 
 // The pictures to the docs site's bucket, cached for a year: a picture's id never changes what it shows.
@@ -912,14 +917,18 @@ async function publish(dry) {
     if (got.status !== 0) throw new Error(`${key}: ${String(got.stderr).trim()}`);
     return Buffer.from(got.stdout);
   };
-  const servedVersion = async () => JSON.parse(await read("images/latest.json")).version;
-  const live = await servedVersion();
+  // The pointer's own mark, taken before it is read: it is replaced only while it still has it.
+  const mark = dry ? undefined : spawnSync("aws", ["s3api", "head-object", "--bucket", bucket, "--key", "images/latest.json", "--query", "ETag", "--output", "text"], { env, encoding: "utf8" });
+  if (mark && (mark.status !== 0 || !mark.stdout.trim())) throw new Error(`images/latest.json: ${mark.stderr.trim() || "no ETag"}`);
+  const { version: live, index: liveIndex } = JSON.parse(await read("images/latest.json"));
+  if (liveIndex !== `versions/${live}.json`) throw new Error(`the site's latest.json says ${live} and names ${liveIndex}: put that right first`);
+  const serves = async (v) => readFileSync(join(VERSIONS, `${v}.json`)).equals(await read(`images/versions/${v}.json`));
+  if (live === version.version && !(await serves(live))) throw new Error(`versions/${live}.json is not what the site serves under that name`);
   if (live === version.version) return console.log(`${live} is what the site serves already; nothing to send`);
   if (!knownVersions().includes(`${live}.json`) || byVersion(`${live}.json`, `${version.version}.json`) > 0) throw new Error(`the site serves ${live}, which this checkout does not have before ${version.version}: bring it to main first`);
   // What that version names is up: it was published after its files. So it must be the one known here.
-  const known = readFileSync(join(VERSIONS, `${live}.json`));
-  if (!known.equals(await read(`images/versions/${live}.json`))) throw new Error(`versions/${live}.json is not what the site serves under that name`);
-  const before = JSON.parse(known);
+  if (!(await serves(live))) throw new Error(`versions/${live}.json is not what the site serves under that name`);
+  const before = JSON.parse(readFileSync(join(VERSIONS, `${live}.json`), "utf8"));
   // What left the manifest since leaves on purpose; anything else missing, or another picture, stops it.
   assertKept(before.entries, version.entries, before.entries.map((e) => e.id), (id) => !entries.some((e) => e.id === id));
   const pictures = newPictures(before.entries, version.entries);
@@ -947,10 +956,13 @@ async function publish(dry) {
   };
   for (const f of [...byId, ...byHash]) await once(f.key, f.src, "image/webp");
   await once(key, `versions/${version.version}.json`, "application/json");
-  // Somebody else may have published meanwhile: their pointer is never moved back.
-  const now = await servedVersion();
-  if (now !== live) throw new Error(`the site went from ${live} to ${now} meanwhile; the pictures are up, latest.json is left as it is`);
-  pointers(bucket, env, version.version);
+  // The pointer moves only if it is still the one read above, which the bucket itself checks: of two
+  // publishing at once the second is refused, and leaves index.json alone too.
+  const moved = spawnSync("aws", ["s3api", "put-object", "--bucket", bucket, "--key", "images/latest.json", "--body", join(ROOT, "latest.json"), "--if-match", mark.stdout.trim(), "--content-type", "application/json", "--cache-control", "public, max-age=300"], { env, encoding: "utf8" });
+  if (moved.status !== 0) throw new Error(`latest.json is left as it is (${moved.stderr.trim()}). If somebody published meanwhile, run --publish --dry-run again`);
+  run("aws", ["s3", "cp", "index.json", `s3://${bucket}/images/index.json`, "--content-type", "application/json", "--cache-control", "public, max-age=86400"], env);
+  console.log(`latest.json: ${version.version}`);
+  refresh(env);
 }
 
 if (args.complete && (!args["check-provenance"] || ["dry-run", "upload", "tar", "sheet", "backfill-provenance", "version", "index"].some((k) => args[k])))

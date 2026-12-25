@@ -62,15 +62,19 @@ function library(t, live, { meanwhile } = {}) {
   json("latest.json", { version: "2026-01-02.2", index: "versions/2026-01-02.2.json" });
   json("index.json", index);
   json("uploaded.json", {});
-  json("site/images/latest.json", { version: live });
+  json("site/images/latest.json", { version: live, index: `versions/${live}.json` });
   if (existsSync(join(root, `versions/${live}.json`))) cpSync(join(root, `versions/${live}.json`), join(root, `site/images/versions/${live}.json`));
   writeFileSync(join(root, "manifest.yml"), `images:\n${index.map((p) => `  - {id: ${p.id}, kind: hero, from: ${p.id}.png, alt: ${p.id}, tags: [hero]}\n`).join("")}`);
   writeFileSync(join(root, "fetch.mjs"), `import { readFileSync } from "node:fs";
 globalThis.fetch = async (url) => new Response(readFileSync(${JSON.stringify(join(root, "site"))} + new URL(url).pathname));`);
-  // Reading (s3 cp … -) answers from the site and is not written down; all else is, and does nothing.
+  // Reading (s3 cp … -, head-object) answers from the site and is not written down; all else is, and
+  // does nothing, but a pointer put with another mark than the site's is refused.
   writeFileSync(join(root, "bin/aws"), `#!/bin/sh
 for last; do :; done
 if [ "$1 $2 $last" = "s3 cp -" ]; then cat "${root}/site/\${3#s3://a-bucket/}"; exit; fi
+mark=$(cksum < "${root}/site/images/latest.json" | tr -d ' ')
+if [ "$2" = head-object ]; then echo "$mark"; exit; fi
+case "$*" in *--if-match*) case "$*" in *"--if-match $mark "*) ;; *) echo PreconditionFailed >&2; exit 1;; esac;; esac
 echo "$@" >> "${root}/sent.txt"
 ${meanwhile ? `echo '{"version":"${meanwhile}"}' > "${root}/site/images/latest.json"` : ""}
 `);
@@ -86,7 +90,7 @@ ${meanwhile ? `echo '{"version":"${meanwhile}"}' > "${root}/site/images/latest.j
   return { root, run, sent };
 }
 
-test("--publish sends what the site lacks, also when versions were skipped, and latest.json last", (t) => {
+test("--publish sends what the site lacks, also when versions were skipped, and moves the pointer after them", (t) => {
   const { run, sent } = library(t, "2026-01-01.1");
   const dry = run("--dry-run");
   assert.equal(dry.status, 0, dry.stderr);
@@ -102,20 +106,22 @@ test("--publish sends what the site lacks, also when versions were skipped, and 
     "images/files/<hash>.webp",
     "images/files/<hash>.webp",
     "images/versions/2026-01-02.2.json",
-    "images/index.json",
     "images/latest.json",
+    "images/index.json",
   ]);
   for (const { line } of sent().slice(0, 7)) assert.match(line, /--if-none-match \*/);
 });
 
 test("--publish sends nothing without the very files, or to a site this checkout does not know", (t) => {
-  for (const [path, live, said] of [
+  for (const [path, live, said, text = "something else"] of [
     ["images/upscaled/hero/old-2400.webp", "2026-01-01.1", /Nothing sent: 1 files .*old-2400\.webp/],
     ["site/images/versions/2026-01-01.1.json", "2026-01-01.1", /is not what the site serves under that name/],
+    ["site/images/versions/2026-01-02.2.json", "2026-01-02.2", /is not what the site serves under that name/],
+    ["site/images/latest.json", "2026-01-01.1", /names versions\/other\.json: put that right first/, '{"version":"2026-01-01.1","index":"versions/other.json"}'],
     [undefined, "2026-01-03.1", /the site serves 2026-01-03\.1, which this checkout does not have/],
   ]) {
     const { root, run, sent } = library(t, live);
-    if (path) writeFileSync(join(root, path), "something else");
+    if (path) writeFileSync(join(root, path), text);
     const result = run();
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, said);
@@ -126,6 +132,6 @@ test("--publish sends nothing without the very files, or to a site this checkout
 
 test("--publish never moves the pointer of someone who published meanwhile", (t) => {
   const { run, sent } = library(t, "2026-01-01.1", { meanwhile: "2026-01-04.1" });
-  assert.match(run().stderr, /went from 2026-01-01\.1 to 2026-01-04\.1 meanwhile/);
+  assert.match(run().stderr, /latest\.json is left as it is \(PreconditionFailed\)/);
   assert.ok(!sent().some((s) => /latest|index\.json/.test(s.key)));
 });
