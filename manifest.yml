@@ -3999,7 +3999,8 @@ images:
     kind: hero
     style: ink-wash
     subject: fitness-yoga-class-wide
-    from: "/home/oakenfortune/repos/.session-scripts/opus-1/evidence/t5638/fitness-yoga-class-ink-wide.webp"   # wide-sheet.mjs from fitness-yoga-class-ink
+    from: "images/hero/fitness-yoga-class-ink.webp"   # the library's own drawing
+    wide: 2000
     model: gpt-image-2
     quiet: left
     alt: "Three adults doing a seated side stretch on yoga mats at the right of a wide illustrated studio"
