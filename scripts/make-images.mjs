@@ -131,6 +131,8 @@ const entries = manifest.images.map((e) => {
   // What else a sample may serve as besides an item's picture (T1040): a hero under a title, a filler beside text.
   if (e.uses !== undefined && (e.kind !== "sample" || !Array.isArray(e.uses) || !e.uses.length || e.uses.some((u) => !["hero", "filler"].includes(u))))
     throw new Error(`${e.id}: uses is a list of hero and filler, on a sample`);
+  // A hero whose left side is quiet, judged by a person: a headline may stand there on the page's own paper (T5638).
+  if (e.quiet !== undefined && (e.kind !== "hero" || e.quiet !== "left")) throw new Error(`${e.id}: quiet is left, on a hero`);
   // A small square picture for a record's card and page (T2342): made by an image model from a prompt.
   if (e.shape !== undefined && (e.shape !== "square" || e.kind !== "sample" || !(e.prompt || (e.from && e.model)) || e.uses))
     throw new Error(`${e.id}: shape is square, on a sample made from a prompt or copied with its model, with no uses`);
@@ -314,6 +316,7 @@ async function describe(e) {
     // An enlarged real photograph stays generated: false (no AI badge); its credit says how it was enlarged.
     ...(photographed(e) ? { credit: widths.length ? { ...credits[e.id], enlarged: "with an AI model (Real-ESRGAN)" } : credits[e.id] } : {}),
     ...(e.uses ? { uses: e.uses } : {}),
+    ...(e.quiet ? { quiet: e.quiet } : {}),
     ...(widths.length ? { upscaled: true, widths } : {}),
   };
 }
